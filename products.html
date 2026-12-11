@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог 21 рабочего ИИ-сервиса для бизнеса · KONTUR AI</title>
+  <meta name="description" content="21 готовое решение и система автоматизации бизнеса в России от Артёма Григоряна (KONTUR AI): медицина 152-ФЗ, SEO и GEO под Алису, Яндекс Карты, Авито, 1С, юристы, тендеры и маркетплейсы." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#060a12; --bg2:#0d1424; --bg3:#142038; --ink:#f3f6fc; --muted:#94a3bf; --line:rgba(255,255,255,0.10); --lime:#a3e635; --cyan:#22d3ee; --emerald:#34d399; --display:"Manrope",sans-serif; --font:"Inter",sans-serif; --mono:"JetBrains Mono",monospace; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:var(--font); background:var(--bg); color:var(--ink); line-height:1.58; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { max-width:1220px; margin:0 auto; padding:0 22px; }
+    header { position:sticky; top:0; z-index:70; background:rgba(6,10,18,0.9); backdrop-filter:blur(16px); border-bottom:1px solid var(--line); }
+    .nav { max-width:1220px; margin:0 auto; padding:12px 22px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .brand { display:inline-flex; align-items:center; gap:10px; font-family:var(--display); font-weight:800; font-size:15px; }
+    .mark { width:32px; height:32px; border-radius:9px; background:linear-gradient(135deg,var(--lime),var(--cyan)); color:#060a12; font-family:var(--mono); font-weight:800; font-size:12px; display:grid; place-items:center; }
+    .nav-links { display:flex; gap:14px; font-size:13.5px; color:var(--muted); align-items:center; }
+    .nav-links a:hover { color:var(--lime); }
+    .btn-top { padding:9px 16px; border-radius:999px; background:linear-gradient(135deg,#bdf74b,var(--lime)); color:#060a12; font-weight:800; font-size:13px; }
+    .hero { padding:50px 0 38px; border-bottom:1px solid var(--line); background:radial-gradient(circle at 82% 14%, rgba(163,230,53,0.14), transparent 38%), var(--bg); }
+    h1 { font-family:var(--display); font-size:clamp(28px,4vw,46px); line-height:1.1; letter-spacing:-0.03em; margin-bottom:12px; }
+    h1 span { color:var(--lime); }
+    .lead { font-size:16px; color:var(--muted); max-width:760px; margin-bottom:22px; }
+    .controls { display:flex; gap:10px; flex-wrap:wrap; margin:26px 0 20px; align-items:center; }
+    .search { flex:1; min-width:230px; padding:11px 16px; border-radius:12px; border:1px solid var(--line); background:var(--bg2); color:var(--ink); font-size:14px; font-family:inherit; }
+    .fbtn { padding:9px 14px; border-radius:999px; border:1px solid var(--line); background:var(--bg2); color:var(--muted); font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .fbtn.active, .fbtn:hover { border-color:var(--lime); color:var(--lime); background:rgba(163,230,53,0.10); }
+    .prod-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; padding-bottom:60px; }
+    .prod-card { background:var(--bg2); border:1px solid var(--line); border-radius:18px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+    .pc-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .pc-num { font-family:var(--mono); font-size:12px; font-weight:800; color:var(--lime); background:rgba(163,230,53,0.12); padding:3px 8px; border-radius:6px; }
+    .tag { font-family:var(--mono); font-size:10.5px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+    .tag-live { color:var(--emerald); border-color:rgba(52,211,153,0.38); background:rgba(52,211,153,0.12); }
+    .prod-card h3 { font-family:var(--display); font-size:16px; line-height:1.3; }
+    .pc-meta { font-size:12.5px; color:var(--muted); }
+    .pc-price-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-family:var(--mono); font-size:13px; }
+    .pc-price-row span { color:var(--muted); font-size:12px; }
+    .pc-links { display:flex; gap:8px; }
+    .btn-s { flex:1; text-align:center; padding:9px 11px; border-radius:10px; font-size:12.5px; font-weight:800; border:1px solid var(--line); transition:.15s; }
+    .btn-s-a { background:rgba(163,230,53,0.12); border-color:rgba(163,230,53,0.36); color:var(--lime); }
+    .btn-s-a:hover { background:var(--lime); color:#060a12; }
+    .btn-s-b { background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.18); color:#ffffff; }
+    .btn-s-b:hover { background:#ffffff; color:#060a12; }
+    footer { padding:28px 0 44px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); }
+    @media (max-width:960px) { .prod-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:640px) { .prod-grid { grid-template-columns:1fr; } .nav-links { display:none; } }
+  </style>
+</head>
+<body>
+  <header><nav class="nav">
+    <a class="brand" href="index.html"><span class="mark">KA</span><span>KONTUR AI · Каталог 21 решения</span></a>
+    <div class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="artem.html">Об Артёме</a>
+      <a href="studio/index.html" target="_blank" rel="noopener">Живой редактор Puck</a>
+    </div>
+    <a class="btn-top" href="https://t.me/papochkaaaaa" target="_blank" rel="noopener">Написать @papochkaaaaa</a>
+  </nav></header>
+  <div class="hero"><div class="wrap">
+    <h1><span>21 готовое решение</span> под задачи бизнеса в России</h1>
+    <p class="lead">Выбери направление и открой страницу с живым тест-драйвом, расчётом окупаемости и честным составом работ. Запуск под ключ от 2 недель, диагностика до 5 рабочих дней со 100% зачётом, сервер РФ и контроль человеком.</p>
+  </div></div>
+  <main class="wrap">
+    <div class="controls">
+      <input id="q" class="search" type="search" placeholder="Поиск: медицина, SEO, Карты, Авито, 1С, юрист, тендер, WB..." />
+      <button class="fbtn active" data-f="all">Все 21</button>
+      <button class="fbtn" data-f="1">Быстрый вход</button>
+      <button class="fbtn" data-f="2">Флагманы 152-ФЗ / 1С</button>
+      <button class="fbtn" data-f="3">Коммерция и WB/Ozon</button>
+      <button class="fbtn" data-f="4">Корпоративный масштаб</button>
+      <button class="fbtn" data-f="live">Живые стенды (4)</button>
+    </div>
+    <div class="prod-grid"><article class="prod-card" data-tier="2" data-live="1"><div class="pc-top"><span class="pc-num">#01</span><div class="pc-tags"><span class="tag tag-live">Живой стенд</span></div></div>
+      <h3>Сквозная аналитика клиник и бизнеса</h3>
+      <div class="pc-meta">Эшелон 2 · Флагманы · Медицина и услуги</div>
+      <div class="pc-price-row"><strong>от 190 000 руб.</strong><span>от 2 недель</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/clinic-analytics-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/clinic-analytics-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="2" data-live="0"><div class="pc-top"><span class="pc-num">#02</span><div class="pc-tags"><span class="tag">Флагман</span></div></div>
+      <h3>Ассистент врача по медкартам (152-ФЗ)</h3>
+      <div class="pc-meta">Эшелон 2 · Флагманы · Медицина и 152-ФЗ</div>
+      <div class="pc-price-row"><strong>от 290 000 руб.</strong><span>от 3 недель</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/doctor-assistant-152fz-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/doctor-assistant-152fz-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="1" data-live="1"><div class="pc-top"><span class="pc-num">#03</span><div class="pc-tags"><span class="tag tag-live">Живой стенд</span></div></div>
+      <h3>SEO и GEO-аудитор под Алису и нейропоиск</h3>
+      <div class="pc-meta">Эшелон 1 · Быстрый вход · SEO, GEO и трафик</div>
+      <div class="pc-price-row"><strong>от 60 000 руб.</strong><span>от 5 рабочих дней</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/seo-geo-auditor-v2-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/seo-geo-auditor-v2-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="1" data-live="0"><div class="pc-top"><span class="pc-num">#04</span><div class="pc-tags"><span class="tag">Готовая сборка</span></div></div>
+      <h3>Белый NPS-щит, Яндекс Карты, 2ГИС и ПроДокторов</h3>
+      <div class="pc-meta">Эшелон 1 · Быстрый вход · Локальный трафик и репутация</div>
+      <div class="pc-price-row"><strong>от 60 000 руб.</strong><span>от 7 рабочих дней</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/white-nps-maps-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/white-nps-maps-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="2" data-live="0"><div class="pc-top"><span class="pc-num">#05</span><div class="pc-tags"><span class="tag">Готовая сборка</span></div></div>
+      <h3>Сверка первички УПД и счетов с 1С и МойСклад</h3>
+      <div class="pc-meta">Эшелон 2 · Флагманы · Бухгалтерия, опт и 1С</div>
+      <div class="pc-price-row"><strong>от 190 000 руб.</strong><span>от 2 недель</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/upd-1c-reconciliation-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/upd-1c-reconciliation-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="2" data-live="0"><div class="pc-top"><span class="pc-num">#06</span><div class="pc-tags"><span class="tag">Готовая сборка</span></div></div>
+      <h3>ИИ-юрист по договорам с правками в Word</h3>
+      <div class="pc-meta">Эшелон 2 · Флагманы · Юриспруденция и B2B-сделки</div>
+      <div class="pc-price-row"><strong>от 190 000 руб.</strong><span>от 2 недель</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/ai-lawyer-redline-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/ai-lawyer-redline-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="2" data-live="0"><div class="pc-top"><span class="pc-num">#07</span><div class="pc-tags"><span class="tag">Готовая сборка</span></div></div>
+      <h3>Авторазбор тендеров 44-ФЗ и 223-ФЗ за 3 мин.</h3>
+      <div class="pc-meta">Эшелон 2 · Флагманы · Госзакупки и тендеры</div>
+      <div class="pc-price-row"><strong>от 190 000 руб.</strong><span>от 2 недель</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/tender-44fz-analyzer-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/tender-44fz-analyzer-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="1" data-live="0"><div class="pc-top"><span class="pc-num">#08</span><div class="pc-tags"><span class="tag">Белый API</span></div></div>
+      <h3>Авито Умный ассистент чатов (ответ 30 сек.)</h3>
+      <div class="pc-meta">Эшелон 1 · Быстрый вход · Авито и быстрые лиды</div>
+      <div class="pc-price-row"><strong>от 90 000 руб.</strong><span>от 7 рабочих дней</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/avito-chat-qualifier-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/avito-chat-qualifier-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="1" data-live="0"><div class="pc-top"><span class="pc-num">#09</span><div class="pc-tags"><span class="tag">Белый API</span></div></div>
+      <h3>Авито Автозагрузка из 1С и Биддер ставок</h3>
+      <div class="pc-meta">Эшелон 1 · Быстрый вход · Авито и каталог</div>
+      <div class="pc-price-row"><strong>от 90 000 руб.</strong><span>от 10 рабочих дней</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/avito-autoload-bidder-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/avito-autoload-bidder-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="3" data-live="0"><div class="pc-top"><span class="pc-num">#10</span><div class="pc-tags"><span class="tag">Официальный API</span></div></div>
+      <h3>Контроль чистой маржи и стока Ozon и WB</h3>
+      <div class="pc-meta">Эшелон 3 · Коммерция · Маркетплейсы Ozon и WB</div>
+      <div class="pc-price-row"><strong>от 120 000 руб.</strong><span>от 2 недель</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/mp-margin-control-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/mp-margin-control-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="3" data-live="0"><div class="pc-top"><span class="pc-num">#11</span><div class="pc-tags"><span class="tag">HITL-контроль</span></div></div>
+      <h3>ИИ-оператор отзывов, вопросов и SEO Ozon и WB</h3>
+      <div class="pc-meta">Эшелон 3 · Коммерция · Маркетплейсы Ozon и WB</div>
+      <div class="pc-price-row"><strong>от 75 000 руб.</strong><span>от 7 рабочих дней</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/mp-reviews-seo-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/mp-reviews-seo-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="2" data-live="0"><div class="pc-top"><span class="pc-num">#12</span><div class="pc-tags"><span class="tag">152-ФЗ</span></div></div>
+      <h3>Аудит меддокументации и реестров ДМС и ОМС</h3>
+      <div class="pc-meta">Эшелон 2 · Флагманы · Медицина и 152-ФЗ</div>
+      <div class="pc-price-row"><strong>от 250 000 руб.</strong><span>от 3 недель</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/med-dms-oms-audit-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/med-dms-oms-audit-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="4" data-live="0"><div class="pc-top"><span class="pc-num">#13</span><div class="pc-tags"><span class="tag">LibreChat MIT</span></div></div>
+      <h3>Приватный корпоративный ИИ-портал (152-ФЗ)</h3>
+      <div class="pc-meta">Эшелон 4 · Масштаб · Корпоративная инфраструктура</div>
+      <div class="pc-price-row"><strong>от 150 000 руб.</strong><span>от 2 недель</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/corporate-ai-portal-152fz-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/corporate-ai-portal-152fz-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="4" data-live="0"><div class="pc-top"><span class="pc-num">#14</span><div class="pc-tags"><span class="tag">Natasha + Presidio</span></div></div>
+      <h3>Локальный шлюз обезличивания ПДн (152-ФЗ)</h3>
+      <div class="pc-meta">Эшелон 4 · Масштаб · Безопасность и 152-ФЗ</div>
+      <div class="pc-price-row"><strong>от 190 000 руб.</strong><span>от 2 недель</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/pii-152fz-gateway-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/pii-152fz-gateway-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="1" data-live="1"><div class="pc-top"><span class="pc-num">#15</span><div class="pc-tags"><span class="tag tag-live">Живой стенд</span></div></div>
+      <h3>Генератор персональных пресейл-порталов и КП</h3>
+      <div class="pc-meta">Эшелон 1 · Быстрый вход · B2B-продажи и пресейл</div>
+      <div class="pc-price-row"><strong>от 90 000 руб.</strong><span>от 7 рабочих дней</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/presale-offer-portal-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/presale-offer-portal-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="1" data-live="0"><div class="pc-top"><span class="pc-num">#16</span><div class="pc-tags"><span class="tag">Astro + Typst</span></div></div>
+      <h3>Интерактивные веб-калькуляторы с PDF-сметой</h3>
+      <div class="pc-meta">Эшелон 1 · Быстрый вход · Сайты, лиды и конверсия</div>
+      <div class="pc-price-row"><strong>от 60 000 руб.</strong><span>от 7 рабочих дней</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/interactive-calc-pdf-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/interactive-calc-pdf-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="3" data-live="0"><div class="pc-top"><span class="pc-num">#17</span><div class="pc-tags"><span class="tag">Astro MIT</span></div></div>
+      <h3>Фабрика программного SEO под города и услуги</h3>
+      <div class="pc-meta">Эшелон 3 · Коммерция · SEO, GEO и масштабный трафик</div>
+      <div class="pc-price-row"><strong>от 120 000 руб.</strong><span>от 2 недель</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/pseo-pages-factory-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/pseo-pages-factory-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="3" data-live="0"><div class="pc-top"><span class="pc-num">#18</span><div class="pc-tags"><span class="tag">PocketBase + TMA</span></div></div>
+      <h3>Клиентский личный кабинет и Telegram Mini App</h3>
+      <div class="pc-meta">Эшелон 3 · Коммерция · Сервис, LTV и повторные продажи</div>
+      <div class="pc-price-row"><strong>от 150 000 руб.</strong><span>от 3 недель</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/client-portal-tma-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/client-portal-tma-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="3" data-live="0"><div class="pc-top"><span class="pc-num">#19</span><div class="pc-tags"><span class="tag">RapidFuzz + Docling</span></div></div>
+      <h3>Матчинг прайсов поставщиков и смет КС-2/КС-3</h3>
+      <div class="pc-meta">Эшелон 3 · Коммерция · Закупки, опт и строительство</div>
+      <div class="pc-price-row"><strong>от 190 000 руб.</strong><span>от 2 недель</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/price-matching-estimates-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/price-matching-estimates-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="4" data-live="0"><div class="pc-top"><span class="pc-num">#20</span><div class="pc-tags"><span class="tag">LiveKit + Stagehand</span></div></div>
+      <h3>Голосовой перезвон 30 сек., копилот CRM и RPA</h3>
+      <div class="pc-meta">Эшелон 4 · Масштаб · Сложная автоматизация и голос</div>
+      <div class="pc-price-row"><strong>от 190 000 руб.</strong><span>от 3 недель</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/voice-copilot-rpa-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/voice-copilot-rpa-b.html">Деловая B</a>
+      </div>
+    </article><article class="prod-card" data-tier="1" data-live="1"><div class="pc-top"><span class="pc-num">#21</span><div class="pc-tags"><span class="tag tag-live">Живой стенд</span></div></div>
+      <h3>KONTUR Page Studio: свой конструктор лендингов</h3>
+      <div class="pc-meta">Эшелон 1 · Быстрый вход · Маркетинг, сайты и запуск офферов</div>
+      <div class="pc-price-row"><strong>от 120 000 руб.</strong><span>от 10 рабочих дней</span></div>
+      <div class="pc-links">
+        <a class="btn-s btn-s-a" href="pages/kontur-page-studio-a.html">Инженерная A</a>
+        <a class="btn-s btn-s-b" href="pages/kontur-page-studio-b.html">Деловая B</a>
+      </div>
+    </article></div>
+  </main>
+  <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+    <div>Артём Григорян · KONTUR AI · Диагностика и внедрение: @papochkaaaaa</div>
+    <div>Канал практика: <a href="https://t.me/artem_grigoryan_ai" target="_blank" rel="noopener" style="color:var(--lime);">@artem_grigoryan_ai</a></div>
+  </div></footer>
+  <script>
+    (function() {
+      let cur = 'all';
+      const q = document.getElementById('q');
+      const cards = Array.from(document.querySelectorAll('.prod-card'));
+      function apply() {
+        const s = (q.value || '').trim().toLowerCase();
+        cards.forEach(function(el) {
+          const okF = (cur === 'all') || (cur === 'live' ? el.getAttribute('data-live') === '1' : el.getAttribute('data-tier') === cur);
+          const okQ = (!s || el.textContent.toLowerCase().indexOf(s) !== -1);
+          el.style.display = (okF && okQ) ? '' : 'none';
+        });
+      }
+      q.addEventListener('input', apply);
+      document.querySelectorAll('.fbtn').forEach(function(b) {
+        b.addEventListener('click', function() {
+          document.querySelectorAll('.fbtn').forEach(function(x) { x.classList.remove('active'); });
+          b.classList.add('active'); cur = b.getAttribute('data-f'); apply();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

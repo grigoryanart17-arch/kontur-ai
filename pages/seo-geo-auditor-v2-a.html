@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO и GEO-аудитор под Алису и нейропоиск · Версия A · KONTUR AI</title>
+  <meta name="description" content="Наш живой движок seo_geo_audit v2.0 за 60 секунд сканирует до 8 ключевых страниц, проверяет 14 поисковых и нейроботов, микроразметку Schema.org, llms.txt и выдаёт печатный PDF-отчёт с точным планом исправлений." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "SEO и GEO-аудитор под Алису и нейропоиск",
+      "description": "Наш живой движок seo_geo_audit v2.0 за 60 секунд сканирует до 8 ключевых страниц, проверяет 14 поисковых и нейроботов, микроразметку Schema.org, llms.txt и выдаёт печатный PDF-отчёт с точным планом исправлений.",
+      "areaServed": "RU",
+      "provider": {
+        "@type": "Organization",
+        "name": "Артём Григорян · KONTUR AI",
+        "sameAs": "https://t.me/papochkaaaaa"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "60000",
+        "priceCurrency": "RUB",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что такое GEO и реально ли в России приходят клиенты из Алисы и нейропоиска?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GEO это оптимизация сайта под ответы языковых моделей (Яндекс Нейро, Алиса, ChatGPT, Perplexity). Люди всё чаще спрашивают конкретную рекомендацию клиники, юриста или сервисной компании прямо в чате, и модели опираются на чистую структуру сайта, Schema.org и независимые площадки."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Подойдёт ли это, если сайт сделан на Tilda, Bitrix или WordPress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, мы работаем со всеми популярными CMS в России (Bitrix, WordPress, Tilda, ModX, самописные сайты). Под каждую платформу готовим аккуратное внедрение без риска сломать дизайн."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли увидеть разбор именно моего сайта перед тем, как что-то покупать?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Конечно. Напиши в Telegram @papochkaaaaa адрес своего сайта, и мы прогоним его через наш движок и пришлём 2-страничный PDF-разбор с конкретными ошибками."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Вы гарантируете первое место в Яндексе за неделю?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет, и советую бежать от тех, кто такое обещает. Мы гарантируем 100% техническую чистоту, валидную разметку, открытость для 14 ботов и рост индекса готовности сайта, который даёт устойчивый органический трафик."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли забрать сам движок аудита как инструмент для нашего отдела маркетинга?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, если у тебя сеть филиалов или маркетинговое агентство, мы можем развернуть сам движок SEO и GEO v2.0 под твоим брендом на отдельном сервере."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #060a19; --bg2: #0f162e; --bg3: #172245;
+      --acc: #38bdf8; --acc2: #a78bfa; --acc-ink: #050f1e;
+      --ink: #f4f7fc; --muted: #98a9c4; --line: rgba(255,255,255,0.10);
+      --ok: #34d399; --warn: #fbbf24; --bad: #fb7185;
+      --display: "Manrope", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font); background: var(--bg); color: var(--ink);
+      line-height: 1.58; -webkit-font-smoothing: antialiased;
+      background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    #scrollProg { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 120; background: linear-gradient(90deg, var(--acc), var(--acc2)); }
+
+    header { position: sticky; top: 0; z-index: 80; background: rgba(6,10,18,0.88); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1180px; margin: 0 auto; padding: 12px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 14.5px; }
+    .mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--acc), var(--acc2)); color: var(--acc-ink); font-family: var(--mono); font-weight: 800; font-size: 11.5px; display: grid; place-items: center; }
+    .nav-links { display: flex; gap: 16px; font-size: 13px; color: var(--muted); flex-wrap: wrap; align-items: center; }
+    .nav-links a:hover { color: var(--acc); }
+    .ver-pill { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); font-size: 12px; font-weight: 700; color: var(--ink); }
+    .ver-pill:hover { border-color: var(--acc); color: var(--acc); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 800; font-size: 14px; cursor: pointer; border: 1px solid transparent; transition: .18s; font-family: inherit; }
+    .btn-acc { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: var(--acc-ink); box-shadow: 0 8px 26px rgba(0,0,0,0.35); }
+    .btn-acc:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-ghost { background: rgba(255,255,255,0.04); border-color: var(--line); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--acc); color: var(--acc); }
+
+    .hero {
+      background: radial-gradient(circle at 82% 14%, rgba(56,189,248,0.18), transparent 42%), radial-gradient(circle at 12% 72%, rgba(167,139,250,0.14), transparent 40%), var(--bg);
+      padding: 46px 0 60px; border-bottom: 1px solid var(--line);
+    }
+    .crumb { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.38); color: var(--acc); font-size: 12px; font-weight: 700; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.98fr; gap: 32px; align-items: start; }
+    h1 { font-family: var(--display); font-size: clamp(30px, 4vw, 48px); line-height: 1.08; letter-spacing: -0.03em; margin: 12px 0 16px; }
+    h1 span { color: var(--acc); }
+    .lead { font-size: 16px; color: var(--muted); margin-bottom: 24px; max-width: 600px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .m-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+    .m-v { font-family: var(--mono); font-size: 19px; font-weight: 800; color: var(--acc); }
+    .m-l { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .ui-panel { background: linear-gradient(165deg, var(--bg2) 0%, var(--bg3) 100%); border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: 0 26px 64px rgba(0,0,0,0.48); }
+    .ui-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .ui-dots { display: flex; gap: 6px; }
+    .ui-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.2); display: block; }
+    .ui-dots i:first-child { background: var(--acc); }
+    .ui-title { font-size: 12px; font-family: var(--mono); color: var(--muted); }
+    .ui-list { display: grid; gap: 10px; }
+    .ui-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 13px; border-radius: 13px; background: rgba(0,0,0,0.28); border: 1px solid var(--line); }
+    .ui-t { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .ui-s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .ui-b { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+    .b-ok { background: rgba(52,211,153,0.14); color: var(--ok); border: 1px solid rgba(52,211,153,0.32); }
+    .b-warn { background: rgba(251,191,36,0.14); color: var(--warn); border: 1px solid rgba(251,191,36,0.32); }
+    .b-bad { background: rgba(251,113,133,0.14); color: var(--bad); border: 1px solid rgba(251,113,133,0.32); }
+    .ui-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; }
+    .repo-chip { font-family: var(--mono); font-size: 11px; color: var(--muted); background: rgba(255,255,255,0.05); padding: 4px 9px; border-radius: 7px; border: 1px solid var(--line); }
+
+    section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+    .sec-k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--acc); margin-bottom: 8px; font-weight: 700; }
+    h2 { font-family: var(--display); font-size: clamp(24px, 3vw, 35px); letter-spacing: -0.025em; margin-bottom: 12px; }
+    .sec-sub { color: var(--muted); max-width: 680px; margin-bottom: 26px; font-size: 15.5px; }
+
+    .h-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .h-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .h-idx { font-family: var(--mono); font-size: 12px; color: var(--acc); font-weight: 800; margin-bottom: 8px; }
+    .h-card h3 { font-family: var(--display); font-size: 16px; margin-bottom: 8px; }
+    .h-card p { font-size: 13.5px; color: var(--muted); }
+
+    /* Interactive Micro-Simulator */
+    .sim-box { background: linear-gradient(155deg, var(--bg2), var(--bg3)); border: 1px solid rgba(56,189,248,0.38); border-radius: 22px; padding: 24px; }
+    .sim-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .sim-k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--acc); font-weight: 800; margin-bottom: 4px; }
+    .sim-head h3 { font-family: var(--display); font-size: 20px; }
+    .sim-hint { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .sim-tabs, .pdf-sw { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pdf-sw { margin-bottom: 12px; justify-content: center; width: 100%; }
+    .sim-tab { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; transition: .15s; }
+    .sim-tab.active, .sim-tab:hover { border-color: var(--acc); color: var(--acc-ink); background: var(--acc); }
+    .sim-stage { background: rgba(0,0,0,0.34); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .sim-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .sim-top strong { font-family: var(--display); font-size: 17px; }
+    .sim-body { font-size: 15px; color: var(--ink); margin-bottom: 12px; }
+    .sim-note { font-size: 13.5px; color: var(--acc); padding-top: 10px; border-top: 1px solid var(--line); font-weight: 600; }
+
+    .ba-grid { display: grid; gap: 12px; }
+    .ba-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; }
+    .ba-cell { padding: 16px; border-radius: 16px; border: 1px solid var(--line); height: 100%; }
+    .ba-old { background: rgba(251,113,133,0.05); border-color: rgba(251,113,133,0.22); }
+    .ba-new { background: rgba(52,211,153,0.06); border-color: rgba(52,211,153,0.25); }
+    .ba-tag { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+    .tag-old { background: rgba(251,113,133,0.16); color: var(--bad); }
+    .tag-new { background: rgba(52,211,153,0.16); color: var(--ok); }
+    .ba-arrow { color: var(--acc); display: grid; place-items: center; }
+
+    /* Honest Qualification Filter */
+    .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+    .fit-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+    .fit-yes { border-color: rgba(52,211,153,0.34); }
+    .fit-no { border-color: rgba(251,113,133,0.30); }
+    .fit-card h3 { font-family: var(--display); font-size: 17px; margin-bottom: 12px; }
+    .fit-list { list-style: none; display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
+    .fit-list li { display: flex; gap: 10px; align-items: flex-start; }
+    .xmk { color: var(--bad); margin-top: 2px; flex-shrink: 0; }
+
+    .proof-box { background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: 1.2fr 0.8fr; }
+    .proof-img-wrap { background: #04070d; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 1px solid var(--line); }
+    .proof-img-wrap img { width: 100%; height: auto; max-height: 430px; object-fit: contain; border-radius: 12px; border: 1px solid var(--line); }
+    .proof-meta { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .proof-meta p { color: var(--muted); font-size: 14.5px; }
+
+    .flow-wrap { display: flex; align-items: stretch; gap: 10px; margin-top: 22px; }
+    .f-step { flex: 1; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .f-num { font-family: var(--mono); font-size: 11.5px; color: var(--acc); font-weight: 800; margin-bottom: 6px; }
+    .f-step h3 { font-size: 15px; margin-bottom: 6px; }
+    .f-step p { font-size: 13px; color: var(--muted); }
+    .f-arr { display: grid; place-items: center; color: var(--acc); flex-shrink: 0; }
+
+    .tl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+    .tl-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .tl-d { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--acc); margin-bottom: 6px; }
+    .tl-card p { font-size: 13.5px; color: var(--muted); }
+
+    .calc-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+    .ctrl { margin-bottom: 18px; }
+    .ctrl-head { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin-bottom: 8px; }
+    .ctrl-head strong { font-family: var(--mono); color: var(--acc); white-space: nowrap; }
+    input[type="range"] { width: 100%; accent-color: var(--acc); cursor: pointer; }
+    .calc-out { background: var(--bg3); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .co-item { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .co-lbl { font-size: 12.5px; color: var(--muted); }
+    .co-val { font-family: var(--mono); font-size: 28px; font-weight: 800; color: var(--acc); margin-top: 2px; }
+    .co-sub { font-family: var(--mono); font-size: 18px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .co-note { font-size: 12.5px; color: var(--muted); }
+
+    .offer-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: stretch; }
+    .stack-card, .price-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+    .price-card { border-color: rgba(56,189,248,0.38); background: linear-gradient(160deg, var(--bg2), var(--bg3)); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .stack-list { list-style: none; display: grid; gap: 12px; margin-top: 14px; }
+    .stack-list li { display: flex; gap: 10px; align-items: center; justify-content: space-between; font-size: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+    .st-name { flex: 1; }
+    .st-val { font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    .stack-total { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px; font-size: 14.5px; }
+    .stack-total s { font-family: var(--mono); color: var(--muted); }
+    .chk { color: var(--acc); flex-shrink: 0; }
+    .p-big { font-family: var(--mono); font-size: 34px; font-weight: 800; color: var(--acc); }
+    .p-rows { display: grid; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13.8px; }
+    .p-row { display: flex; justify-content: space-between; gap: 10px; }
+    .p-row span { color: var(--muted); }
+    .risk-box { font-size: 13px; color: var(--muted); background: rgba(0,0,0,0.28); padding: 12px; border-radius: 12px; border: 1px solid var(--line); }
+
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13.5px; vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: rgba(255,255,255,0.03); }
+    td.c-win { color: var(--acc); font-weight: 700; background: rgba(56,189,248,0.14); }
+    tr:last-child td { border-bottom: none; }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .faq-item summary { font-weight: 700; font-size: 15.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-item summary::after { content: "+"; font-family: var(--mono); color: var(--acc); font-size: 18px; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { margin-top: 12px; color: var(--muted); font-size: 14.5px; }
+
+    .cta-band { background: linear-gradient(135deg, var(--bg2), var(--bg3)); border: 1px solid rgba(56,189,248,0.38); border-radius: 24px; padding: 34px 28px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: center; }
+    .cta-box { display: flex; flex-direction: column; gap: 10px; }
+    .kw-btn { background: rgba(255,255,255,0.06); border: 1px dashed var(--acc); color: var(--acc); padding: 10px 14px; border-radius: 12px; font-family: var(--mono); font-size: 13px; font-weight: 700; cursor: pointer; }
+    footer { padding: 28px 0 88px; font-size: 13px; color: var(--muted); }
+    .f-flex { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    .mob-bar { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90; background: rgba(13,20,36,0.95); backdrop-filter: blur(14px); border: 1px solid rgba(56,189,248,0.38); border-radius: 16px; padding: 10px 12px; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.55); }
+    .mob-bar strong { font-family: var(--mono); font-size: 13px; color: var(--acc); }
+    .mob-bar a { padding: 9px 15px; border-radius: 999px; background: var(--acc); color: var(--acc-ink); font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .proof-box, .calc-grid, .offer-grid, .cta-band, .fit-grid { grid-template-columns: 1fr; }
+      .h-grid, .tl-grid { grid-template-columns: repeat(2, 1fr); }
+      .ba-row { grid-template-columns: 1fr; }
+      .ba-arrow { transform: rotate(90deg); }
+      .flow-wrap { flex-direction: column; }
+      .f-arr { transform: rotate(90deg); }
+      .proof-img-wrap { border-right: none; border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 620px) {
+      .metrics, .h-grid, .tl-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .ui-row { flex-direction: column; align-items: flex-start; }
+      .mob-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProg"></div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="../index.html"><span class="mark">K03</span><span>KONTUR AI · SEO и GEO-аудитор v2.0</span></a>
+      <div class="nav-links">
+        <a href="#proof">Тест-драйв</a>
+        <a href="#value">Ценность</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#offer">Пакет</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <a class="ver-pill" href="seo-geo-auditor-v2-b.html">Деловая B</a>
+        <a class="ver-pill" href="../artem.html">Об авторе</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="crumb">
+          <a href="../index.html">Портал KONTUR AI</a><span>/</span><span>Эшелон 1 · Быстрый вход</span><span>/</span>
+          <span class="badge">Продукт #03 · Живой стенд v2.0 · Версия A</span>
+        </div>
+        <div class="hero-grid">
+          <div>
+            <h1>SEO и GEO-аудитор v2.0 под Яндекс, <span>Алису и нейропоиск с PDF за 162 мс</span></h1>
+            <p class="lead">Наш живой движок seo_geo_audit v2.0 за 60 секунд сканирует до 8 ключевых страниц, проверяет 14 поисковых и нейроботов, микроразметку Schema.org, llms.txt и выдаёт печатный PDF-отчёт с точным планом исправлений.</p>
+            <div class="actions">
+              <a class="btn btn-acc" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20SEO%20%D0%B8%20GEO-%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%20v2.0%20%28%D0%93%D0%95%D0%9E%D0%90%D0%A3%D0%94%D0%98%D0%A2%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Обсудить запуск в Telegram</a>
+              <a class="btn btn-ghost" href="#proof">Покликать тест-драйв</a>
+              
+            </div>
+            <div class="metrics"><div class="m-card"><div class="m-v">162 мс</div><div class="m-l">сборка печатного PDF-отчёта на Typst</div></div>
+<div class="m-card"><div class="m-v">14 ботов</div><div class="m-l">проверка доступа Yandex, Google, GPT, Perplexity</div></div>
+<div class="m-card"><div class="m-v">от 60 000 руб.</div><div class="m-l">полное внедрение правок под ключ</div></div></div>
+          </div>
+          <aside class="ui-panel" aria-label="Срез работы системы">
+            <div class="ui-head"><div class="ui-dots"><i></i><i></i><i></i></div><div class="ui-title">Реальный фрагмент проверки нашего движка v2.0</div></div>
+            <div class="ui-list"><div class="ui-row ui-ok">
+          <div><div class="ui-t">Доступ 14 ботов (Yandex, GPTBot, OAI-SearchBot)</div><div class="ui-s">Проверка директив robots.txt и HTTP-кодов ответа</div></div>
+          <span class="ui-b b-ok">Оценка 94 / 100</span>
+        </div>
+<div class="ui-row ui-bad">
+          <div><div class="ui-t">Файл llms.txt и структурированный паспорт услуг</div><div class="ui-s">Наличие файла, полнота фактов, цен, контактов и филиалов</div></div>
+          <span class="ui-b b-bad">Отсутствовал на сайте</span>
+        </div>
+<div class="ui-row ui-bad">
+          <div><div class="ui-t">Микроразметка Schema.org JSON-LD</div><div class="ui-s">Проверка типов Organization, LocalBusiness, FAQPage, Offer</div></div>
+          <span class="ui-b b-bad">Найдено 0 схем</span>
+        </div>
+<div class="ui-row ui-ok">
+          <div><div class="ui-t">Автосборка PDF-отчёта и плана правок (Typst)</div><div class="ui-s">Экспорт 2-страничного отчёта с приоритетами P0 и P1</div></div>
+          <span class="ui-b b-ok">Готово за 162 мс</span>
+        </div></div>
+            <div class="ui-foot"><span class="repo-chip">seo_geo_audit.py v2.0 (живой движок)</span> <span class="repo-chip">typst/typst</span> <span class="repo-chip">harlan-zw/unlighthouse</span> <span class="repo-chip">eliasdabbas/advertools</span></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <section id="proof">
+      <div class="wrap">
+        <div class="sec-k">Интерактивная демонстрация и архитектура</div>
+        <h2>Проверь вживую, как работает контур под капотом</h2>
+        <p class="sec-sub">Кликай по реальным рабочим сценариям ниже: мы показываем точную механику, открытый стек и контроль человеком без чёрного ящика.</p>
+        
+        
+    <div class="sim-box">
+      <div class="sim-head">
+        <div>
+          <div class="sim-k">Интерактивный тест-драйв сценария</div>
+          <h3>Посмотри живые слои проверки нашего движка v2.0</h3>
+          <p class="sim-hint">Переключай модули сканера seo_geo_audit v2.0, который за 60 секунд собирает печатный PDF-отчёт:</p>
+        </div>
+        <div class="sim-tabs"><button type="button" class="sim-tab active" data-sim="0">14 нейроботов</button><button type="button" class="sim-tab" data-sim="1">Schema и llms.txt</button><button type="button" class="sim-tab" data-sim="2">PDF-отчёт Typst</button></div>
+      </div>
+      <div class="sim-stage">
+        <div class="sim-top">
+          <strong id="simTitle"></strong>
+          <span id="simBadge" class="ui-b b-ok"></span>
+        </div>
+        <p id="simBody" class="sim-body"></p>
+        <div id="simNote" class="sim-note"></div>
+      </div>
+    </div>
+        <div class="proof-box" style="margin-top:20px;">
+          <div class="proof-img-wrap">
+            <div class="pdf-sw"><button type="button" class="sim-tab active" data-pdf-src="../assets/seo-typst-p1.png">Страница 1 · Индекс и 14 ботов</button><button type="button" class="sim-tab" data-pdf-src="../assets/seo-typst-p2.png">Страница 2 · План правок P0/P1</button></div>
+            <img id="proofMainImg" src="../assets/seo-typst-p1.png" alt="SEO и GEO-аудитор v2.0" loading="lazy" />
+          </div>
+          <div class="proof-meta">
+            <span class="badge" style="align-self:flex-start;">Живой стенд · Свой PDF-движок v2.0</span>
+            <h3>Наглядный экран и открытый код</h3>
+            <p>Живые скриншоты двух страниц печатного PDF-отчёта нашего собственного движка seo_geo_audit v2.0 на базе Typst (Apache-2.0, сборка 162 мс). Переключай страницы кнопками выше.</p>
+            <div class="ui-foot" style="border-top:1px solid var(--line);margin-top:4px;padding-top:12px;"><span class="repo-chip">seo_geo_audit.py v2.0 (живой движок)</span> <span class="repo-chip">typst/typst</span> <span class="repo-chip">harlan-zw/unlighthouse</span> <span class="repo-chip">eliasdabbas/advertools</span></div>
+            
+          </div>
+        </div>
+        <div class="flow-wrap"><div class="f-step"><div class="f-num">Шаг 1</div><h3>Глубокий краул сайта</h3><p>Обход главной и ключевых коммерческих страниц, проверка ответов сервера</p></div><div class="f-arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+<div class="f-step"><div class="f-num">Шаг 2</div><h3>Аудит SEO + GEO (14 ботов)</h3><p>Проверка Schema.org, llms.txt, заголовков, скорости и факторов доверия E-E-A-T</p></div><div class="f-arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+<div class="f-step"><div class="f-num">Шаг 3</div><h3>Печатный PDF-план правок</h3><p>За 162 мс формируем понятный отчёт P0/P1 с расчётом упущенного трафика</p></div><div class="f-arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+<div class="f-step"><div class="f-num">Шаг 4</div><h3>Внедрение и повторный замер</h3><p>Вносим правки на сайт и подтверждаем рост индекса готовности до 90+ баллов</p></div></div>
+      </div>
+    </section>
+
+    <section id="value">
+      <div class="wrap">
+        <div class="sec-k">Уравнение ценности для бизнеса в РФ</div>
+        <h2>Почему это внедрение окупается предсказуемо</h2>
+        <p class="sec-sub">Четыре твёрдые опоры: измеримый результат в рублях, математика в коде с HITL, быстрый старт и минимум нагрузки на сотрудников.</p>
+        <div class="h-grid"><article class="h-card"><div class="h-idx">01</div><h3>Желанный результат</h3><p>Сайт открывается для поисковых систем и нейропоиска, получает чистую микроразметку услуг и цен и начинает собирать горячий органический спрос без вечной переплаты за клики.</p></article>
+<article class="h-card"><div class="h-idx">02</div><h3>Вероятность и контроль</h3><p>Ты получаешь живой PDF-аудит своего сайта ещё до оплаты и своими глазами видишь каждую конкретную ошибку с точным списком правок.</p></article>
+<article class="h-card"><div class="h-idx">03</div><h3>Минимальный срок</h3><p>Экспресс PDF-аудит присылаем за 24 часа, а полное техническое внедрение GEO, Schema.org, llms.txt и посадочных правок делаем от 5 рабочих дней.</p></article>
+<article class="h-card"><div class="h-idx">04</div><h3>Минимум усилий команды</h3><p>Тебе не нужно вникать в robots.txt, JSON-LD и метатеги: всё готовим сами и аккуратно передаём на твой сайт без поломки дизайна.</p></article></div>
+      </div>
+    </section>
+
+    <section id="transform">
+      <div class="wrap">
+        <div class="sec-k">До и После + Честный фильтр</div>
+        <h2>Что меняется в работе и кому это реально нужно</h2>
+        <div class="ba-grid"><div class="ba-row"><div class="ba-cell ba-old"><span class="ba-tag tag-old">Было</span><p>В robots.txt закрыты или сломаны правила для нейроботов, поэтому Алиса, Яндекс Нейро и ChatGPT вообще не рекомендуют твою компанию.</p></div><div class="ba-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div><div class="ba-cell ba-new"><span class="ba-tag tag-new">Стало</span><p>Открываем корректный доступ 14 ботам, публикуем структурированный файл llms.txt с фактами, услугами и адресами.</p></div></div>
+<div class="ba-row"><div class="ba-cell ba-old"><span class="ba-tag tag-old">Было</span><p>На сайте нет разметки Schema.org (Organization, Service, FAQPage, MedicalClinic), и поиск видит просто полотно текста.</p></div><div class="ba-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div><div class="ba-cell ba-new"><span class="ba-tag tag-new">Стало</span><p>Внедряем валидную JSON-LD разметку на ключевые страницы, усиливая сниппеты и цитируемость в ответах.</p></div></div>
+<div class="ba-row"><div class="ba-cell ba-old"><span class="ba-tag tag-old">Было</span><p>SEO-агентство берёт 65 000 руб. в мес., но полгода присылает шаблонные графики без роста обращений.</p></div><div class="ba-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div><div class="ba-cell ba-new"><span class="ba-tag tag-new">Стало</span><p>Фиксированный технический пакет с понятным чек-листом до и после, проверяемым за 1 минуту независимым сканером.</p></div></div>
+<div class="ba-row"><div class="ba-cell ba-old"><span class="ba-tag tag-old">Было</span><p>Медленные страницы, дубли заголовков и сломанная мобильная вёрстка срезают конверсию из поиска вдвое.</p></div><div class="ba-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div><div class="ba-cell ba-new"><span class="ba-tag tag-new">Стало</span><p>Устраняем критические ошибки Core Web Vitals, метатегов, H1 и перелинковки ключевых коммерческих страниц.</p></div></div></div>
+        <div class="fit-grid">
+          <div class="fit-card fit-yes">
+            <h3>Кому это окупится быстро</h3>
+            <ul class="fit-list"><li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Клиники, B2B-компании и локальные сервисы, у которых уже есть сайт и клиенты из поиска.</span></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Собственники, уставшие платить 65 000 руб. в мес. за пустые SEO-отчёты без роста заявок.</span></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Компании, которые хотят раньше конкурентов занять выдачу в Алисе и нейропоиске.</span></li></ul>
+          </div>
+          <div class="fit-card fit-no">
+            <h3>Кому честно отговорим покупать</h3>
+            <ul class="fit-list"><li><span class="xmk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span>Если сайта вообще нет или нужен волшебный вывод в Топ-1 Яндекса за 3 дня по серым схемам.</span></li>
+<li><span class="xmk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span>Если на сайте нет реальных услуг, цен и контактов, которые можно показать клиенту.</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="wrap">
+        <div class="sec-k">Юнит-экономика под твои цифры</div>
+        <h2>Посчитай, сколько бесплатных заявок сайт недополучает из поиска и GEO</h2>
+        <p class="sec-sub">Подвинь ползунки под объёмы своей компании, чтобы увидеть спокойный прогноз без завышенных сказок.</p>
+        <div class="calc-grid">
+          <div><div class="ctrl">
+          <div class="ctrl-head"><label for="slA">Текущий органический трафик в месяц (визитов)</label><strong id="outA"></strong></div>
+          <input type="range" id="slA" min="500" max="30000" step="500" value="4000" />
+        </div>
+<div class="ctrl">
+          <div class="ctrl-head"><label for="slB">Ожидаемый рост целевого трафика и конверсии (%)</label><strong id="outB"></strong></div>
+          <input type="range" id="slB" min="15" max="60" step="5" value="30" />
+        </div>
+<div class="ctrl">
+          <div class="ctrl-head"><label for="slC">Средняя прибыль с одного нового клиента (руб.)</label><strong id="outC"></strong></div>
+          <input type="range" id="slC" min="3000" max="80000" step="1000" value="12000" />
+        </div></div>
+          <div class="calc-out">
+            <div class="co-item"><div class="co-lbl">Расчётный эффект в месяц</div><div class="co-val" id="kpiMonth"></div></div>
+            <div class="co-item"><div class="co-lbl">Эффект за 12 месяцев</div><div class="co-sub" id="kpiYear"></div></div>
+            <div class="co-item"><div class="co-lbl">Ориентир окупаемости (от 60 000 руб.)</div><div class="co-sub" id="kpiPayback"></div></div>
+            <div class="co-note">При консервативной конверсии дополнительного целевого трафика в оплатившего клиента 2.5%.</div>
+            <a class="btn btn-acc" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20SEO%20%D0%B8%20GEO-%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%20v2.0%20%28%D0%93%D0%95%D0%9E%D0%90%D0%A3%D0%94%D0%98%D0%A2%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Проверить расчёт на твоих данных</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offer">
+      <div class="wrap">
+        <div class="sec-k">Стек ценности, этапы запуска и гарантия</div>
+        <h2>Что входит в пакет под ключ и как идёт внедрение</h2>
+        <div class="offer-grid">
+          <div class="stack-card">
+            <h3>Детализация комплекта (рыночный эквивалент)</h3>
+            <ul class="stack-list"><li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Технический краул до 8 ключевых страниц и проверка 14 ботов</span><strong class="st-val">25 000 руб.</strong></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Разработка и публикация структурированного файла llms.txt</span><strong class="st-val">25 000 руб.</strong></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Внедрение валидной JSON-LD микроразметки услуг, цен и FAQ</span><strong class="st-val">45 000 руб.</strong></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Исправление P0/P1 барьеров индексации, метатегов и скорости</span><strong class="st-val">35 000 руб.</strong></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Контрольный повторный PDF-замер до 90+ баллов готовности</span><strong class="st-val">15 000 руб.</strong></li></ul>
+            <div class="stack-total"><span>Стоимость модулей по отдельности:</span><s>145 000 руб.</s></div>
+          </div>
+          <div class="price-card">
+            <div>
+              <span class="badge">Эшелон 1 · Быстрый вход</span>
+              <div class="p-big" style="margin-top:10px;">от 60 000 руб.</div>
+              <div style="font-size:13.5px;color:var(--muted);margin-top:4px;">Запуск под ключ с передачей кода и прав</div>
+            </div>
+            <div class="p-rows">
+              <div class="p-row"><span>Срок запуска</span><strong>от 5 рабочих дней</strong></div>
+              <div class="p-row"><span>Диагностика до 5 дней</span><strong>бесплатный экспресс-PDF</strong></div>
+              <div class="p-row"><span>Опциональный ретейнер</span><strong>35 000 руб. в мес.</strong></div>
+              <div class="p-row"><span>Приёмка качества</span><strong>20 сценариев клиента</strong></div>
+            </div>
+            <div class="risk-box"><strong>Гарантия честного старта:</strong> сумма платной диагностики полностью засчитывается в запуск. Если увидим, что система не окупится, скажем об этом прямо на диагностике.</div>
+            <a class="btn btn-acc" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20SEO%20%D0%B8%20GEO-%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%20v2.0%20%28%D0%93%D0%95%D0%9E%D0%90%D0%A3%D0%94%D0%98%D0%A2%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Написать Артёму @papochkaaaaa</a>
+          </div>
+        </div>
+        <div class="tl-grid"><div class="tl-card"><div class="tl-d">День 1</div><p>Бесплатно прогоняем твой сайт и присылаем 2-страничный PDF-аудит v2.0.</p></div>
+<div class="tl-card"><div class="tl-d">День 2</div><p>Согласуем точный список правок P0 и P1 без поломки текущего дизайна.</p></div>
+<div class="tl-card"><div class="tl-d">День 4</div><p>Готовим llms.txt, JSON-LD микроразметку, метатеги и правила robots.txt.</p></div>
+<div class="tl-card"><div class="tl-d">День 5</div><p>Внедряем на CMS, прогоняем повторный замер и передаём чистый отчёт.</p></div></div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="wrap">
+        <div class="sec-k">Честное сравнение на рынке РФ</div>
+        <h2>Почему компании выбирают этот формат</h2>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Критерий</th><th>Наше внедрение (KONTUR AI)</th><th>Дешёвые сервисы / фриланс</th><th>Наём в штат или интегратор</th></tr></thead>
+            <tbody><tr><td><strong>Фокус на GEO и нейропоиск (Алиса, GPT)</strong></td><td class="c-win">Встроено в ядро аудита v2.0</td><td>Почти никто не проверяет</td><td>Продают как дорогую доп. услугу</td></tr>
+<tr><td><strong>Наглядность до оплаты</strong></td><td class="c-win">Живой PDF-разбор твоего сайта</td><td>Общий звонок с продажами</td><td>Презентация без твоих данных</td></tr>
+<tr><td><strong>Срок внедрения базового пакета</strong></td><td class="c-win">от 5 рабочих дней</td><td>Растягивают на 6 месяцев</td><td>от 2 месяцев</td></tr>
+<tr><td><strong>Стоимость старта</strong></td><td class="c-win">от 60 000 руб.</td><td>от 65 000 руб. в мес. без гарантий</td><td>от 250 000 руб.</td></tr>
+<tr><td><strong>Привязка к заявкам и кассе</strong></td><td class="c-win">Фокус на коммерческие страницы</td><td>Отчёты по мусорным ключам</td><td>Сложная бюрократия</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="sec-k">Ответы на жёсткие вопросы ЛПР</div>
+        <h2>Частые сомнения и прямые ответы</h2>
+        <div class="faq-list"><details class="faq-item"><summary>Что такое GEO и реально ли в России приходят клиенты из Алисы и нейропоиска?</summary><p>GEO это оптимизация сайта под ответы языковых моделей (Яндекс Нейро, Алиса, ChatGPT, Perplexity). Люди всё чаще спрашивают конкретную рекомендацию клиники, юриста или сервисной компании прямо в чате, и модели опираются на чистую структуру сайта, Schema.org и независимые площадки.</p></details>
+<details class="faq-item"><summary>Подойдёт ли это, если сайт сделан на Tilda, Bitrix или WordPress?</summary><p>Да, мы работаем со всеми популярными CMS в России (Bitrix, WordPress, Tilda, ModX, самописные сайты). Под каждую платформу готовим аккуратное внедрение без риска сломать дизайн.</p></details>
+<details class="faq-item"><summary>Можно ли увидеть разбор именно моего сайта перед тем, как что-то покупать?</summary><p>Конечно. Напиши в Telegram @papochkaaaaa адрес своего сайта, и мы прогоним его через наш движок и пришлём 2-страничный PDF-разбор с конкретными ошибками.</p></details>
+<details class="faq-item"><summary>Вы гарантируете первое место в Яндексе за неделю?</summary><p>Нет, и советую бежать от тех, кто такое обещает. Мы гарантируем 100% техническую чистоту, валидную разметку, открытость для 14 ботов и рост индекса готовности сайта, который даёт устойчивый органический трафик.</p></details>
+<details class="faq-item"><summary>Можно ли забрать сам движок аудита как инструмент для нашего отдела маркетинга?</summary><p>Да, если у тебя сеть филиалов или маркетинговое агентство, мы можем развернуть сам движок SEO и GEO v2.0 под твоим брендом на отдельном сервере.</p></details></div>
+      </div>
+    </section>
+
+    <section style="border-bottom:none;">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <span class="badge">Быстрый старт без длинных презентаций</span>
+            <h2 style="margin-top:12px;">Разберём твой процесс за 20 минут и покажем живой план</h2>
+            <p style="color:var(--muted);margin-top:8px;">Нажми кнопку справа: чат в Telegram <strong>@papochkaaaaa</strong> откроется с уже готовым сообщением по слову <strong>ГЕОАУДИТ</strong>. Общаешься напрямую со мной, без менеджеров продаж.</p>
+          </div>
+          <div class="cta-box">
+            <a class="btn btn-acc" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20SEO%20%D0%B8%20GEO-%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%20v2.0%20%28%D0%93%D0%95%D0%9E%D0%90%D0%A3%D0%94%D0%98%D0%A2%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Написать в Telegram (1 клик)</a>
+            <button type="button" class="kw-btn" id="copyKwBtn" data-kw="ГЕОАУДИТ">Скопировать слово: ГЕОАУДИТ</button>
+            <a class="btn btn-ghost" href="seo-geo-auditor-v2-b.html">Посмотреть деловую версию B</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mob-bar">
+    <div><div style="font-size:11px;color:var(--muted);">SEO и GEO-аудитор v2.0</div><strong>от 60 000 руб.</strong></div>
+    <a href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20SEO%20%D0%B8%20GEO-%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%20v2.0%20%28%D0%93%D0%95%D0%9E%D0%90%D0%A3%D0%94%D0%98%D0%A2%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Обсудить в Telegram</a>
+  </div>
+
+  <footer>
+    <div class="wrap f-flex">
+      <div>Артём Григорян · KONTUR AI · Продукт #03 · SEO и GEO-аудитор под Алису и нейропоиск</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="../artem.html">Личная страница</a>
+        <a href="../index.html">Все 21 продукт</a>
+        <a href="https://t.me/artem_grigoryan_ai" target="_blank" rel="noopener">Канал @artem_grigoryan_ai</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    (function() {
+      // Scroll progress
+      const prog = document.getElementById('scrollProg');
+      if (prog) {
+        window.addEventListener('scroll', function() {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          prog.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+        }, { passive: true });
+      }
+
+      // Interactive Live Micro-Simulator
+      const SIM = [{"title": "14 нейроботов", "body": "Проверяем robots.txt и HTTP-доступ для Yandex, Google, GPTBot, OAI-SearchBot, PerplexityBot", "badge": "Найдены 3 закрытых нейробота", "kind": "bad", "note": "После правки директив сайт открывается для цитирования в Алисе, Яндекс Нейро и ChatGPT."}, {"title": "Schema и llms.txt", "body": "Аудит JSON-LD (Organization, LocalBusiness, Service, FAQPage) и паспорта фактов llms.txt", "badge": "Готовый пакет разметки за 5 дней", "kind": "ok", "note": "Поисковики и нейросети начинают точно считывать твои услуги, цены, адреса и врачей."}, {"title": "PDF-отчёт Typst", "body": "Генерация 2-страничного брендового PDF-отчёта с приоритетами P0 и P1 и прогнозом трафика", "badge": "Сборка PDF за 162 миллисекунды", "kind": "ok", "note": "Ты получаешь живой PDF по своему сайту до оплаты и видишь каждую ошибку своими глазами."}];
+      const simBtns = document.querySelectorAll('[data-sim]');
+      function renderSim(idx) {
+        const item = SIM[idx] || SIM[0];
+        simBtns.forEach(function(b) { b.classList.toggle('active', Number(b.getAttribute('data-sim')) === idx); });
+        const t = document.getElementById('simTitle');
+        const b = document.getElementById('simBody');
+        const bg = document.getElementById('simBadge');
+        const n = document.getElementById('simNote');
+        if (t) t.textContent = item.title;
+        if (b) b.textContent = item.body;
+        if (bg) {
+          bg.textContent = item.badge;
+          bg.className = 'ui-b b-' + item.kind;
+        }
+        if (n) n.textContent = item.note;
+      }
+      simBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() { renderSim(Number(btn.getAttribute('data-sim'))); });
+      });
+      if (simBtns.length) renderSim(0);
+
+      // Dual-page PDF switcher if present
+      document.querySelectorAll('[data-pdf-src]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('[data-pdf-src]').forEach(function(x) { x.classList.remove('active'); });
+          btn.classList.add('active');
+          const img = document.getElementById('proofMainImg');
+          if (img) img.src = btn.getAttribute('data-pdf-src');
+        });
+      });
+
+      // Product-Specific ROI Calculator
+      const sA = document.getElementById('slA');
+      const sB = document.getElementById('slB');
+      const sC = document.getElementById('slC');
+      const uA = " виз.";
+      const uB = "%";
+      const uC = " руб.";
+      function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
+      function recalc() {
+        const a = Number(sA.value);
+        const b = Number(sB.value);
+        const c = Number(sC.value);
+        document.getElementById('outA').textContent = (a >= 1000 ? fmt(a) : a) + uA;
+        document.getElementById('outB').textContent = (b >= 1000 ? fmt(b) : b) + uB;
+        document.getElementById('outC').textContent = (c >= 1000 ? fmt(c) : c) + uC;
+        const monthly = Math.max(0, Math.round(a * (b / 100) * 0.025 * c));
+        const yearly = monthly * 12;
+        const payback = monthly > 0 ? Math.max(0.4, Math.round((60000 / monthly) * 10) / 10) : 0;
+        document.getElementById('kpiMonth').textContent = fmt(monthly) + ' руб.';
+        document.getElementById('kpiYear').textContent = fmt(yearly) + ' руб.';
+        document.getElementById('kpiPayback').textContent = payback > 0 ? (payback + ' мес.') : 'После диагностики';
+      }
+      [sA, sB, sC].forEach(function(el) { el.addEventListener('input', recalc); });
+      recalc();
+
+      // Copy keyword helper
+      const copyBtn = document.getElementById('copyKwBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function() {
+          const kw = copyBtn.getAttribute('data-kw');
+          if (navigator.clipboard) navigator.clipboard.writeText(kw).catch(function() {});
+          const old = copyBtn.textContent;
+          copyBtn.textContent = 'Скопировано: ' + kw;
+          setTimeout(function() { copyBtn.textContent = old; }, 2200);
+        });
+      }
+    })();
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Авито Автозагрузка из 1С и Биддер ставок · Деловое решение под ключ</title>
+  <meta name="description" content="Для опта, запчастей, спецтехники, стройматериалов и товарного бизнеса: твой каталог на Авито всегда совпадает со складом, а бюджет продвижения идёт только на позиции, которые реально приносят звонки и заказы." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Авито Автозагрузка из 1С и Биддер ставок",
+      "description": "Для опта, запчастей, спецтехники, стройматериалов и товарного бизнеса: твой каталог на Авито всегда совпадает со складом, а бюджет продвижения идёт только на позиции, которые реально приносят звонки и заказы.",
+      "areaServed": "RU",
+      "provider": {
+        "@type": "Organization",
+        "name": "Артём Григорян · Системное внедрение и аналитика",
+        "sameAs": "https://t.me/papochkaaaaa"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "90000",
+        "priceCurrency": "RUB",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "А если у нас каталог в Excel или на сайте, а не в 1С?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Подходит любой источник: Excel, Google Таблицы, YML-фид интернет-магазина, МойСклад или 1С. Настроим конвейер под тот формат, где сейчас живёт твой прайс."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Не сольёт ли биддер весь баланс за ночь из-за сбоя?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В код вшиты жёсткие предохранители: максимальная ставка, дневной потолок бюджета и мгновенная остановка с алертом в Telegram при любой аномалии."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Подойдёт ли это для услуг, а не только для товаров?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, для услуг с множеством районов, городов и направлений также собираем чистый XML-фид и следим за ценой контакта по каждой связке."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужен ли тариф Авито с Автозагрузкой?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, для официальной выгрузки XML нужен профессиональный тариф Авито с подключённой автозагрузкой. Поможем посчитать, выгоден ли он на твоём объёме ещё до старта."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли сочетать автозагрузку и ассистента чатов?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, это наша самая окупаемая пакетная связка для Авито: фид и биддер приводят дешёвый целевой трафик, а ассистент чатов (#08) моментально дожимает его до заявки."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --paper: #f7f5ef; --white: #ffffff; --ink: #0f172a; --muted: #475569; --line: #e3dfd4;
+      --acc: #b45309; --ok: #047857; --warn: #b45309; --bad: #be123c;
+      --display: "Manrope", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--paper); color: var(--ink); line-height: 1.62; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    #scrollProg { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 120; background: var(--acc); }
+
+    header { position: sticky; top: 0; z-index: 80; background: rgba(247,245,239,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1120px; margin: 0 auto; padding: 13px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--ink); }
+    .dot { width: 12px; height: 12px; border-radius: 3px; background: var(--acc); display: inline-block; }
+    .nav-links { display: flex; gap: 18px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
+    .nav-links a:hover { color: var(--acc); }
+    .sw-link { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font-size: 12px; font-weight: 700; color: var(--muted); }
+    .sw-link:hover { border-color: var(--acc); color: var(--acc); }
+
+    .b-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 12px; font-weight: 700; font-size: 14.5px; cursor: pointer; border: 1px solid transparent; transition: .18s; font-family: inherit; }
+    .b-btn-p { background: var(--acc); color: #ffffff; box-shadow: 0 8px 22px rgba(15,23,42,0.12); }
+    .b-btn-p:hover { filter: brightness(0.92); transform: translateY(-1px); }
+    .b-btn-out { background: var(--white); border-color: var(--line); color: var(--ink); }
+    .b-btn-out:hover { border-color: var(--acc); color: var(--acc); }
+
+    .b-hero { padding: 52px 0 56px; border-bottom: 1px solid var(--line); }
+    .b-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--acc); background: var(--white); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+    .b-hgrid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: start; }
+    h1 { font-family: var(--display); font-size: clamp(30px, 4vw, 48px); line-height: 1.10; letter-spacing: -0.03em; margin-bottom: 18px; color: #0c1220; }
+    h1 span { color: var(--acc); }
+    .b-lead { font-size: 17px; color: var(--muted); margin-bottom: 26px; max-width: 640px; }
+    .b-acts { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .b-aside { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: 0 12px 32px rgba(17,24,39,0.05); }
+    .b-aside-t { font-size: 11.5px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 14px; font-weight: 700; }
+    .b-kpis { display: grid; gap: 12px; }
+    .b-kpi { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .b-kpi:last-child { border-bottom: none; padding-bottom: 0; }
+    .b-kv { font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--acc); }
+    .b-kl { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    section { padding: 54px 0; border-bottom: 1px solid var(--line); }
+    .bg-white { background: var(--white); }
+    .b-k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--acc); font-weight: 700; margin-bottom: 8px; }
+    h2 { font-family: var(--display); font-size: clamp(24px, 3vw, 35px); letter-spacing: -0.025em; margin-bottom: 12px; color: #0c1220; }
+    .b-sub { font-size: 15.5px; color: var(--muted); max-width: 680px; margin-bottom: 26px; }
+
+    /* Light Interactive Micro-Simulator */
+    .sim-box { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+    .sim-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .sim-k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--acc); font-weight: 800; margin-bottom: 4px; }
+    .sim-head h3 { font-family: var(--display); font-size: 20px; color: var(--ink); }
+    .sim-hint { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .sim-tabs, .pdf-sw { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pdf-sw { margin-bottom: 12px; }
+    .sim-tab { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; transition: .15s; }
+    .sim-tab.active, .sim-tab:hover { border-color: var(--acc); color: #ffffff; background: var(--acc); }
+    .sim-stage { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .sim-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .sim-top strong { font-family: var(--display); font-size: 17px; }
+    .sim-body { font-size: 15px; color: var(--ink); margin-bottom: 12px; }
+    .sim-note { font-size: 13.8px; color: var(--acc); padding-top: 10px; border-top: 1px solid var(--line); font-weight: 600; }
+
+    .b-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .b-card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .b-step { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--acc); display: block; margin-bottom: 8px; }
+    .b-card h3 { font-family: var(--display); font-size: 16px; margin-bottom: 8px; }
+    .b-card p { font-size: 13.8px; color: var(--muted); }
+
+    .b-ba-list { display: grid; gap: 12px; }
+    .b-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .b-old, .b-new { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .b-old { border-left: 4px solid #e11d48; }
+    .b-new { border-left: 4px solid var(--acc); }
+    .b-old span, .b-new span { font-family: var(--mono); font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; display: block; margin-bottom: 6px; }
+    .b-old span { color: #be123c; }
+    .b-new span { color: var(--acc); }
+
+    .b-fit { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .b-fbox { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .b-fbox h3 { font-family: var(--display); font-size: 17px; margin-bottom: 12px; }
+    .b-flist { list-style: none; display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
+    .b-flist li { display: flex; gap: 10px; align-items: flex-start; }
+    .b-x { color: #be123c; margin-top: 3px; flex-shrink: 0; }
+
+    .b-visual { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; }
+    .b-frame { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+    .b-frame img { width: 100%; height: auto; max-height: 410px; object-fit: contain; border-radius: 10px; display: block; border: 1px solid var(--line); }
+    .b-cap { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+    .ui-list { display: grid; gap: 10px; }
+    .ui-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+    .ui-t { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .ui-s { font-size: 12.2px; color: var(--muted); margin-top: 2px; }
+    .ui-b { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+    .b-ok { background: #d1fae5; color: #065f46; }
+    .b-warn { background: #fef3c7; color: #92400e; }
+    .b-bad { background: #ffe4e6; color: #9f1239; }
+
+    .b-flow, .b-tl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+    .b-flow-item, .b-tl { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .b-fn { font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: var(--acc); margin-bottom: 6px; }
+    .b-flow-item h3 { font-family: var(--display); font-size: 15px; margin-bottom: 6px; }
+    .b-flow-item p, .b-tl p { font-size: 13.2px; color: var(--muted); }
+
+    .b-calc { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: 0 12px 32px rgba(17,24,39,0.04); }
+    .ctrl { margin-bottom: 18px; }
+    .ctrl-head { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; margin-bottom: 8px; }
+    .ctrl-head strong { font-family: var(--mono); color: var(--acc); white-space: nowrap; }
+    input[type="range"] { width: 100%; accent-color: var(--acc); cursor: pointer; }
+    .b-calc-res { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .b-res-row { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .b-res-lbl { font-size: 12.5px; color: var(--muted); }
+    .b-res-big { font-family: var(--mono); font-size: 28px; font-weight: 800; color: var(--acc); }
+    .b-res-mid { font-family: var(--mono); font-size: 18px; font-weight: 800; color: var(--ink); }
+
+    .b-offer { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; }
+    .b-box { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .b-price-box { background: var(--white); border: 2px solid var(--acc); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .b-list { list-style: none; display: grid; gap: 12px; margin-top: 14px; }
+    .b-list li { display: flex; gap: 10px; align-items: center; justify-content: space-between; font-size: 14.2px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+    .st-name { flex: 1; }
+    .st-val { font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    .b-total { display: flex; justify-content: space-between; margin-top: 14px; font-size: 14.5px; }
+    .b-total s { font-family: var(--mono); color: var(--muted); }
+    .b-chk { color: var(--acc); flex-shrink: 0; }
+    .b-price { font-family: var(--mono); font-size: 34px; font-weight: 800; color: var(--acc); }
+    .b-meta { display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14px; }
+    .b-mrow { display: flex; justify-content: space-between; gap: 10px; }
+    .b-mrow span { color: var(--muted); }
+
+    .b-tbl { overflow-x: auto; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
+    table { width: 100%; border-collapse: collapse; min-width: 660px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+    th { background: var(--paper); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    td.b-win { font-weight: 700; color: var(--acc); background: rgba(15,92,99,0.05); }
+    tr:last-child td { border-bottom: none; }
+
+    .b-faqs { display: grid; gap: 10px; }
+    .b-faq { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+    .b-faq summary { font-weight: 700; font-size: 15.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    .b-faq summary::after { content: "+"; font-family: var(--mono); color: var(--acc); font-size: 18px; }
+    .b-faq[open] summary::after { content: "−"; }
+    .b-faq p { margin-top: 10px; color: var(--muted); font-size: 14.5px; }
+
+    .b-cta { background: #111827; color: #f9fafb; border-radius: 22px; padding: 34px 28px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 22px; align-items: center; }
+    .b-cta h2 { color: #ffffff; }
+    .b-cta p { color: #cbd5e1; margin-top: 8px; }
+    .b-cta-btns { display: flex; flex-direction: column; gap: 10px; }
+    .kw-btn { background: rgba(255,255,255,0.08); border: 1px dashed #94a3b8; color: #f8fafc; padding: 10px 14px; border-radius: 10px; font-family: var(--mono); font-size: 13px; cursor: pointer; }
+    footer { padding: 26px 0 86px; font-size: 13px; color: var(--muted); }
+    .f-row { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+    .mob-bar { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 12px 30px rgba(15,23,42,0.14); }
+    .mob-bar strong { font-family: var(--mono); font-size: 13px; color: var(--acc); }
+    .mob-bar a { padding: 9px 15px; border-radius: 10px; background: var(--acc); color: #ffffff; font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .b-hgrid, .b-visual, .b-calc, .b-offer, .b-cta, .b-fit { grid-template-columns: 1fr; }
+      .b-grid4, .b-flow, .b-tl-grid { grid-template-columns: repeat(2, 1fr); }
+      .b-ba { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .b-grid4, .b-flow, .b-tl-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .ui-row { flex-direction: column; align-items: flex-start; }
+      .mob-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProg"></div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#top"><span class="dot"></span><span>Авито Автозагрузка и Биддер</span></a>
+      <div class="nav-links">
+        <a href="#how">Тест-драйв</a>
+        <a href="#benefits">Эффект</a>
+        <a href="#calc">Расчёт</a>
+        <a href="#terms">Условия</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <a class="sw-link" href="avito-autoload-bidder-a.html">Инженерная A</a>
+        <a class="sw-link" href="../index.html">Каталог</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="b-hero">
+      <div class="wrap">
+        <div class="b-eyebrow">Авито и каталог · Белый API · Запуск от 10 рабочих дней</div>
+        <div class="b-hgrid">
+          <div>
+            <h1>Порядок в каталоге Авито и до 30% <span>экономии рекламного бюджета</span></h1>
+            <p class="b-lead">Для опта, запчастей, спецтехники, стройматериалов и товарного бизнеса: твой каталог на Авито всегда совпадает со складом, а бюджет продвижения идёт только на позиции, которые реально приносят звонки и заказы.</p>
+            <div class="b-acts">
+              <a class="b-btn b-btn-p" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%90%D0%B2%D0%B8%D1%82%D0%BE%20%D0%90%D0%B2%D1%82%D0%BE%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0%20%D0%B8%20%D0%91%D0%B8%D0%B4%D0%B4%D0%B5%D1%80%20%28%D0%90%D0%92%D0%98%D0%A2%D0%9EXML%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Запросить разбор задачи</a>
+              <a class="b-btn b-btn-out" href="#how">Покликать примеры работы</a>
+              
+            </div>
+          </div>
+          <aside class="b-aside">
+            <div class="b-aside-t">Ключевые ориентиры проекта</div>
+            <div class="b-kpis"><div class="b-kpi"><div class="b-kv">до 30%</div><div class="b-kl">экономии рекламного бюджета на Авито</div></div>
+<div class="b-kpi"><div class="b-kv">100% синхрон</div><div class="b-kl">остатков и цен с 1С и МойСклад</div></div>
+<div class="b-kpi"><div class="b-kv">Белый API</div><div class="b-kl">официальная Автозагрузка и Stats API</div></div></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <section id="how" class="bg-white">
+      <div class="wrap">
+        <div class="b-k">Наглядный тест-драйв и порядок работы</div>
+        <h2>Посмотри на реальных примерах, как это работает</h2>
+        <p class="b-sub">Переключай сценарии ниже: спокойное внедрение без поломки твоих привычных программ и с полным контролем руководителя.</p>
+        
+        
+    <div class="sim-box">
+      <div class="sim-head">
+        <div>
+          <div class="sim-k">Интерактивный тест-драйв сценария</div>
+          <h3>Посмотри живые правила биддера и XML-фида</h3>
+          <p class="sim-hint">Нажми на событие из 1С или Avito Stats API, чтобы увидеть автоматическую реакцию системы:</p>
+        </div>
+        <div class="sim-tabs"><button type="button" class="sim-tab active" data-sim="0">Товар продан в 1С</button><button type="button" class="sim-tab" data-sim="1">Перегрев ставки (CPL)</button><button type="button" class="sim-tab" data-sim="2">Хит с дешёвым лидом</button></div>
+      </div>
+      <div class="sim-stage">
+        <div class="sim-top">
+          <strong id="simTitle"></strong>
+          <span id="simBadge" class="ui-b b-ok"></span>
+        </div>
+        <p id="simBody" class="sim-body"></p>
+        <div id="simNote" class="sim-note"></div>
+      </div>
+    </div>
+        <div class="b-visual" style="margin-top:22px;">
+          <div class="b-frame">
+            
+            <img id="proofMainImg" src="../assets/oss-changedetection.png" alt="Авито Автозагрузка и Биддер" loading="lazy" />
+            <div class="b-cap">Пример модуля мониторинга изменений и рыночных сигналов на базе открытой платформы changedetection.io (Apache-2.0), который дополняет нашу белую связку Автозагрузки и Stats API Авито.</div>
+          </div>
+          <div>
+            <h3 style="margin-bottom:12px;font-size:17px;">Пульт автозагрузки и биддера Авито (пример)</h3>
+            <div class="ui-list"><div class="ui-row ui-ok">
+          <div><div class="ui-t">XML-фид из 1С (428 позиций)</div><div class="ui-s">Пройдена автопроверка тегов · 14 проданных снято</div></div>
+          <span class="ui-b b-ok">Выгружено в 10:00</span>
+        </div>
+<div class="ui-row ui-ok">
+          <div><div class="ui-t">Категория Автозапчасти (Москва)</div><div class="ui-s">Средняя цена контакта 165 руб. (норма до 220 руб.)</div></div>
+          <span class="ui-b b-ok">Ставка +15%</span>
+        </div>
+<div class="ui-row ui-bad">
+          <div><div class="ui-t">Лот #882 · Станок фрезерный</div><div class="ui-s">410 просмотров · 0 контактов · расход 2 450 руб.</div></div>
+          <span class="ui-b b-bad">Продвижение пауза</span>
+        </div>
+<div class="ui-row ui-warn">
+          <div><div class="ui-t">Мониторинг цен конкурентов (Топ-10)</div><div class="ui-s">2 конкурента подняли цену на 8% по ключевой группе</div></div>
+          <span class="ui-b b-warn">Отчёт в Telegram</span>
+        </div></div>
+            <div style="margin-top:14px;"></div>
+          </div>
+        </div>
+        <div class="b-flow"><div class="b-flow-item"><div class="b-fn">Этап 1</div><h3>Выгрузка из 1С / МойСклад</h3><p>Забираем остатки, цены, характеристики и фото по расписанию</p></div>
+<div class="b-flow-item"><div class="b-fn">Этап 2</div><h3>Сборка и проверка XML-фида</h3><p>Уникализация заголовков и описаний, валидация полей под категории Авито</p></div>
+<div class="b-flow-item"><div class="b-fn">Этап 3</div><h3>Анализ через Avito Stats API</h3><p>Ежедневный расчёт просмотров, контактов и цены лида по каждому объявлению</p></div>
+<div class="b-flow-item"><div class="b-fn">Этап 4</div><h3>Умная корректировка ставок</h3><p>Усиливаем хиты и ставим на паузу сжигатели бюджета в рамках лимита</p></div></div>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <div class="wrap">
+        <div class="b-k">Бизнес-результат без лишнего шума</div>
+        <h2>За что собственники выбирают этот подход</h2>
+        <div class="b-grid4"><article class="b-card"><span class="b-step">01</span><h3>Желанный результат</h3><p>Объявления всегда актуальны по ценам и наличию, выдача охватывает все твои города и модели, а деньги на продвижение перестают сгорать на пустых кликах.</p></article>
+<article class="b-card"><span class="b-step">02</span><h3>Вероятность и контроль</h3><p>XML-генератор проверяет каждый тег до выгрузки по схеме Авито, а биддер ставок работает строго внутри заданных тобой дневных лимитов в рублях.</p></article>
+<article class="b-card"><span class="b-step">03</span><h3>Минимальный срок</h3><p>Разбор твоей номенклатуры до 3 дней, сборка фида и правил управления ставками от 10 рабочих дней.</p></article>
+<article class="b-card"><span class="b-step">04</span><h3>Минимум усилий команды</h3><p>Менеджер меняет цену или продаёт товар в 1С, и объявление на Авито обновляется или снимается само по расписанию.</p></article></div>
+      </div>
+    </section>
+
+    <section class="bg-white">
+      <div class="wrap">
+        <div class="b-k">Практика до и после + Честный фильтр</div>
+        <h2>Что меняется в работе и кому решение реально подходит</h2>
+        <div class="b-ba-list"><div class="b-ba"><div class="b-old"><span>Ситуация сейчас</span><p>Авитолог руками правит 150 объявлений в неделю, проданные товары висят активными и тратят бюджет за просмотры.</p></div><div class="b-new"><span>После внедрения</span><p>Фид сам обновляет цены и снимает нулевые остатки из 1С каждый час без участия людей.</p></div></div>
+<div class="b-ba"><div class="b-old"><span>Ситуация сейчас</span><p>Включили X5 продвижение на всё подряд, бюджет улетел за 4 дня, а по половине позиций ни одного контакта.</p></div><div class="b-new"><span>После внедрения</span><p>Биддер каждый день сверяет цену контакта (CPL) по официальному Stats API и перекидывает ставки на конверсионные лоты.</p></div></div>
+<div class="b-ba"><div class="b-old"><span>Ситуация сейчас</span><p>Одинаковые описания и фото дублей приводят к отклонению объявлений модерацией Авито.</p></div><div class="b-new"><span>После внедрения</span><p>Генератор собирает уникальные коммерческие тексты и метаданные под требования категорий Авито.</p></div></div>
+<div class="b-ba"><div class="b-old"><span>Ситуация сейчас</span><p>Непонятно, какие города и категории реально приносят дешёвый контакт, а где конкуренты перегрели аукцион.</p></div><div class="b-new"><span>После внедрения</span><p>Прозрачная аналитика в разрезе каждого объявления, города и цены контакта с алертом в Telegram.</p></div></div></div>
+        <div class="b-fit">
+          <div class="b-fbox"><h3>Кому это окупится быстро</h3><ul class="b-flist"><li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Магазины запчастей, стройматериалов, оборудования и опт от 50 активных позиций.</span></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Бизнес с бюджетом продвижения на Авито от 80 000 руб. в мес. и учётом в 1С / МойСклад / Excel.</span></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Компании, где авитолог тратит полнедели на ручное обновление цен и остатков.</span></li></ul></div>
+          <div class="b-fbox"><h3>Кому честно отговорим покупать</h3><ul class="b-flist"><li><span class="b-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span>Если у тебя всего 5 статичных объявлений и бюджет 10 000 руб. в мес.</span></li>
+<li><span class="b-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span>Если ты не готов использовать официальный профессиональный тариф Авито с Автозагрузкой.</span></li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="wrap">
+        <div class="b-k">Калькулятор окупаемости</div>
+        <h2>Посчитай экономию на бюджете Авито и ручном ведении каталога</h2>
+        <p class="b-sub">Выставь реальные цифры своей компании и оцени спокойный прогноз возврата вложений.</p>
+        <div class="b-calc">
+          <div><div class="ctrl">
+          <div class="ctrl-head"><label for="slA">Бюджет на продвижение Авито в месяц (руб.)</label><strong id="outA"></strong></div>
+          <input type="range" id="slA" min="30000" max="1000000" step="10000" value="180000" />
+        </div>
+<div class="ctrl">
+          <div class="ctrl-head"><label for="slB">Ожидаемая экономия бюджета за счёт биддера (%)</label><strong id="outB"></strong></div>
+          <input type="range" id="slB" min="10" max="35" step="5" value="25" />
+        </div>
+<div class="ctrl">
+          <div class="ctrl-head"><label for="slC">Затраты на ручного авитолога в месяц (руб.)</label><strong id="outC"></strong></div>
+          <input type="range" id="slC" min="0" max="120000" step="10000" value="40000" />
+        </div></div>
+          <div class="b-calc-res">
+            <div class="b-res-row"><div class="b-res-lbl">Оценка эффекта в месяц</div><div class="b-res-big" id="kpiMonth"></div></div>
+            <div class="b-res-row"><div class="b-res-lbl">Эффект за год работы</div><div class="b-res-mid" id="kpiYear"></div></div>
+            <div class="b-res-row" style="border-bottom:none;"><div class="b-res-lbl">Срок окупаемости (от 90 000 руб.)</div><div class="b-res-mid" id="kpiPayback"></div></div>
+            <p style="font-size:12.8px;color:var(--muted);">Учитываем прямую экономию на ставках плюс сокращение рутинной ручной перебивки объявлений на 60%.</p>
+            <a class="b-btn b-btn-p" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%90%D0%B2%D0%B8%D1%82%D0%BE%20%D0%90%D0%B2%D1%82%D0%BE%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0%20%D0%B8%20%D0%91%D0%B8%D0%B4%D0%B4%D0%B5%D1%80%20%28%D0%90%D0%92%D0%98%D0%A2%D0%9EXML%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Получить расчёт под твою компанию</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms" class="bg-white">
+      <div class="wrap">
+        <div class="b-k">Прозрачные условия, состав и этапы</div>
+        <h2>Что входит в запуск и как движемся по дням</h2>
+        <div class="b-offer">
+          <div class="b-box">
+            <h3>Полная комплектация (рыночный эквивалент)</h3>
+            <ul class="b-list"><li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Коннектор 1С / МойСклад / Excel к валидному XML-фиду Авито</span><strong class="st-val">60 000 руб.</strong></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Автопроверка тегов категорий и уникализация текстов под модерацию</span><strong class="st-val">40 000 руб.</strong></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Алгоритмический биддер ставок по Stats API с дневным стоп-лимитом</span><strong class="st-val">55 000 руб.</strong></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Утренний отчёт лучших и сливных объявлений в Telegram</span><strong class="st-val">20 000 руб.</strong></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Тестирование на 20 сценариях и запуск под ключ</span><strong class="st-val">20 000 руб.</strong></li></ul>
+            <div class="b-total"><span>Стоимость частей по отдельности:</span><s>195 000 руб.</s></div>
+          </div>
+          <div class="b-price-box">
+            <div><div style="font-size:13px;font-weight:700;color:var(--muted);">Внедрение под ключ</div><div class="b-price">от 90 000 руб.</div></div>
+            <div class="b-meta">
+              <div class="b-mrow"><span>Ориентир запуска</span><strong>от 10 рабочих дней</strong></div>
+              <div class="b-mrow"><span>Диагностика до 5 дней</span><strong>бесплатный разбор прайса</strong></div>
+              <div class="b-mrow"><span>Сопровождение (по желанию)</span><strong>35 000 руб. в мес.</strong></div>
+              <div class="b-mrow"><span>Приёмка качества</span><strong>20 сценариев клиента</strong></div>
+            </div>
+            <p style="font-size:13px;color:var(--muted);">Сумма платной диагностики 45 000 руб. на 100% засчитывается в запуск. Все данные и права остаются на твоей стороне в РФ.</p>
+            <a class="b-btn b-btn-p" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%90%D0%B2%D0%B8%D1%82%D0%BE%20%D0%90%D0%B2%D1%82%D0%BE%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0%20%D0%B8%20%D0%91%D0%B8%D0%B4%D0%B4%D0%B5%D1%80%20%28%D0%90%D0%92%D0%98%D0%A2%D0%9EXML%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Обсудить запуск с Артёмом</a>
+          </div>
+        </div>
+        <div class="b-tl-grid"><div class="b-tl"><div class="b-fn">День 1</div><p>Разбираем твой прайс 1С/Excel и текущую статистику расходов в Авито.</p></div>
+<div class="b-tl"><div class="b-fn">День 4</div><p>Собираем валидный XML-фид и тестируем автоснятие нулевых остатков.</p></div>
+<div class="b-tl"><div class="b-fn">День 7</div><p>Настраиваем правила биддера по CPL и жёсткие дневные лимиты бюджета.</p></div>
+<div class="b-tl"><div class="b-fn">День 10</div><p>Запускаем синхронизацию по расписанию и ежедневную сводку в Telegram.</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="b-k">Сравнение с альтернативами</div>
+        <h2>Как это решение выглядит на фоне других вариантов</h2>
+        <div class="b-tbl">
+          <table>
+            <thead><tr><th>Параметр</th><th>Наше решение под ключ</th><th>Массовые сервисы / серые методы</th><th>Расширение штата / интегратор</th></tr></thead>
+            <tbody><tr><td><strong>Актуальность цен и остатков</strong></td><td class="b-win">Автосинхрон с 1С каждый час</td><td>Обновляется раз в неделю руками</td><td>Дорогая доработка у веб-студии</td></tr>
+<tr><td><strong>Контроль слива бюджета</strong></td><td class="b-win">Ежедневные правила в коде</td><td>Проверяют раз в месяц по факту</td><td>Ручное перещёлкивание ставок</td></tr>
+<tr><td><strong>Соответствие правилам Авито</strong></td><td class="b-win">Официальный API и XML</td><td>Частые баны за дубли</td><td>Зависимость от конкретного фрилансера</td></tr>
+<tr><td><strong>Срок запуска</strong></td><td class="b-win">от 10 рабочих дней</td><td>Долгая ручная заливка</td><td>от 1 месяца</td></tr>
+<tr><td><strong>Бюджет старта</strong></td><td class="b-win">от 90 000 руб.</td><td>от 45 000 руб./мес. + перерасход бюджета</td><td>от 250 000 руб.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="bg-white">
+      <div class="wrap">
+        <div class="b-k">Вопросы и ответы</div>
+        <h2>Что чаще всего уточняют руководители перед стартом</h2>
+        <div class="b-faqs"><details class="b-faq"><summary>А если у нас каталог в Excel или на сайте, а не в 1С?</summary><p>Подходит любой источник: Excel, Google Таблицы, YML-фид интернет-магазина, МойСклад или 1С. Настроим конвейер под тот формат, где сейчас живёт твой прайс.</p></details>
+<details class="b-faq"><summary>Не сольёт ли биддер весь баланс за ночь из-за сбоя?</summary><p>В код вшиты жёсткие предохранители: максимальная ставка, дневной потолок бюджета и мгновенная остановка с алертом в Telegram при любой аномалии.</p></details>
+<details class="b-faq"><summary>Подойдёт ли это для услуг, а не только для товаров?</summary><p>Да, для услуг с множеством районов, городов и направлений также собираем чистый XML-фид и следим за ценой контакта по каждой связке.</p></details>
+<details class="b-faq"><summary>Нужен ли тариф Авито с Автозагрузкой?</summary><p>Да, для официальной выгрузки XML нужен профессиональный тариф Авито с подключённой автозагрузкой. Поможем посчитать, выгоден ли он на твоём объёме ещё до старта.</p></details>
+<details class="b-faq"><summary>Можно ли сочетать автозагрузку и ассистента чатов?</summary><p>Да, это наша самая окупаемая пакетная связка для Авито: фид и биддер приводят дешёвый целевой трафик, а ассистент чатов (#08) моментально дожимает его до заявки.</p></details></div>
+      </div>
+    </section>
+
+    <section style="border-bottom:none;">
+      <div class="wrap">
+        <div class="b-cta">
+          <div>
+            <h2>Готов посмотреть, как это сработает в твоей компании?</h2>
+            <p>Нажми кнопку справа: чат в Telegram <strong>@papochkaaaaa</strong> откроется с уже готовым сообщением по слову <strong>АВИТОXML</strong>. Проведём короткий деловой разбор на твоих реальных цифрах.</p>
+          </div>
+          <div class="b-cta-btns">
+            <a class="b-btn b-btn-p" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%90%D0%B2%D0%B8%D1%82%D0%BE%20%D0%90%D0%B2%D1%82%D0%BE%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0%20%D0%B8%20%D0%91%D0%B8%D0%B4%D0%B4%D0%B5%D1%80%20%28%D0%90%D0%92%D0%98%D0%A2%D0%9EXML%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Написать в Telegram (1 клик)</a>
+            <button type="button" class="kw-btn" id="copyKwBtn" data-kw="АВИТОXML">Скопировать слово: АВИТОXML</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mob-bar">
+    <div><div style="font-size:11px;color:var(--muted);">Авито Автозагрузка и Биддер</div><strong>от 90 000 руб.</strong></div>
+    <a href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%90%D0%B2%D0%B8%D1%82%D0%BE%20%D0%90%D0%B2%D1%82%D0%BE%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0%20%D0%B8%20%D0%91%D0%B8%D0%B4%D0%B4%D0%B5%D1%80%20%28%D0%90%D0%92%D0%98%D0%A2%D0%9EXML%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Запросить разбор</a>
+  </div>
+
+  <footer>
+    <div class="wrap f-row">
+      <div>Артём Григорян · Авито Автозагрузка из 1С и Биддер ставок · Прямой контакт @papochkaaaaa</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="avito-autoload-bidder-a.html">Инженерная версия A</a>
+        <a href="../artem.html">Об авторе</a>
+        <a href="../index.html">Все решения</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    (function() {
+      // Scroll progress
+      const prog = document.getElementById('scrollProg');
+      if (prog) {
+        window.addEventListener('scroll', function() {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          prog.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+        }, { passive: true });
+      }
+
+      // Interactive Live Micro-Simulator
+      const SIM = [{"title": "Товар продан в 1С", "body": "Позиция #418 обнулилась на складе · автозагрузка сняла объявление в ближайший час", "badge": "0 руб. сгоревших кликов", "kind": "ok", "note": "Покупатели не звонят по проданному товару, а бюджет не утекает впустую."}, {"title": "Перегрев ставки (CPL)", "body": "Лот #882 собрал 410 просмотров, сжёг 2 450 руб. и дал 0 контактов (лимит CPL 400 руб.)", "badge": "Продвижение на паузу · Алерт", "kind": "bad", "note": "Сэкономленный бюджет автоматически перераспределён на 3 конверсионных хита."}, {"title": "Хит с дешёвым лидом", "body": "Категория Автозапчасти Москва даёт контакт по 165 руб. при норме до 220 руб.", "badge": "Ставка +15% в рамках лимита", "kind": "ok", "note": "Жёсткий суточный потолок бюджета в коде гарантирует защиту от ночного перерасхода."}];
+      const simBtns = document.querySelectorAll('[data-sim]');
+      function renderSim(idx) {
+        const item = SIM[idx] || SIM[0];
+        simBtns.forEach(function(b) { b.classList.toggle('active', Number(b.getAttribute('data-sim')) === idx); });
+        const t = document.getElementById('simTitle');
+        const b = document.getElementById('simBody');
+        const bg = document.getElementById('simBadge');
+        const n = document.getElementById('simNote');
+        if (t) t.textContent = item.title;
+        if (b) b.textContent = item.body;
+        if (bg) {
+          bg.textContent = item.badge;
+          bg.className = 'ui-b b-' + item.kind;
+        }
+        if (n) n.textContent = item.note;
+      }
+      simBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() { renderSim(Number(btn.getAttribute('data-sim'))); });
+      });
+      if (simBtns.length) renderSim(0);
+
+      // Dual-page PDF switcher if present
+      document.querySelectorAll('[data-pdf-src]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('[data-pdf-src]').forEach(function(x) { x.classList.remove('active'); });
+          btn.classList.add('active');
+          const img = document.getElementById('proofMainImg');
+          if (img) img.src = btn.getAttribute('data-pdf-src');
+        });
+      });
+
+      // Product-Specific ROI Calculator
+      const sA = document.getElementById('slA');
+      const sB = document.getElementById('slB');
+      const sC = document.getElementById('slC');
+      const uA = " руб.";
+      const uB = "%";
+      const uC = " руб.";
+      function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
+      function recalc() {
+        const a = Number(sA.value);
+        const b = Number(sB.value);
+        const c = Number(sC.value);
+        document.getElementById('outA').textContent = (a >= 1000 ? fmt(a) : a) + uA;
+        document.getElementById('outB').textContent = (b >= 1000 ? fmt(b) : b) + uB;
+        document.getElementById('outC').textContent = (c >= 1000 ? fmt(c) : c) + uC;
+        const monthly = Math.max(0, Math.round(a * (b / 100) + c * 0.6));
+        const yearly = monthly * 12;
+        const payback = monthly > 0 ? Math.max(0.4, Math.round((90000 / monthly) * 10) / 10) : 0;
+        document.getElementById('kpiMonth').textContent = fmt(monthly) + ' руб.';
+        document.getElementById('kpiYear').textContent = fmt(yearly) + ' руб.';
+        document.getElementById('kpiPayback').textContent = payback > 0 ? (payback + ' мес.') : 'После диагностики';
+      }
+      [sA, sB, sC].forEach(function(el) { el.addEventListener('input', recalc); });
+      recalc();
+
+      // Copy keyword helper
+      const copyBtn = document.getElementById('copyKwBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function() {
+          const kw = copyBtn.getAttribute('data-kw');
+          if (navigator.clipboard) navigator.clipboard.writeText(kw).catch(function() {});
+          const old = copyBtn.textContent;
+          copyBtn.textContent = 'Скопировано: ' + kw;
+          setTimeout(function() { copyBtn.textContent = old; }, 2200);
+        });
+      }
+    })();
+    
+  </script>
+</body>
+</html>

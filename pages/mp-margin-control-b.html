@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контроль чистой маржи и стока Ozon и WB · Деловое решение под ключ</title>
+  <meta name="description" content="В 2026 году на маркетплейсах побеждает тот, кто считает юнит-экономику каждый день, а не раз в квартал. Личная система аналитики на твоём сервере без ограничений по числу SKU и переплат за тарифы." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Контроль чистой маржи и стока Ozon и WB",
+      "description": "В 2026 году на маркетплейсах побеждает тот, кто считает юнит-экономику каждый день, а не раз в квартал. Личная система аналитики на твоём сервере без ограничений по числу SKU и переплат за тарифы.",
+      "areaServed": "RU",
+      "provider": {
+        "@type": "Organization",
+        "name": "Артём Григорян · KONTUR AI",
+        "sameAs": "https://t.me/papochkaaaaa"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "120000",
+        "priceCurrency": "RUB",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Безопасно ли передавать API-ключи WB и Ozon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, ты выдаёшь ключи строго с правами чтения статистики и отчётов (без права менять цены или заказы), а вся база разворачивается на твоём личном сервере в РФ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Умеет ли система считать самовыкупы, брак и расходы на фулфилмент?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, закладываем в расчёт отдельную таблицу твоих реальных партийных расходов и себестоимости, чтобы цифры в кабинете сходились с банковским счётом."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "А если у нас 3 разных ИП на Wildberries и Ozon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Сводим все ИП в единый управленческий дашборд собственника с возможностью переключения по каждому юрлицу в 1 клик."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как учитываются еженедельные финотчёты WB с запоздалыми штрафами?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Движок делает оперативный ежедневный расчёт по заказам, а при выходе официального недельного отчёта WB автоматически пересчитывает фактические комиссии, хранение и штрафы до копейки."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Поможете навести порядок в себестоимости, если сейчас таблицы вразнобой?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, на этапе старта даём чистый шаблон партии и настраиваем автоматическую сверку при изменении закупочных цен."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --paper: #f7f5ef; --white: #ffffff; --ink: #0f172a; --muted: #475569; --line: #e3dfd4;
+      --acc: #b45309; --ok: #047857; --warn: #b45309; --bad: #be123c;
+      --display: "Manrope", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--paper); color: var(--ink); line-height: 1.62; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    #scrollProg { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 120; background: var(--acc); }
+
+    header { position: sticky; top: 0; z-index: 80; background: rgba(247,245,239,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1120px; margin: 0 auto; padding: 13px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--ink); }
+    .dot { width: 12px; height: 12px; border-radius: 3px; background: var(--acc); display: inline-block; }
+    .nav-links { display: flex; gap: 18px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
+    .nav-links a:hover { color: var(--acc); }
+    .sw-link { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font-size: 12px; font-weight: 700; color: var(--muted); }
+    .sw-link:hover { border-color: var(--acc); color: var(--acc); }
+
+    .b-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 12px; font-weight: 700; font-size: 14.5px; cursor: pointer; border: 1px solid transparent; transition: .18s; font-family: inherit; }
+    .b-btn-p { background: var(--acc); color: #ffffff; box-shadow: 0 8px 22px rgba(15,23,42,0.12); }
+    .b-btn-p:hover { filter: brightness(0.92); transform: translateY(-1px); }
+    .b-btn-out { background: var(--white); border-color: var(--line); color: var(--ink); }
+    .b-btn-out:hover { border-color: var(--acc); color: var(--acc); }
+
+    .b-hero { padding: 52px 0 56px; border-bottom: 1px solid var(--line); }
+    .b-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--acc); background: var(--white); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+    .b-hgrid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: start; }
+    h1 { font-family: var(--display); font-size: clamp(30px, 4vw, 48px); line-height: 1.10; letter-spacing: -0.03em; margin-bottom: 18px; color: #0c1220; }
+    h1 span { color: var(--acc); }
+    .b-lead { font-size: 17px; color: var(--muted); margin-bottom: 26px; max-width: 640px; }
+    .b-acts { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .b-aside { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: 0 12px 32px rgba(17,24,39,0.05); }
+    .b-aside-t { font-size: 11.5px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 14px; font-weight: 700; }
+    .b-kpis { display: grid; gap: 12px; }
+    .b-kpi { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .b-kpi:last-child { border-bottom: none; padding-bottom: 0; }
+    .b-kv { font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--acc); }
+    .b-kl { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    section { padding: 54px 0; border-bottom: 1px solid var(--line); }
+    .bg-white { background: var(--white); }
+    .b-k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--acc); font-weight: 700; margin-bottom: 8px; }
+    h2 { font-family: var(--display); font-size: clamp(24px, 3vw, 35px); letter-spacing: -0.025em; margin-bottom: 12px; color: #0c1220; }
+    .b-sub { font-size: 15.5px; color: var(--muted); max-width: 680px; margin-bottom: 26px; }
+
+    /* Light Interactive Micro-Simulator */
+    .sim-box { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+    .sim-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .sim-k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--acc); font-weight: 800; margin-bottom: 4px; }
+    .sim-head h3 { font-family: var(--display); font-size: 20px; color: var(--ink); }
+    .sim-hint { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .sim-tabs, .pdf-sw { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pdf-sw { margin-bottom: 12px; }
+    .sim-tab { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; transition: .15s; }
+    .sim-tab.active, .sim-tab:hover { border-color: var(--acc); color: #ffffff; background: var(--acc); }
+    .sim-stage { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .sim-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .sim-top strong { font-family: var(--display); font-size: 17px; }
+    .sim-body { font-size: 15px; color: var(--ink); margin-bottom: 12px; }
+    .sim-note { font-size: 13.8px; color: var(--acc); padding-top: 10px; border-top: 1px solid var(--line); font-weight: 600; }
+
+    .b-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .b-card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .b-step { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--acc); display: block; margin-bottom: 8px; }
+    .b-card h3 { font-family: var(--display); font-size: 16px; margin-bottom: 8px; }
+    .b-card p { font-size: 13.8px; color: var(--muted); }
+
+    .b-ba-list { display: grid; gap: 12px; }
+    .b-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .b-old, .b-new { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .b-old { border-left: 4px solid #e11d48; }
+    .b-new { border-left: 4px solid var(--acc); }
+    .b-old span, .b-new span { font-family: var(--mono); font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; display: block; margin-bottom: 6px; }
+    .b-old span { color: #be123c; }
+    .b-new span { color: var(--acc); }
+
+    .b-fit { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .b-fbox { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .b-fbox h3 { font-family: var(--display); font-size: 17px; margin-bottom: 12px; }
+    .b-flist { list-style: none; display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
+    .b-flist li { display: flex; gap: 10px; align-items: flex-start; }
+    .b-x { color: #be123c; margin-top: 3px; flex-shrink: 0; }
+
+    .b-visual { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; }
+    .b-frame { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+    .b-frame img { width: 100%; height: auto; max-height: 410px; object-fit: contain; border-radius: 10px; display: block; border: 1px solid var(--line); }
+    .b-cap { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+    .ui-list { display: grid; gap: 10px; }
+    .ui-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+    .ui-t { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .ui-s { font-size: 12.2px; color: var(--muted); margin-top: 2px; }
+    .ui-b { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+    .b-ok { background: #d1fae5; color: #065f46; }
+    .b-warn { background: #fef3c7; color: #92400e; }
+    .b-bad { background: #ffe4e6; color: #9f1239; }
+
+    .b-flow, .b-tl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+    .b-flow-item, .b-tl { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .b-fn { font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: var(--acc); margin-bottom: 6px; }
+    .b-flow-item h3 { font-family: var(--display); font-size: 15px; margin-bottom: 6px; }
+    .b-flow-item p, .b-tl p { font-size: 13.2px; color: var(--muted); }
+
+    .b-calc { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: 0 12px 32px rgba(17,24,39,0.04); }
+    .ctrl { margin-bottom: 18px; }
+    .ctrl-head { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; margin-bottom: 8px; }
+    .ctrl-head strong { font-family: var(--mono); color: var(--acc); white-space: nowrap; }
+    input[type="range"] { width: 100%; accent-color: var(--acc); cursor: pointer; }
+    .b-calc-res { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .b-res-row { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .b-res-lbl { font-size: 12.5px; color: var(--muted); }
+    .b-res-big { font-family: var(--mono); font-size: 28px; font-weight: 800; color: var(--acc); }
+    .b-res-mid { font-family: var(--mono); font-size: 18px; font-weight: 800; color: var(--ink); }
+
+    .b-offer { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; }
+    .b-box { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .b-price-box { background: var(--white); border: 2px solid var(--acc); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .b-list { list-style: none; display: grid; gap: 12px; margin-top: 14px; }
+    .b-list li { display: flex; gap: 10px; align-items: center; justify-content: space-between; font-size: 14.2px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+    .st-name { flex: 1; }
+    .st-val { font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    .b-total { display: flex; justify-content: space-between; margin-top: 14px; font-size: 14.5px; }
+    .b-total s { font-family: var(--mono); color: var(--muted); }
+    .b-chk { color: var(--acc); flex-shrink: 0; }
+    .b-price { font-family: var(--mono); font-size: 34px; font-weight: 800; color: var(--acc); }
+    .b-meta { display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14px; }
+    .b-mrow { display: flex; justify-content: space-between; gap: 10px; }
+    .b-mrow span { color: var(--muted); }
+
+    .b-tbl { overflow-x: auto; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
+    table { width: 100%; border-collapse: collapse; min-width: 660px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+    th { background: var(--paper); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    td.b-win { font-weight: 700; color: var(--acc); background: rgba(15,92,99,0.05); }
+    tr:last-child td { border-bottom: none; }
+
+    .b-faqs { display: grid; gap: 10px; }
+    .b-faq { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+    .b-faq summary { font-weight: 700; font-size: 15.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    .b-faq summary::after { content: "+"; font-family: var(--mono); color: var(--acc); font-size: 18px; }
+    .b-faq[open] summary::after { content: "−"; }
+    .b-faq p { margin-top: 10px; color: var(--muted); font-size: 14.5px; }
+
+    .b-cta { background: #111827; color: #f9fafb; border-radius: 22px; padding: 34px 28px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 22px; align-items: center; }
+    .b-cta h2 { color: #ffffff; }
+    .b-cta p { color: #cbd5e1; margin-top: 8px; }
+    .b-cta-btns { display: flex; flex-direction: column; gap: 10px; }
+    .kw-btn { background: rgba(255,255,255,0.08); border: 1px dashed #94a3b8; color: #f8fafc; padding: 10px 14px; border-radius: 10px; font-family: var(--mono); font-size: 13px; cursor: pointer; }
+    footer { padding: 26px 0 86px; font-size: 13px; color: var(--muted); }
+    .f-row { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+    .mob-bar { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 12px 30px rgba(15,23,42,0.14); }
+    .mob-bar strong { font-family: var(--mono); font-size: 13px; color: var(--acc); }
+    .mob-bar a { padding: 9px 15px; border-radius: 10px; background: var(--acc); color: #ffffff; font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .b-hgrid, .b-visual, .b-calc, .b-offer, .b-cta, .b-fit { grid-template-columns: 1fr; }
+      .b-grid4, .b-flow, .b-tl-grid { grid-template-columns: repeat(2, 1fr); }
+      .b-ba { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .b-grid4, .b-flow, .b-tl-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .ui-row { flex-direction: column; align-items: flex-start; }
+      .mob-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProg"></div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#top"><span class="dot"></span><span>KONTUR AI · Маржа и сток Ozon и WB</span></a>
+      <div class="nav-links">
+        <a href="#how">Тест-драйв</a>
+        <a href="#benefits">Эффект</a>
+        <a href="#calc">Расчёт</a>
+        <a href="#terms">Условия</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <a class="sw-link" href="mp-margin-control-a.html">Инженерная A</a>
+        <a class="sw-link" href="../index.html">Каталог</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="b-hero">
+      <div class="wrap">
+        <div class="b-eyebrow">Маркетплейсы Ozon и WB · Официальный API · Запуск от 2 недель</div>
+        <div class="b-hgrid">
+          <div>
+            <h1>Останови тихую торговлю в минус <span>и обнуление хитов на WB и Ozon</span></h1>
+            <p class="b-lead">В 2026 году на маркетплейсах побеждает тот, кто считает юнит-экономику каждый день, а не раз в квартал. Личная система аналитики на твоём сервере без ограничений по числу SKU и переплат за тарифы.</p>
+            <div class="b-acts">
+              <a class="b-btn b-btn-p" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9C%D0%B0%D1%80%D0%B6%D0%B0%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%BA%20Ozon%20%D0%B8%20WB%20%28%D0%9C%D0%90%D0%A0%D0%96%D0%90%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Запросить разбор задачи</a>
+              <a class="b-btn b-btn-out" href="#how">Покликать примеры работы</a>
+              
+            </div>
+          </div>
+          <aside class="b-aside">
+            <div class="b-aside-t">Ключевые ориентиры проекта</div>
+            <div class="b-kpis"><div class="b-kpi"><div class="b-kv">до 1 руб.</div><div class="b-kl">точность чистой прибыли по каждому SKU</div></div>
+<div class="b-kpi"><div class="b-kv">за 14 дней</div><div class="b-kl">предупреждение о риске обнуления хитов</div></div>
+<div class="b-kpi"><div class="b-kv">0 лимитов</div><div class="b-kl">любое число артикулов и кабинетов WB/Ozon</div></div></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <section id="how" class="bg-white">
+      <div class="wrap">
+        <div class="b-k">Наглядный тест-драйв и порядок работы</div>
+        <h2>Посмотри на реальных примерах, как это работает</h2>
+        <p class="b-sub">Переключай сценарии ниже: спокойное внедрение без поломки твоих привычных программ и с полным контролем руководителя.</p>
+        
+        
+    <div class="sim-box">
+      <div class="sim-head">
+        <div>
+          <div class="sim-k">Интерактивный тест-драйв сценария</div>
+          <h3>Проинспектируй утренний срез кабинета селлера</h3>
+          <p class="sim-hint">Выбирай проблемные и прибыльные SKU, чтобы увидеть точный расчёт P&amp;L в коде:</p>
+        </div>
+        <div class="sim-tabs"><button type="button" class="sim-tab active" data-sim="0">Скрытый минус (Ozon)</button><button type="button" class="sim-tab" data-sim="1">Обнуление через 7 дней</button><button type="button" class="sim-tab" data-sim="2">Неликвид и хранение</button></div>
+      </div>
+      <div class="sim-stage">
+        <div class="sim-top">
+          <strong id="simTitle"></strong>
+          <span id="simBadge" class="ui-b b-ok"></span>
+        </div>
+        <p id="simBody" class="sim-body"></p>
+        <div id="simNote" class="sim-note"></div>
+      </div>
+    </div>
+        <div class="b-visual" style="margin-top:22px;">
+          <div class="b-frame">
+            
+            <img id="proofMainImg" src="../assets/oss-superset.jpg" alt="Маржа и сток Ozon и WB" loading="lazy" />
+            <div class="b-cap">Пример интерактивного финансового дашборда на базе открытой платформы Apache Superset (Apache-2.0), подключённой к официальным API Wildberries и Ozon через проверенные SDK.</div>
+          </div>
+          <div>
+            <h3 style="margin-bottom:12px;font-size:17px;">Утренний финансовый радар кабинета WB + Ozon (пример)</h3>
+            <div class="ui-list"><div class="ui-row ui-ok">
+          <div><div class="ui-t">SKU 48219 · Худи базовое (WB)</div><div class="ui-s">Оборот 840 тыс. · ДРР 14% · Чистая прибыль 218 тыс. (26%)</div></div>
+          <span class="ui-b b-ok">Топ-локомотив</span>
+        </div>
+<div class="ui-row ui-bad">
+          <div><div class="ui-t">SKU 91042 · Рюкзак городской (Ozon)</div><div class="ui-s">Акция + возвраты 38% · Чистый результат -42 300 руб.</div></div>
+          <span class="ui-b b-bad">Срочно поднять цену!</span>
+        </div>
+<div class="ui-row ui-warn">
+          <div><div class="ui-t">SKU 48219 · Остаток склад Казань</div><div class="ui-s">Осталось 114 шт. · Темп 16 шт./день · Хватит на 7 дней</div></div>
+          <span class="ui-b b-warn">Отгрузить 450 шт.</span>
+        </div>
+<div class="ui-row ui-warn">
+          <div><div class="ui-t">Платный индекс хранения и штрафы WB</div><div class="ui-s">Начислено 19 400 руб. по 3 неликвидным артикулам</div></div>
+          <span class="ui-b b-warn">Слить остаток</span>
+        </div></div>
+            <div style="margin-top:14px;"></div>
+          </div>
+        </div>
+        <div class="b-flow"><div class="b-flow-item"><div class="b-fn">Этап 1</div><h3>Официальные API WB и Ozon</h3><p>Автоматический сбор заказов, продаж, финотчётов, рекламы и остатков</p></div>
+<div class="b-flow-item"><div class="b-fn">Этап 2</div><h3>Себестоимость и налоги</h3><p>Учёт реальной закупки, упаковки, фулфилмента, брака и твоей ставки налога</p></div>
+<div class="b-flow-item"><div class="b-fn">Этап 3</div><h3>Расчёт чистой маржи в коде</h3><p>Ежедневная юнит-экономика по каждому SKU, складу и рекламной кампании</p></div>
+<div class="b-flow-item"><div class="b-fn">Этап 4</div><h3>Алерты и план закупок</h3><p>Утренний светофор в Telegram + таблица подсортировки складов</p></div></div>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <div class="wrap">
+        <div class="b-k">Бизнес-результат без лишнего шума</div>
+        <h2>За что собственники выбирают этот подход</h2>
+        <div class="b-grid4"><article class="b-card"><span class="b-step">01</span><h3>Желанный результат</h3><p>Закрываешь утечку прибыли на убыточных акциях, логистике и платном хранении и перестаёшь терять миллионы выручки от внезапного обнуления карточек-локомотивов.</p></article>
+<article class="b-card"><span class="b-step">02</span><h3>Вероятность и контроль</h3><p>Используем официальные ключи WB и Ozon (только на чтение отчётов) и проверенные Python-SDK; вся математика считается строго детерминированным кодом по твоей реальной себестоимости.</p></article>
+<article class="b-card"><span class="b-step">03</span><h3>Минимальный срок</h3><p>Подключаем API-ключи, загружаем себестоимость и выдаём первый честный срез маржи по всем SKU от 2 недель.</p></article>
+<article class="b-card"><span class="b-step">04</span><h3>Минимум усилий команды</h3><p>Больше никаких ночных сверок выгрузок WB и Ozon в тяжёлых Excel-файлах, которые постоянно зависают.</p></article></div>
+      </div>
+    </section>
+
+    <section class="bg-white">
+      <div class="wrap">
+        <div class="b-k">Практика до и после + Честный фильтр</div>
+        <h2>Что меняется в работе и кому решение реально подходит</h2>
+        <div class="b-ba-list"><div class="b-ba"><div class="b-old"><span>Ситуация сейчас</span><p>Оборот растёт до 5 млн руб., а на расчётном счёте денег не прибавляется из-за скрытых штрафов, возвратов и ДРР.</p></div><div class="b-new"><span>После внедрения</span><p>Каждое утро видишь топ прибыльных и топ убыточных SKU с точным разложением комиссий, хранения и логистики.</p></div></div>
+<div class="b-ba"><div class="b-old"><span>Ситуация сейчас</span><p>Хит продаж внезапно обнулился на складе Коледино, карточка рухнула с 3-го на 90-е место, и восстановление стоит сотни тысяч.</p></div><div class="b-new"><span>После внедрения</span><p>Система заранее считает скорость продаж по складам и за 14 дней шлёт готовый расчёт подсортировки.</p></div></div>
+<div class="b-ba"><div class="b-old"><span>Ситуация сейчас</span><p>Маркетплейс принудительно затащил товар в акцию ниже себестоимости, и селлер заметил это через неделю.</p></div><div class="b-new"><span>После внедрения</span><p>Мгновенный алерт в Telegram при падении маржинальности любого SKU ниже твоего порога (например 15%).</p></div></div>
+<div class="b-ba"><div class="b-old"><span>Ситуация сейчас</span><p>Публичные сервисы аналитики берут высокую подписку за каждый кабинет и не умеют считать твои реальные налоги и фулфилмент.</p></div><div class="b-new"><span>После внедрения</span><p>Свой контур на сервере в РФ с твоей реальной формулой УСН/НДС, фулфилмента и закупки.</p></div></div></div>
+        <div class="b-fit">
+          <div class="b-fbox"><h3>Кому это окупится быстро</h3><ul class="b-flist"><li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Селлеры Wildberries и Ozon с оборотом от 1.5 млн руб. в мес. и от 20 активных SKU.</span></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Компании с 2 и более юрлицами (ИП/ООО), уставшие сводить выгрузки в тяжёлом Excel.</span></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Собственники, которым нужна конфиденциальность ниши и прибыли на своём сервере в РФ.</span></li></ul></div>
+          <div class="b-fbox"><h3>Кому честно отговорим покупать</h3><ul class="b-flist"><li><span class="b-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span>Новички с 2 товарами и оборотом 200 000 руб.: пока хватит базовой таблицы.</span></li>
+<li><span class="b-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span>Если не ведётся учёт реальной закупочной себестоимости партий.</span></li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="wrap">
+        <div class="b-k">Калькулятор окупаемости</div>
+        <h2>Посчитай, сколько чистой прибыли скрывается в твоём кабинете WB/Ozon</h2>
+        <p class="b-sub">Выставь реальные цифры своей компании и оцени спокойный прогноз возврата вложений.</p>
+        <div class="b-calc">
+          <div><div class="ctrl">
+          <div class="ctrl-head"><label for="slA">Ежемесячный оборот на WB и Ozon (руб.)</label><strong id="outA"></strong></div>
+          <input type="range" id="slA" min="500000" max="20000000" step="250000" value="3500000" />
+        </div>
+<div class="ctrl">
+          <div class="ctrl-head"><label for="slB">Потери на минусовых SKU, ДРР и обнулениях (%)</label><strong id="outB"></strong></div>
+          <input type="range" id="slB" min="2" max="12" step="1" value="5" />
+        </div>
+<div class="ctrl">
+          <div class="ctrl-head"><label for="slC">Количество активных SKU в продаже</label><strong id="outC"></strong></div>
+          <input type="range" id="slC" min="10" max="500" step="10" value="80" />
+        </div></div>
+          <div class="b-calc-res">
+            <div class="b-res-row"><div class="b-res-lbl">Оценка эффекта в месяц</div><div class="b-res-big" id="kpiMonth"></div></div>
+            <div class="b-res-row"><div class="b-res-lbl">Эффект за год работы</div><div class="b-res-mid" id="kpiYear"></div></div>
+            <div class="b-res-row" style="border-bottom:none;"><div class="b-res-lbl">Срок окупаемости (от 120 000 руб.)</div><div class="b-res-mid" id="kpiPayback"></div></div>
+            <p style="font-size:12.8px;color:var(--muted);">Даже возврат 5% утечек маржи на обороте 3.5 млн руб. даёт 175 000 руб. живой прибыли каждый месяц.</p>
+            <a class="b-btn b-btn-p" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9C%D0%B0%D1%80%D0%B6%D0%B0%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%BA%20Ozon%20%D0%B8%20WB%20%28%D0%9C%D0%90%D0%A0%D0%96%D0%90%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Получить расчёт под твою компанию</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms" class="bg-white">
+      <div class="wrap">
+        <div class="b-k">Прозрачные условия, состав и этапы</div>
+        <h2>Что входит в запуск и как движемся по дням</h2>
+        <div class="b-offer">
+          <div class="b-box">
+            <h3>Полная комплектация (рыночный эквивалент)</h3>
+            <ul class="b-list"><li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Коннекторы к официальным Read-Only API Wildberries и Ozon</span><strong class="st-val">70 000 руб.</strong></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Индивидуальная финмодель P&amp;L по каждому SKU (налоги, фулфилмент, брак)</span><strong class="st-val">80 000 руб.</strong></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Прогноз остатков и расчёт подсортировки по региональным складам</span><strong class="st-val">55 000 руб.</strong></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Telegram-бот алертов падения маржи, штрафов и перегрева ДРР</span><strong class="st-val">35 000 руб.</strong></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Развёртывание личного веб-дашборда на сервере РФ без лимитов</span><strong class="st-val">35 000 руб.</strong></li></ul>
+            <div class="b-total"><span>Стоимость частей по отдельности:</span><s>275 000 руб.</s></div>
+          </div>
+          <div class="b-price-box">
+            <div><div style="font-size:13px;font-weight:700;color:var(--muted);">Внедрение под ключ</div><div class="b-price">от 120 000 руб.</div></div>
+            <div class="b-meta">
+              <div class="b-mrow"><span>Ориентир запуска</span><strong>от 2 недель</strong></div>
+              <div class="b-mrow"><span>Диагностика до 5 дней</span><strong>45 000 руб.</strong></div>
+              <div class="b-mrow"><span>Сопровождение (по желанию)</span><strong>45 000 руб. в мес.</strong></div>
+              <div class="b-mrow"><span>Приёмка качества</span><strong>20 сценариев клиента</strong></div>
+            </div>
+            <p style="font-size:13px;color:var(--muted);">Сумма платной диагностики 45 000 руб. на 100% засчитывается в запуск. Все данные и права остаются на твоей стороне в РФ.</p>
+            <a class="b-btn b-btn-p" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9C%D0%B0%D1%80%D0%B6%D0%B0%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%BA%20Ozon%20%D0%B8%20WB%20%28%D0%9C%D0%90%D0%A0%D0%96%D0%90%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Обсудить запуск с Артёмом</a>
+          </div>
+        </div>
+        <div class="b-tl-grid"><div class="b-tl"><div class="b-fn">День 1</div><p>Подключаем Read-Only ключи WB/Ozon и загружаем таблицу реальной себестоимости.</p></div>
+<div class="b-tl"><div class="b-fn">День 5</div><p>Выдаём первый честный срез прибыли и находим убыточные карточки.</p></div>
+<div class="b-tl"><div class="b-fn">День 10</div><p>Настраиваем прогноз остатков по складам и алерты порогов в Telegram.</p></div>
+<div class="b-tl"><div class="b-fn">День 14</div><p>Сверяем отчёт до рубля с недельным финотчётом WB и передаём кабинет.</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="b-k">Сравнение с альтернативами</div>
+        <h2>Как это решение выглядит на фоне других вариантов</h2>
+        <div class="b-tbl">
+          <table>
+            <thead><tr><th>Параметр</th><th>Внедрение KONTUR AI</th><th>Массовые сервисы / серые методы</th><th>Расширение штата / интегратор</th></tr></thead>
+            <tbody><tr><td><strong>Точность с учётом твоих налогов и фулфилмента</strong></td><td class="b-win">Индивидуальная финмодель</td><td>Усреднённые формулы SaaS</td><td>Ручной Excel ломается каждую неделю</td></tr>
+<tr><td><strong>Конфиденциальность ниши и прибыли</strong></td><td class="b-win">Твой закрытый сервер в РФ</td><td>Данные лежат в стороннем сервисе</td><td>Локально, но нет автоматизации</td></tr>
+<tr><td><strong>Предупреждения в Telegram до убытков</strong></td><td class="b-win">Мгновенные алерты по порогам</td><td>Нужно самому заходить в сервис</td><td>Узнаёте в конце месяца по факту</td></tr>
+<tr><td><strong>Срок запуска</strong></td><td class="b-win">от 2 недель</td><td>Долгая ручная перепроверка цифр</td><td>Постоянная головная боль</td></tr>
+<tr><td><strong>Бюджет старта</strong></td><td class="b-win">от 120 000 руб.</td><td>до 40 000 руб./мес. вечно</td><td>Потерянные сотни тысяч маржи</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="bg-white">
+      <div class="wrap">
+        <div class="b-k">Вопросы и ответы</div>
+        <h2>Что чаще всего уточняют руководители перед стартом</h2>
+        <div class="b-faqs"><details class="b-faq"><summary>Безопасно ли передавать API-ключи WB и Ozon?</summary><p>Да, ты выдаёшь ключи строго с правами чтения статистики и отчётов (без права менять цены или заказы), а вся база разворачивается на твоём личном сервере в РФ.</p></details>
+<details class="b-faq"><summary>Умеет ли система считать самовыкупы, брак и расходы на фулфилмент?</summary><p>Да, закладываем в расчёт отдельную таблицу твоих реальных партийных расходов и себестоимости, чтобы цифры в кабинете сходились с банковским счётом.</p></details>
+<details class="b-faq"><summary>А если у нас 3 разных ИП на Wildberries и Ozon?</summary><p>Сводим все ИП в единый управленческий дашборд собственника с возможностью переключения по каждому юрлицу в 1 клик.</p></details>
+<details class="b-faq"><summary>Как учитываются еженедельные финотчёты WB с запоздалыми штрафами?</summary><p>Движок делает оперативный ежедневный расчёт по заказам, а при выходе официального недельного отчёта WB автоматически пересчитывает фактические комиссии, хранение и штрафы до копейки.</p></details>
+<details class="b-faq"><summary>Поможете навести порядок в себестоимости, если сейчас таблицы вразнобой?</summary><p>Да, на этапе старта даём чистый шаблон партии и настраиваем автоматическую сверку при изменении закупочных цен.</p></details></div>
+      </div>
+    </section>
+
+    <section style="border-bottom:none;">
+      <div class="wrap">
+        <div class="b-cta">
+          <div>
+            <h2>Готов посмотреть, как это сработает в твоей компании?</h2>
+            <p>Нажми кнопку справа: чат в Telegram <strong>@papochkaaaaa</strong> откроется с уже готовым сообщением по слову <strong>МАРЖА</strong>. Проведём короткий деловой разбор на твоих реальных цифрах.</p>
+          </div>
+          <div class="b-cta-btns">
+            <a class="b-btn b-btn-p" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9C%D0%B0%D1%80%D0%B6%D0%B0%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%BA%20Ozon%20%D0%B8%20WB%20%28%D0%9C%D0%90%D0%A0%D0%96%D0%90%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Написать в Telegram (1 клик)</a>
+            <button type="button" class="kw-btn" id="copyKwBtn" data-kw="МАРЖА">Скопировать слово: МАРЖА</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mob-bar">
+    <div><div style="font-size:11px;color:var(--muted);">Маржа и сток Ozon и WB</div><strong>от 120 000 руб.</strong></div>
+    <a href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9C%D0%B0%D1%80%D0%B6%D0%B0%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%BA%20Ozon%20%D0%B8%20WB%20%28%D0%9C%D0%90%D0%A0%D0%96%D0%90%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Запросить разбор</a>
+  </div>
+
+  <footer>
+    <div class="wrap f-row">
+      <div>Артём Григорян · KONTUR AI · Контроль чистой маржи и стока Ozon и WB</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="mp-margin-control-a.html">Инженерная версия A</a>
+        <a href="../artem.html">Об авторе</a>
+        <a href="../index.html">Все решения</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    (function() {
+      // Scroll progress
+      const prog = document.getElementById('scrollProg');
+      if (prog) {
+        window.addEventListener('scroll', function() {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          prog.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+        }, { passive: true });
+      }
+
+      // Interactive Live Micro-Simulator
+      const SIM = [{"title": "Скрытый минус (Ozon)", "body": "SKU 91042: оборот 420 тыс., но возвраты 38% + акция + логистика = -42 300 руб. убытка", "badge": "Алерт: срочно поднять цену!", "kind": "bad", "note": "Селлер видел красивый оборот в личном кабинете и не знал, что каждый заказ уходит в минус."}, {"title": "Обнуление через 7 дней", "body": "SKU 48219 (локомотив, прибыль 218 тыс./мес.): на складе Казань осталось 114 шт. при темпе 16/день", "badge": "Отгрузить 450 шт. до пятницы", "kind": "warn", "note": "Система спасла топ-3 карточку от вылета из выдачи за 14 дней до нуля."}, {"title": "Неликвид и хранение", "body": "3 зависших SKU съедают 19 400 руб. в мес. платным индексом хранения WB", "badge": "Рекомендация: слив остатка", "kind": "ok", "note": "Свой сервер в РФ без ежемесячных лимитов по числу SKU и кабинетов ИП."}];
+      const simBtns = document.querySelectorAll('[data-sim]');
+      function renderSim(idx) {
+        const item = SIM[idx] || SIM[0];
+        simBtns.forEach(function(b) { b.classList.toggle('active', Number(b.getAttribute('data-sim')) === idx); });
+        const t = document.getElementById('simTitle');
+        const b = document.getElementById('simBody');
+        const bg = document.getElementById('simBadge');
+        const n = document.getElementById('simNote');
+        if (t) t.textContent = item.title;
+        if (b) b.textContent = item.body;
+        if (bg) {
+          bg.textContent = item.badge;
+          bg.className = 'ui-b b-' + item.kind;
+        }
+        if (n) n.textContent = item.note;
+      }
+      simBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() { renderSim(Number(btn.getAttribute('data-sim'))); });
+      });
+      if (simBtns.length) renderSim(0);
+
+      // Dual-page PDF switcher if present
+      document.querySelectorAll('[data-pdf-src]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('[data-pdf-src]').forEach(function(x) { x.classList.remove('active'); });
+          btn.classList.add('active');
+          const img = document.getElementById('proofMainImg');
+          if (img) img.src = btn.getAttribute('data-pdf-src');
+        });
+      });
+
+      // Product-Specific ROI Calculator
+      const sA = document.getElementById('slA');
+      const sB = document.getElementById('slB');
+      const sC = document.getElementById('slC');
+      const uA = " руб.";
+      const uB = "%";
+      const uC = " SKU";
+      function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
+      function recalc() {
+        const a = Number(sA.value);
+        const b = Number(sB.value);
+        const c = Number(sC.value);
+        document.getElementById('outA').textContent = (a >= 1000 ? fmt(a) : a) + uA;
+        document.getElementById('outB').textContent = (b >= 1000 ? fmt(b) : b) + uB;
+        document.getElementById('outC').textContent = (c >= 1000 ? fmt(c) : c) + uC;
+        const monthly = Math.max(0, Math.round(a * (b / 100)));
+        const yearly = monthly * 12;
+        const payback = monthly > 0 ? Math.max(0.4, Math.round((120000 / monthly) * 10) / 10) : 0;
+        document.getElementById('kpiMonth').textContent = fmt(monthly) + ' руб.';
+        document.getElementById('kpiYear').textContent = fmt(yearly) + ' руб.';
+        document.getElementById('kpiPayback').textContent = payback > 0 ? (payback + ' мес.') : 'После диагностики';
+      }
+      [sA, sB, sC].forEach(function(el) { el.addEventListener('input', recalc); });
+      recalc();
+
+      // Copy keyword helper
+      const copyBtn = document.getElementById('copyKwBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function() {
+          const kw = copyBtn.getAttribute('data-kw');
+          if (navigator.clipboard) navigator.clipboard.writeText(kw).catch(function() {});
+          const old = copyBtn.textContent;
+          copyBtn.textContent = 'Скопировано: ' + kw;
+          setTimeout(function() { copyBtn.textContent = old; }, 2200);
+        });
+      }
+    })();
+    
+  </script>
+</body>
+</html>

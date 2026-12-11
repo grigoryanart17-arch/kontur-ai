@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Приватный корпоративный ИИ-портал (152-ФЗ) · Версия A · KONTUR AI</title>
+  <meta name="description" content="Разворачиваем корпоративный портал на базе LibreChat (MIT) + LiteLLM + RAG по документам компании: сотрудники работают в привычном чате с твоими регламентами и моделями без VPN, без утечек баз и с полным контролем бюджета по отделам." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Приватный корпоративный ИИ-портал (152-ФЗ)",
+      "description": "Разворачиваем корпоративный портал на базе LibreChat (MIT) + LiteLLM + RAG по документам компании: сотрудники работают в привычном чате с твоими регламентами и моделями без VPN, без утечек баз и с полным контролем бюджета по отделам.",
+      "areaServed": "RU",
+      "provider": {
+        "@type": "Organization",
+        "name": "Артём Григорян · KONTUR AI",
+        "sameAs": "https://t.me/papochkaaaaa"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "150000",
+        "priceCurrency": "RUB",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Какие модели можно подключить внутрь корпоративного портала?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Любые: полностью локальные открытые модели на твоём сервере в РФ (Qwen, DeepSeek, GigaChat/YandexGPT по API) и внешние модели через обезличивающий шлюз. Переключение идёт по правам отдела."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Будет ли это работать у сотрудников без установки VPN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, портал открывается прямо по адресу твоего корпоративного домена в России с любого компьютера или телефона."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли ограничить, чтобы менеджеры продаж не видели финансовые регламенты?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, роли и доступ к документам базы знаний разграничиваются по отделам."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько стоит ежемесячный расход API на 30 сотрудников?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На практике при разумных лимитах LiteLLM реальный расход API на 30 активных офисных сотрудников составляет около 12 000 руб. в мес., что в 3 раза ниже индивидуальных подписок."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Обучите ли вы сотрудников пользоваться порталом?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, в запуск входит практический воркшоп на 90 минут на реальных задачах твоих отделов и короткие видеоинструкции."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #060a12; --bg2: #0d1424; --bg3: #142038;
+      --acc: #a3e635; --acc2: #22d3ee; --acc-ink: #060a12;
+      --ink: #f4f7fc; --muted: #98a9c4; --line: rgba(255,255,255,0.10);
+      --ok: #34d399; --warn: #fbbf24; --bad: #fb7185;
+      --display: "Manrope", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font); background: var(--bg); color: var(--ink);
+      line-height: 1.58; -webkit-font-smoothing: antialiased;
+      background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    #scrollProg { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 120; background: linear-gradient(90deg, var(--acc), var(--acc2)); }
+
+    header { position: sticky; top: 0; z-index: 80; background: rgba(6,10,18,0.88); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1180px; margin: 0 auto; padding: 12px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 14.5px; }
+    .mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--acc), var(--acc2)); color: var(--acc-ink); font-family: var(--mono); font-weight: 800; font-size: 11.5px; display: grid; place-items: center; }
+    .nav-links { display: flex; gap: 16px; font-size: 13px; color: var(--muted); flex-wrap: wrap; align-items: center; }
+    .nav-links a:hover { color: var(--acc); }
+    .ver-pill { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); font-size: 12px; font-weight: 700; color: var(--ink); }
+    .ver-pill:hover { border-color: var(--acc); color: var(--acc); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 800; font-size: 14px; cursor: pointer; border: 1px solid transparent; transition: .18s; font-family: inherit; }
+    .btn-acc { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: var(--acc-ink); box-shadow: 0 8px 26px rgba(0,0,0,0.35); }
+    .btn-acc:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-ghost { background: rgba(255,255,255,0.04); border-color: var(--line); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--acc); color: var(--acc); }
+
+    .hero {
+      background: radial-gradient(circle at 82% 14%, rgba(163,230,53,0.16), transparent 42%), radial-gradient(circle at 12% 72%, rgba(34,211,238,0.13), transparent 40%), var(--bg);
+      padding: 46px 0 60px; border-bottom: 1px solid var(--line);
+    }
+    .crumb { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: rgba(163,230,53,0.12); border: 1px solid rgba(163,230,53,0.36); color: var(--acc); font-size: 12px; font-weight: 700; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.98fr; gap: 32px; align-items: start; }
+    h1 { font-family: var(--display); font-size: clamp(30px, 4vw, 48px); line-height: 1.08; letter-spacing: -0.03em; margin: 12px 0 16px; }
+    h1 span { color: var(--acc); }
+    .lead { font-size: 16px; color: var(--muted); margin-bottom: 24px; max-width: 600px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .m-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+    .m-v { font-family: var(--mono); font-size: 19px; font-weight: 800; color: var(--acc); }
+    .m-l { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .ui-panel { background: linear-gradient(165deg, var(--bg2) 0%, var(--bg3) 100%); border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: 0 26px 64px rgba(0,0,0,0.48); }
+    .ui-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .ui-dots { display: flex; gap: 6px; }
+    .ui-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.2); display: block; }
+    .ui-dots i:first-child { background: var(--acc); }
+    .ui-title { font-size: 12px; font-family: var(--mono); color: var(--muted); }
+    .ui-list { display: grid; gap: 10px; }
+    .ui-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 13px; border-radius: 13px; background: rgba(0,0,0,0.28); border: 1px solid var(--line); }
+    .ui-t { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .ui-s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .ui-b { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+    .b-ok { background: rgba(52,211,153,0.14); color: var(--ok); border: 1px solid rgba(52,211,153,0.32); }
+    .b-warn { background: rgba(251,191,36,0.14); color: var(--warn); border: 1px solid rgba(251,191,36,0.32); }
+    .b-bad { background: rgba(251,113,133,0.14); color: var(--bad); border: 1px solid rgba(251,113,133,0.32); }
+    .ui-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; }
+    .repo-chip { font-family: var(--mono); font-size: 11px; color: var(--muted); background: rgba(255,255,255,0.05); padding: 4px 9px; border-radius: 7px; border: 1px solid var(--line); }
+
+    section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+    .sec-k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--acc); margin-bottom: 8px; font-weight: 700; }
+    h2 { font-family: var(--display); font-size: clamp(24px, 3vw, 35px); letter-spacing: -0.025em; margin-bottom: 12px; }
+    .sec-sub { color: var(--muted); max-width: 680px; margin-bottom: 26px; font-size: 15.5px; }
+
+    .h-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .h-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .h-idx { font-family: var(--mono); font-size: 12px; color: var(--acc); font-weight: 800; margin-bottom: 8px; }
+    .h-card h3 { font-family: var(--display); font-size: 16px; margin-bottom: 8px; }
+    .h-card p { font-size: 13.5px; color: var(--muted); }
+
+    /* Interactive Micro-Simulator */
+    .sim-box { background: linear-gradient(155deg, var(--bg2), var(--bg3)); border: 1px solid rgba(163,230,53,0.36); border-radius: 22px; padding: 24px; }
+    .sim-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .sim-k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--acc); font-weight: 800; margin-bottom: 4px; }
+    .sim-head h3 { font-family: var(--display); font-size: 20px; }
+    .sim-hint { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .sim-tabs, .pdf-sw { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pdf-sw { margin-bottom: 12px; justify-content: center; width: 100%; }
+    .sim-tab { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; transition: .15s; }
+    .sim-tab.active, .sim-tab:hover { border-color: var(--acc); color: var(--acc-ink); background: var(--acc); }
+    .sim-stage { background: rgba(0,0,0,0.34); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .sim-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .sim-top strong { font-family: var(--display); font-size: 17px; }
+    .sim-body { font-size: 15px; color: var(--ink); margin-bottom: 12px; }
+    .sim-note { font-size: 13.5px; color: var(--acc); padding-top: 10px; border-top: 1px solid var(--line); font-weight: 600; }
+
+    .ba-grid { display: grid; gap: 12px; }
+    .ba-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; }
+    .ba-cell { padding: 16px; border-radius: 16px; border: 1px solid var(--line); height: 100%; }
+    .ba-old { background: rgba(251,113,133,0.05); border-color: rgba(251,113,133,0.22); }
+    .ba-new { background: rgba(52,211,153,0.06); border-color: rgba(52,211,153,0.25); }
+    .ba-tag { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+    .tag-old { background: rgba(251,113,133,0.16); color: var(--bad); }
+    .tag-new { background: rgba(52,211,153,0.16); color: var(--ok); }
+    .ba-arrow { color: var(--acc); display: grid; place-items: center; }
+
+    /* Honest Qualification Filter */
+    .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+    .fit-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+    .fit-yes { border-color: rgba(52,211,153,0.34); }
+    .fit-no { border-color: rgba(251,113,133,0.30); }
+    .fit-card h3 { font-family: var(--display); font-size: 17px; margin-bottom: 12px; }
+    .fit-list { list-style: none; display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
+    .fit-list li { display: flex; gap: 10px; align-items: flex-start; }
+    .xmk { color: var(--bad); margin-top: 2px; flex-shrink: 0; }
+
+    .proof-box { background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: 1.2fr 0.8fr; }
+    .proof-img-wrap { background: #04070d; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 1px solid var(--line); }
+    .proof-img-wrap img { width: 100%; height: auto; max-height: 430px; object-fit: contain; border-radius: 12px; border: 1px solid var(--line); }
+    .proof-meta { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .proof-meta p { color: var(--muted); font-size: 14.5px; }
+
+    .flow-wrap { display: flex; align-items: stretch; gap: 10px; margin-top: 22px; }
+    .f-step { flex: 1; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .f-num { font-family: var(--mono); font-size: 11.5px; color: var(--acc); font-weight: 800; margin-bottom: 6px; }
+    .f-step h3 { font-size: 15px; margin-bottom: 6px; }
+    .f-step p { font-size: 13px; color: var(--muted); }
+    .f-arr { display: grid; place-items: center; color: var(--acc); flex-shrink: 0; }
+
+    .tl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+    .tl-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .tl-d { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--acc); margin-bottom: 6px; }
+    .tl-card p { font-size: 13.5px; color: var(--muted); }
+
+    .calc-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+    .ctrl { margin-bottom: 18px; }
+    .ctrl-head { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin-bottom: 8px; }
+    .ctrl-head strong { font-family: var(--mono); color: var(--acc); white-space: nowrap; }
+    input[type="range"] { width: 100%; accent-color: var(--acc); cursor: pointer; }
+    .calc-out { background: var(--bg3); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .co-item { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .co-lbl { font-size: 12.5px; color: var(--muted); }
+    .co-val { font-family: var(--mono); font-size: 28px; font-weight: 800; color: var(--acc); margin-top: 2px; }
+    .co-sub { font-family: var(--mono); font-size: 18px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .co-note { font-size: 12.5px; color: var(--muted); }
+
+    .offer-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: stretch; }
+    .stack-card, .price-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+    .price-card { border-color: rgba(163,230,53,0.36); background: linear-gradient(160deg, var(--bg2), var(--bg3)); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .stack-list { list-style: none; display: grid; gap: 12px; margin-top: 14px; }
+    .stack-list li { display: flex; gap: 10px; align-items: center; justify-content: space-between; font-size: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+    .st-name { flex: 1; }
+    .st-val { font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    .stack-total { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px; font-size: 14.5px; }
+    .stack-total s { font-family: var(--mono); color: var(--muted); }
+    .chk { color: var(--acc); flex-shrink: 0; }
+    .p-big { font-family: var(--mono); font-size: 34px; font-weight: 800; color: var(--acc); }
+    .p-rows { display: grid; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13.8px; }
+    .p-row { display: flex; justify-content: space-between; gap: 10px; }
+    .p-row span { color: var(--muted); }
+    .risk-box { font-size: 13px; color: var(--muted); background: rgba(0,0,0,0.28); padding: 12px; border-radius: 12px; border: 1px solid var(--line); }
+
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13.5px; vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: rgba(255,255,255,0.03); }
+    td.c-win { color: var(--acc); font-weight: 700; background: rgba(163,230,53,0.12); }
+    tr:last-child td { border-bottom: none; }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .faq-item summary { font-weight: 700; font-size: 15.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-item summary::after { content: "+"; font-family: var(--mono); color: var(--acc); font-size: 18px; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { margin-top: 12px; color: var(--muted); font-size: 14.5px; }
+
+    .cta-band { background: linear-gradient(135deg, var(--bg2), var(--bg3)); border: 1px solid rgba(163,230,53,0.36); border-radius: 24px; padding: 34px 28px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: center; }
+    .cta-box { display: flex; flex-direction: column; gap: 10px; }
+    .kw-btn { background: rgba(255,255,255,0.06); border: 1px dashed var(--acc); color: var(--acc); padding: 10px 14px; border-radius: 12px; font-family: var(--mono); font-size: 13px; font-weight: 700; cursor: pointer; }
+    footer { padding: 28px 0 88px; font-size: 13px; color: var(--muted); }
+    .f-flex { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    .mob-bar { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90; background: rgba(13,20,36,0.95); backdrop-filter: blur(14px); border: 1px solid rgba(163,230,53,0.36); border-radius: 16px; padding: 10px 12px; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.55); }
+    .mob-bar strong { font-family: var(--mono); font-size: 13px; color: var(--acc); }
+    .mob-bar a { padding: 9px 15px; border-radius: 999px; background: var(--acc); color: var(--acc-ink); font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .proof-box, .calc-grid, .offer-grid, .cta-band, .fit-grid { grid-template-columns: 1fr; }
+      .h-grid, .tl-grid { grid-template-columns: repeat(2, 1fr); }
+      .ba-row { grid-template-columns: 1fr; }
+      .ba-arrow { transform: rotate(90deg); }
+      .flow-wrap { flex-direction: column; }
+      .f-arr { transform: rotate(90deg); }
+      .proof-img-wrap { border-right: none; border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 620px) {
+      .metrics, .h-grid, .tl-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .ui-row { flex-direction: column; align-items: flex-start; }
+      .mob-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProg"></div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="../index.html"><span class="mark">K13</span><span>KONTUR AI · Корпоративный ИИ-портал 152-ФЗ</span></a>
+      <div class="nav-links">
+        <a href="#proof">Тест-драйв</a>
+        <a href="#value">Ценность</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#offer">Пакет</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <a class="ver-pill" href="corporate-ai-portal-152fz-b.html">Деловая B</a>
+        <a class="ver-pill" href="../artem.html">Об авторе</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="crumb">
+          <a href="../index.html">Портал KONTUR AI</a><span>/</span><span>Эшелон 4 · Масштаб</span><span>/</span>
+          <span class="badge">Продукт #13 · LibreChat MIT · Версия A</span>
+        </div>
+        <div class="hero-grid">
+          <div>
+            <h1>Приватный корпоративный ИИ-портал <span>на сервере в РФ без VPN и утечек</span></h1>
+            <p class="lead">Разворачиваем корпоративный портал на базе LibreChat (MIT) + LiteLLM + RAG по документам компании: сотрудники работают в привычном чате с твоими регламентами и моделями без VPN, без утечек баз и с полным контролем бюджета по отделам.</p>
+            <div class="actions">
+              <a class="btn btn-acc" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%98%D0%98-%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D0%BB%20152-%D0%A4%D0%97%20%28%D0%9F%D0%9E%D0%A0%D0%A2%D0%90%D0%9B%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Обсудить запуск в Telegram</a>
+              <a class="btn btn-ghost" href="#proof">Покликать тест-драйв</a>
+              
+            </div>
+            <div class="metrics"><div class="m-card"><div class="m-v">до 70%</div><div class="m-l">экономии против личных подписок $20 на каждого</div></div>
+<div class="m-card"><div class="m-v">1 домен</div><div class="m-l">вход по корп. почте без VPN и блокировок</div></div>
+<div class="m-card"><div class="m-v">MIT / РФ</div><div class="m-l">код и история чатов принадлежат твоей компании</div></div></div>
+          </div>
+          <aside class="ui-panel" aria-label="Срез работы системы">
+            <div class="ui-head"><div class="ui-dots"><i></i><i></i><i></i></div><div class="ui-title">Консоль управления корпоративным порталом (пример)</div></div>
+            <div class="ui-list"><div class="ui-row ui-ok">
+          <div><div class="ui-t">Отдел продаж (18 сотрудников)</div><div class="ui-s">Ассистент КП + база возражений · расход 4 200 руб./мес.</div></div>
+          <span class="ui-b b-ok">Активен 94%</span>
+        </div>
+<div class="ui-row ui-ok">
+          <div><div class="ui-t">Юристы и бухгалтерия (6 чел.)</div><div class="ui-s">Локальная модель РФ + фильтр ПДн 152-ФЗ включён</div></div>
+          <span class="ui-b b-ok">0 утечек ПДн</span>
+        </div>
+<div class="ui-row ui-ok">
+          <div><div class="ui-t">База знаний компании (RAG)</div><div class="ui-s">Индексировано 142 регламента, прайса и презентации</div></div>
+          <span class="ui-b b-ok">Обновлено сегодня</span>
+        </div>
+<div class="ui-row ui-ok">
+          <div><div class="ui-t">Контроль бюджета LiteLLM</div><div class="ui-s">Месячный лимит 25 000 руб. · израсходовано 11 400 руб.</div></div>
+          <span class="ui-b b-ok">В рамках плана</span>
+        </div></div>
+            <div class="ui-foot"><span class="repo-chip">LibreChat-AI/LibreChat</span> <span class="repo-chip">BerriAI/litellm</span> <span class="repo-chip">langfuse/langfuse</span> <span class="repo-chip">qdrant/qdrant</span></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <section id="proof">
+      <div class="wrap">
+        <div class="sec-k">Интерактивная демонстрация и архитектура</div>
+        <h2>Проверь вживую, как работает контур под капотом</h2>
+        <p class="sec-sub">Кликай по реальным рабочим сценариям ниже: мы показываем точную механику, открытый стек и контроль человеком без чёрного ящика.</p>
+        
+    <div class="sim-box">
+      <div class="sim-head">
+        <div>
+          <div class="sim-k">Интерактивный тест-драйв сценария</div>
+          <h3>Загляни в консоль управления корпоративным порталом</h3>
+          <p class="sim-hint">Переключай отделы, чтобы увидеть разграничение прав, базу регламентов и лимиты бюджета:</p>
+        </div>
+        <div class="sim-tabs"><button type="button" class="sim-tab active" data-sim="0">Отдел продаж (18 чел.)</button><button type="button" class="sim-tab" data-sim="1">Юристы и финансы</button><button type="button" class="sim-tab" data-sim="2">База знаний (RAG)</button></div>
+      </div>
+      <div class="sim-stage">
+        <div class="sim-top">
+          <strong id="simTitle"></strong>
+          <span id="simBadge" class="ui-b b-ok"></span>
+        </div>
+        <p id="simBody" class="sim-body"></p>
+        <div id="simNote" class="sim-note"></div>
+      </div>
+    </div>
+        <div class="flow-wrap"><div class="f-step"><div class="f-num">Шаг 1</div><h3>Вход сотрудника без VPN</h3><p>Авторизация под доменом ai.твоя-компания.ru с правами отдела</p></div><div class="f-arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+<div class="f-step"><div class="f-num">Шаг 2</div><h3>Выбор роли и базы знаний</h3><p>Готовые корпоративные пресеты + поиск по внутренним регламентам</p></div><div class="f-arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+<div class="f-step"><div class="f-num">Шаг 3</div><h3>Шлюз безопасности LiteLLM</h3><p>Фильтрация ПДн, маршрутизация между локальной LLM РФ и API, учёт лимитов</p></div><div class="f-arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+<div class="f-step"><div class="f-num">Шаг 4</div><h3>Аналитика руководителя</h3><p>Журнал использования, экономия времени и прозрачные расходы по отделам</p></div></div>
+      </div>
+    </section>
+
+    <section id="value">
+      <div class="wrap">
+        <div class="sec-k">Уравнение ценности для бизнеса в РФ</div>
+        <h2>Почему это внедрение окупается предсказуемо</h2>
+        <p class="sec-sub">Четыре твёрдые опоры: измеримый результат в рублях, математика в коде с HITL, быстрый старт и минимум нагрузки на сотрудников.</p>
+        <div class="h-grid"><article class="h-card"><div class="h-idx">01</div><h3>Желанный результат</h3><p>Весь офис ускоряет рутину с текстами, таблицами и документами на треть, корпоративные секреты не утекают наружу, а ты видишь реальную пользу и расходы по каждому отделу.</p></article>
+<article class="h-card"><div class="h-idx">02</div><h3>Вероятность и контроль</h3><p>Используем зрелый open-source фундамент LibreChat (30k+ звёзд, MIT) + LiteLLM (MIT) + Langfuse мониторинг: всё проверено в бою и гибко настраивается под твои роли.</p></article>
+<article class="h-card"><div class="h-idx">03</div><h3>Минимальный срок</h3><p>Развёртывание портала, подключение моделей, базы знаний и обучение отделов выполняем от 2 недель.</p></article>
+<article class="h-card"><div class="h-idx">04</div><h3>Минимум усилий команды</h3><p>Интерфейс привычен с первой минуты (как знакомый чат), но внутри уже лежат готовые корпоративные ассистенты для продаж, маркетинга, HR и юристов.</p></article></div>
+      </div>
+    </section>
+
+    <section id="transform">
+      <div class="wrap">
+        <div class="sec-k">До и После + Честный фильтр</div>
+        <h2>Что меняется в работе и кому это реально нужно</h2>
+        <div class="ba-grid"><div class="ba-row"><div class="ba-cell ba-old"><span class="ba-tag tag-old">Было</span><p>Сотрудники втихую грузят клиентские базы и финансовые отчёты в личные аккаунты через бесплатные VPN.</p></div><div class="ba-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div><div class="ba-cell ba-new"><span class="ba-tag tag-new">Стало</span><p>Единый корпоративный вход в РФ с фильтром персональных данных и запретом обучения внешних моделей на твоих файлах.</p></div></div>
+<div class="ba-row"><div class="ba-cell ba-old"><span class="ba-tag tag-old">Было</span><p>Покупать платные подписки по $20 на 40 человек через зарубежные карты дорого и неудобно для бухгалтерии.</p></div><div class="ba-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div><div class="ba-cell ba-new"><span class="ba-tag tag-new">Стало</span><p>Оплата по фактическому расходу API с общим лимитом (обычно в 3 раза дешевле) и прозрачными документами в РФ.</p></div></div>
+<div class="ba-row"><div class="ba-cell ba-old"><span class="ba-tag tag-old">Было</span><p>Новички неделями дёргают руководителей по регламентам, прайсам и стандартам компании.</p></div><div class="ba-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div><div class="ba-cell ba-new"><span class="ba-tag tag-new">Стало</span><p>В портал подключена живая база знаний компании (RAG): любой сотрудник за 10 секунд получает ответ со ссылкой на регламент.</p></div></div>
+<div class="ba-row"><div class="ba-cell ba-old"><span class="ba-tag tag-old">Было</span><p>Непонятно, кто реально использует ИИ для пользы, а кто просто балуется.</p></div><div class="ba-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div><div class="ba-cell ba-new"><span class="ba-tag tag-new">Стало</span><p>Дашборд аналитики использования и расходов по отделам и готовым рабочим сценариям.</p></div></div></div>
+        <div class="fit-grid">
+          <div class="fit-card fit-yes">
+            <h3>Кому это окупится быстро</h3>
+            <ul class="fit-list"><li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Компании от 15 офисных сотрудников (продажи, маркетинг, HR, финансы, юристы).</span></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Директора, которые хотят закрыть утечки баз в личные чаты и сократить расходы на подписки.</span></li></ul>
+          </div>
+          <div class="fit-card fit-no">
+            <h3>Кому честно отговорим покупать</h3>
+            <ul class="fit-list"><li><span class="xmk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span>Команда из 2 фрилансеров, которым проще пользоваться личным доступом.</span></li>
+<li><span class="xmk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span>Если в компании вообще нет внутренних регламентов и офисной работы с текстами и файлами.</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="wrap">
+        <div class="sec-k">Юнит-экономика под твои цифры</div>
+        <h2>Посчитай экономию на подписках и рабочем времени команды</h2>
+        <p class="sec-sub">Подвинь ползунки под объёмы своей компании, чтобы увидеть спокойный прогноз без завышенных сказок.</p>
+        <div class="calc-grid">
+          <div><div class="ctrl">
+          <div class="ctrl-head"><label for="slA">Сотрудников офиса с доступом к порталу</label><strong id="outA"></strong></div>
+          <input type="range" id="slA" min="5" max="200" step="5" value="30" />
+        </div>
+<div class="ctrl">
+          <div class="ctrl-head"><label for="slB">Часов рутины, сэкономленных в неделю на 1 чел.</label><strong id="outB"></strong></div>
+          <input type="range" id="slB" min="1" max="8" step="1" value="3" />
+        </div>
+<div class="ctrl">
+          <div class="ctrl-head"><label for="slC">Средняя стоимость часа сотрудника (руб.)</label><strong id="outC"></strong></div>
+          <input type="range" id="slC" min="600" max="2500" step="100" value="1100" />
+        </div></div>
+          <div class="calc-out">
+            <div class="co-item"><div class="co-lbl">Расчётный эффект в месяц</div><div class="co-val" id="kpiMonth"></div></div>
+            <div class="co-item"><div class="co-lbl">Эффект за 12 месяцев</div><div class="co-sub" id="kpiYear"></div></div>
+            <div class="co-item"><div class="co-lbl">Ориентир окупаемости (от 150 000 руб.)</div><div class="co-sub" id="kpiPayback"></div></div>
+            <div class="co-note">Учитываем консервативно половину высвобожденного времени плюс экономию на покупке индивидуальных зарубежных подписок.</div>
+            <a class="btn btn-acc" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%98%D0%98-%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D0%BB%20152-%D0%A4%D0%97%20%28%D0%9F%D0%9E%D0%A0%D0%A2%D0%90%D0%9B%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Проверить расчёт на твоих данных</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offer">
+      <div class="wrap">
+        <div class="sec-k">Стек ценности, этапы запуска и гарантия</div>
+        <h2>Что входит в пакет под ключ и как идёт внедрение</h2>
+        <div class="offer-grid">
+          <div class="stack-card">
+            <h3>Детализация комплекта (рыночный эквивалент)</h3>
+            <ul class="stack-list"><li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Развёртывание LibreChat (MIT) под твоим брендом и доменом в РФ</span><strong class="st-val">90 000 руб.</strong></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Шлюз LiteLLM (MIT) с квотами по отделам и маршрутизацией моделей</span><strong class="st-val">65 000 руб.</strong></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Корпоративная база знаний (RAG на Qdrant) с правами доступа</span><strong class="st-val">75 000 руб.</strong></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">10 готовых ассистентов под задачи твоих отделов</span><strong class="st-val">55 000 руб.</strong></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Живой практический воркшоп 90 минут для всей команды</span><strong class="st-val">50 000 руб.</strong></li></ul>
+            <div class="stack-total"><span>Стоимость модулей по отдельности:</span><s>335 000 руб.</s></div>
+          </div>
+          <div class="price-card">
+            <div>
+              <span class="badge">Эшелон 4 · Масштаб</span>
+              <div class="p-big" style="margin-top:10px;">от 150 000 руб.</div>
+              <div style="font-size:13.5px;color:var(--muted);margin-top:4px;">Запуск под ключ с передачей кода и прав</div>
+            </div>
+            <div class="p-rows">
+              <div class="p-row"><span>Срок запуска</span><strong>от 2 недель</strong></div>
+              <div class="p-row"><span>Диагностика до 5 дней</span><strong>45 000 руб.</strong></div>
+              <div class="p-row"><span>Опциональный ретейнер</span><strong>45 000 руб. в мес.</strong></div>
+              <div class="p-row"><span>Приёмка качества</span><strong>20 сценариев клиента</strong></div>
+            </div>
+            <div class="risk-box"><strong>Гарантия честного старта:</strong> сумма платной диагностики полностью засчитывается в запуск. Если увидим, что система не окупится, скажем об этом прямо на диагностике.</div>
+            <a class="btn btn-acc" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%98%D0%98-%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D0%BB%20152-%D0%A4%D0%97%20%28%D0%9F%D0%9E%D0%A0%D0%A2%D0%90%D0%9B%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Написать Артёму @papochkaaaaa</a>
+          </div>
+        </div>
+        <div class="tl-grid"><div class="tl-card"><div class="tl-d">День 1</div><p>Согласуем роли отделов, выбор моделей (РФ/облако) и список регламентов.</p></div>
+<div class="tl-card"><div class="tl-d">День 5</div><p>Поднимаем брендовый портал на сервере РФ и загружаем базу знаний.</p></div>
+<div class="tl-card"><div class="tl-d">День 10</div><p>Настраиваем 10 корпоративных ассистентов и квоты расходов по отделам.</p></div>
+<div class="tl-card"><div class="tl-d">День 14</div><p>Проводим живой воркшоп для команды и сдаём аналитику использования.</p></div></div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="wrap">
+        <div class="sec-k">Честное сравнение на рынке РФ</div>
+        <h2>Почему компании выбирают этот формат</h2>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Критерий</th><th>Наше внедрение (KONTUR AI)</th><th>Дешёвые сервисы / фриланс</th><th>Наём в штат или интегратор</th></tr></thead>
+            <tbody><tr><td><strong>Безопасность и контроль 152-ФЗ</strong></td><td class="c-win">Свой сервер, роли и фильтр ПДн</td><td>Сотрудники сливают базы в личные чаты</td><td>Закрыто, но чек от 2 000 000 руб.</td></tr>
+<tr><td><strong>Доступ без VPN из России</strong></td><td class="c-win">Работает стабильно в любом браузере</td><td>Постоянные баны и сбои VPN</td><td>Сложная настройка рабочих станций</td></tr>
+<tr><td><strong>Цена на команду 30 человек</strong></td><td class="c-win">Фикс запуска + оплата по факту API</td><td>от 65 000 руб./мес. на чужие подписки</td><td>Дорогие корпоративные лицензии</td></tr>
+<tr><td><strong>Своя база знаний внутри чата</strong></td><td class="c-win">Подключена из коробки</td><td>Нужно руками кидать файлы каждый раз</td><td>Долгая интеграция</td></tr>
+<tr><td><strong>Срок запуска</strong></td><td class="c-win">от 2 недель</td><td>Стихийный хаос</td><td>от 4 месяцев</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="sec-k">Ответы на жёсткие вопросы ЛПР</div>
+        <h2>Частые сомнения и прямые ответы</h2>
+        <div class="faq-list"><details class="faq-item"><summary>Какие модели можно подключить внутрь корпоративного портала?</summary><p>Любые: полностью локальные открытые модели на твоём сервере в РФ (Qwen, DeepSeek, GigaChat/YandexGPT по API) и внешние модели через обезличивающий шлюз. Переключение идёт по правам отдела.</p></details>
+<details class="faq-item"><summary>Будет ли это работать у сотрудников без установки VPN?</summary><p>Да, портал открывается прямо по адресу твоего корпоративного домена в России с любого компьютера или телефона.</p></details>
+<details class="faq-item"><summary>Можно ли ограничить, чтобы менеджеры продаж не видели финансовые регламенты?</summary><p>Да, роли и доступ к документам базы знаний разграничиваются по отделам.</p></details>
+<details class="faq-item"><summary>Сколько стоит ежемесячный расход API на 30 сотрудников?</summary><p>На практике при разумных лимитах LiteLLM реальный расход API на 30 активных офисных сотрудников составляет около 12 000 руб. в мес., что в 3 раза ниже индивидуальных подписок.</p></details>
+<details class="faq-item"><summary>Обучите ли вы сотрудников пользоваться порталом?</summary><p>Да, в запуск входит практический воркшоп на 90 минут на реальных задачах твоих отделов и короткие видеоинструкции.</p></details></div>
+      </div>
+    </section>
+
+    <section style="border-bottom:none;">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <span class="badge">Быстрый старт без длинных презентаций</span>
+            <h2 style="margin-top:12px;">Разберём твой процесс за 20 минут и покажем живой план</h2>
+            <p style="color:var(--muted);margin-top:8px;">Нажми кнопку справа: чат в Telegram <strong>@papochkaaaaa</strong> откроется с уже готовым сообщением по слову <strong>ПОРТАЛ</strong>. Общаешься напрямую со мной, без менеджеров продаж.</p>
+          </div>
+          <div class="cta-box">
+            <a class="btn btn-acc" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%98%D0%98-%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D0%BB%20152-%D0%A4%D0%97%20%28%D0%9F%D0%9E%D0%A0%D0%A2%D0%90%D0%9B%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Написать в Telegram (1 клик)</a>
+            <button type="button" class="kw-btn" id="copyKwBtn" data-kw="ПОРТАЛ">Скопировать слово: ПОРТАЛ</button>
+            <a class="btn btn-ghost" href="corporate-ai-portal-152fz-b.html">Посмотреть деловую версию B</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mob-bar">
+    <div><div style="font-size:11px;color:var(--muted);">Корпоративный ИИ-портал 152-ФЗ</div><strong>от 150 000 руб.</strong></div>
+    <a href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%98%D0%98-%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D0%BB%20152-%D0%A4%D0%97%20%28%D0%9F%D0%9E%D0%A0%D0%A2%D0%90%D0%9B%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Обсудить в Telegram</a>
+  </div>
+
+  <footer>
+    <div class="wrap f-flex">
+      <div>Артём Григорян · KONTUR AI · Продукт #13 · Приватный корпоративный ИИ-портал (152-ФЗ)</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="../artem.html">Личная страница</a>
+        <a href="../index.html">Все 21 продукт</a>
+        <a href="https://t.me/artem_grigoryan_ai" target="_blank" rel="noopener">Канал @artem_grigoryan_ai</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    (function() {
+      // Scroll progress
+      const prog = document.getElementById('scrollProg');
+      if (prog) {
+        window.addEventListener('scroll', function() {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          prog.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+        }, { passive: true });
+      }
+
+      // Interactive Live Micro-Simulator
+      const SIM = [{"title": "Отдел продаж (18 чел.)", "body": "Ассистент КП + база возражений · оплата API по факту: 4 200 руб./мес. вместо 36 000 руб.", "badge": "Экономия 88% · Вход без VPN", "kind": "ok", "note": "Сотрудники заходят по корпоративной почте на ai.твоя-компания.ru с любого устройства."}, {"title": "Юристы и финансы", "body": "Включён строгий режим 152-ФЗ: только локальная модель РФ + запрет обучения на файлах", "badge": "0 утечек секретов наружу", "kind": "ok", "note": "Исчезает теневой ИИ, когда сотрудники грузили базы в личные бесплатные чаты."}, {"title": "База знаний (RAG)", "body": "Индексированы 142 регламента, прайса и инструкции с доступом строго по роли отдела", "badge": "Ответ со ссылкой за 8 сек.", "kind": "ok", "note": "Новички перестают отвлекать руководителей простыми вопросами по стандартам компании."}];
+      const simBtns = document.querySelectorAll('[data-sim]');
+      function renderSim(idx) {
+        const item = SIM[idx] || SIM[0];
+        simBtns.forEach(function(b) { b.classList.toggle('active', Number(b.getAttribute('data-sim')) === idx); });
+        const t = document.getElementById('simTitle');
+        const b = document.getElementById('simBody');
+        const bg = document.getElementById('simBadge');
+        const n = document.getElementById('simNote');
+        if (t) t.textContent = item.title;
+        if (b) b.textContent = item.body;
+        if (bg) {
+          bg.textContent = item.badge;
+          bg.className = 'ui-b b-' + item.kind;
+        }
+        if (n) n.textContent = item.note;
+      }
+      simBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() { renderSim(Number(btn.getAttribute('data-sim'))); });
+      });
+      if (simBtns.length) renderSim(0);
+
+      // Dual-page PDF switcher if present
+      document.querySelectorAll('[data-pdf-src]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('[data-pdf-src]').forEach(function(x) { x.classList.remove('active'); });
+          btn.classList.add('active');
+          const img = document.getElementById('proofMainImg');
+          if (img) img.src = btn.getAttribute('data-pdf-src');
+        });
+      });
+
+      // Product-Specific ROI Calculator
+      const sA = document.getElementById('slA');
+      const sB = document.getElementById('slB');
+      const sC = document.getElementById('slC');
+      const uA = " чел.";
+      const uB = " ч.";
+      const uC = " руб.";
+      function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
+      function recalc() {
+        const a = Number(sA.value);
+        const b = Number(sB.value);
+        const c = Number(sC.value);
+        document.getElementById('outA').textContent = (a >= 1000 ? fmt(a) : a) + uA;
+        document.getElementById('outB').textContent = (b >= 1000 ? fmt(b) : b) + uB;
+        document.getElementById('outC').textContent = (c >= 1000 ? fmt(c) : c) + uC;
+        const monthly = Math.max(0, Math.round(a * b * 4.3 * c * 0.5 + a * 1600));
+        const yearly = monthly * 12;
+        const payback = monthly > 0 ? Math.max(0.4, Math.round((150000 / monthly) * 10) / 10) : 0;
+        document.getElementById('kpiMonth').textContent = fmt(monthly) + ' руб.';
+        document.getElementById('kpiYear').textContent = fmt(yearly) + ' руб.';
+        document.getElementById('kpiPayback').textContent = payback > 0 ? (payback + ' мес.') : 'После диагностики';
+      }
+      [sA, sB, sC].forEach(function(el) { el.addEventListener('input', recalc); });
+      recalc();
+
+      // Copy keyword helper
+      const copyBtn = document.getElementById('copyKwBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function() {
+          const kw = copyBtn.getAttribute('data-kw');
+          if (navigator.clipboard) navigator.clipboard.writeText(kw).catch(function() {});
+          const old = copyBtn.textContent;
+          copyBtn.textContent = 'Скопировано: ' + kw;
+          setTimeout(function() { copyBtn.textContent = old; }, 2200);
+        });
+      }
+    })();
+    
+  </script>
+</body>
+</html>

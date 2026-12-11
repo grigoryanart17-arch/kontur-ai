@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИИ-оператор отзывов, вопросов и SEO Ozon и WB · Версия A · KONTUR AI</title>
+  <meta name="description" content="Отвечаем на 5-звёздочные отзывы по делу с мягкой рекомендацией сопутствующего SKU, а все 1, 2 и 3 звезды плюс сложные вопросы отправляем менеджеру в Telegram на 1-клик подтверждение. Плюс еженедельный контроль карточек и цен конкурентов." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "ИИ-оператор отзывов, вопросов и SEO Ozon и WB",
+      "description": "Отвечаем на 5-звёздочные отзывы по делу с мягкой рекомендацией сопутствующего SKU, а все 1, 2 и 3 звезды плюс сложные вопросы отправляем менеджеру в Telegram на 1-клик подтверждение. Плюс еженедельный контроль карточек и цен конкурентов.",
+      "areaServed": "RU",
+      "provider": {
+        "@type": "Organization",
+        "name": "Артём Григорян · KONTUR AI",
+        "sameAs": "https://t.me/papochkaaaaa"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "75000",
+        "priceCurrency": "RUB",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Не нарушает ли это правила Wildberries и Ozon по автоответам?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет, мы используем официальные API отзывов и вопросов, без запрещённого спама, ссылок на сторонние сайты и накруток. Более того, живые уникальные ответы ранжируются лучше шаблонов."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "А если покупатель спрашивает то, чего нет в характеристиках товара?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Система не выдумывает ответ, а сразу отправляет вопрос менеджеру в Telegram. После твоего ответа факт сохраняется в базу знаний товара, и в следующий раз система уже знает верный ответ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли вставлять в ответы рекомендации других наших артикулов?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, мы привязываем к каждому товару список комплементарных артикулов именно твоего бренда, и система естественно предлагает их довольным покупателям."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Учитываются ли правила маркетплейсов по стоп-словам в ответах?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, встроен жёсткий фильтр запрещённых слов, контактов и внешних ссылок, чтобы карточка никогда не получила штраф."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Подойдёт ли это, если у нас пока 20 карточек, но высокий поток отзывов?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, эффект заметен уже от 200 отзывов и вопросов в месяц, особенно в одежде, технике, косметике и товарах для дома."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #0e0b08; --bg2: #19130d; --bg3: #261c14;
+      --acc: #f59e0b; --acc2: #34d399; --acc-ink: #120c05;
+      --ink: #f4f7fc; --muted: #98a9c4; --line: rgba(255,255,255,0.10);
+      --ok: #34d399; --warn: #fbbf24; --bad: #fb7185;
+      --display: "Manrope", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font); background: var(--bg); color: var(--ink);
+      line-height: 1.58; -webkit-font-smoothing: antialiased;
+      background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    #scrollProg { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 120; background: linear-gradient(90deg, var(--acc), var(--acc2)); }
+
+    header { position: sticky; top: 0; z-index: 80; background: rgba(6,10,18,0.88); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1180px; margin: 0 auto; padding: 12px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 14.5px; }
+    .mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--acc), var(--acc2)); color: var(--acc-ink); font-family: var(--mono); font-weight: 800; font-size: 11.5px; display: grid; place-items: center; }
+    .nav-links { display: flex; gap: 16px; font-size: 13px; color: var(--muted); flex-wrap: wrap; align-items: center; }
+    .nav-links a:hover { color: var(--acc); }
+    .ver-pill { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); font-size: 12px; font-weight: 700; color: var(--ink); }
+    .ver-pill:hover { border-color: var(--acc); color: var(--acc); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 800; font-size: 14px; cursor: pointer; border: 1px solid transparent; transition: .18s; font-family: inherit; }
+    .btn-acc { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: var(--acc-ink); box-shadow: 0 8px 26px rgba(0,0,0,0.35); }
+    .btn-acc:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-ghost { background: rgba(255,255,255,0.04); border-color: var(--line); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--acc); color: var(--acc); }
+
+    .hero {
+      background: radial-gradient(circle at 82% 14%, rgba(245,158,11,0.18), transparent 42%), radial-gradient(circle at 12% 72%, rgba(52,211,153,0.11), transparent 40%), var(--bg);
+      padding: 46px 0 60px; border-bottom: 1px solid var(--line);
+    }
+    .crumb { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.38); color: var(--acc); font-size: 12px; font-weight: 700; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.98fr; gap: 32px; align-items: start; }
+    h1 { font-family: var(--display); font-size: clamp(30px, 4vw, 48px); line-height: 1.08; letter-spacing: -0.03em; margin: 12px 0 16px; }
+    h1 span { color: var(--acc); }
+    .lead { font-size: 16px; color: var(--muted); margin-bottom: 24px; max-width: 600px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .m-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+    .m-v { font-family: var(--mono); font-size: 19px; font-weight: 800; color: var(--acc); }
+    .m-l { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .ui-panel { background: linear-gradient(165deg, var(--bg2) 0%, var(--bg3) 100%); border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: 0 26px 64px rgba(0,0,0,0.48); }
+    .ui-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .ui-dots { display: flex; gap: 6px; }
+    .ui-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.2); display: block; }
+    .ui-dots i:first-child { background: var(--acc); }
+    .ui-title { font-size: 12px; font-family: var(--mono); color: var(--muted); }
+    .ui-list { display: grid; gap: 10px; }
+    .ui-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 13px; border-radius: 13px; background: rgba(0,0,0,0.28); border: 1px solid var(--line); }
+    .ui-t { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .ui-s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .ui-b { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+    .b-ok { background: rgba(52,211,153,0.14); color: var(--ok); border: 1px solid rgba(52,211,153,0.32); }
+    .b-warn { background: rgba(251,191,36,0.14); color: var(--warn); border: 1px solid rgba(251,191,36,0.32); }
+    .b-bad { background: rgba(251,113,133,0.14); color: var(--bad); border: 1px solid rgba(251,113,133,0.32); }
+    .ui-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; }
+    .repo-chip { font-family: var(--mono); font-size: 11px; color: var(--muted); background: rgba(255,255,255,0.05); padding: 4px 9px; border-radius: 7px; border: 1px solid var(--line); }
+
+    section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+    .sec-k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--acc); margin-bottom: 8px; font-weight: 700; }
+    h2 { font-family: var(--display); font-size: clamp(24px, 3vw, 35px); letter-spacing: -0.025em; margin-bottom: 12px; }
+    .sec-sub { color: var(--muted); max-width: 680px; margin-bottom: 26px; font-size: 15.5px; }
+
+    .h-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .h-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .h-idx { font-family: var(--mono); font-size: 12px; color: var(--acc); font-weight: 800; margin-bottom: 8px; }
+    .h-card h3 { font-family: var(--display); font-size: 16px; margin-bottom: 8px; }
+    .h-card p { font-size: 13.5px; color: var(--muted); }
+
+    /* Interactive Micro-Simulator */
+    .sim-box { background: linear-gradient(155deg, var(--bg2), var(--bg3)); border: 1px solid rgba(245,158,11,0.38); border-radius: 22px; padding: 24px; }
+    .sim-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .sim-k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--acc); font-weight: 800; margin-bottom: 4px; }
+    .sim-head h3 { font-family: var(--display); font-size: 20px; }
+    .sim-hint { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .sim-tabs, .pdf-sw { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pdf-sw { margin-bottom: 12px; justify-content: center; width: 100%; }
+    .sim-tab { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; transition: .15s; }
+    .sim-tab.active, .sim-tab:hover { border-color: var(--acc); color: var(--acc-ink); background: var(--acc); }
+    .sim-stage { background: rgba(0,0,0,0.34); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .sim-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .sim-top strong { font-family: var(--display); font-size: 17px; }
+    .sim-body { font-size: 15px; color: var(--ink); margin-bottom: 12px; }
+    .sim-note { font-size: 13.5px; color: var(--acc); padding-top: 10px; border-top: 1px solid var(--line); font-weight: 600; }
+
+    .ba-grid { display: grid; gap: 12px; }
+    .ba-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; }
+    .ba-cell { padding: 16px; border-radius: 16px; border: 1px solid var(--line); height: 100%; }
+    .ba-old { background: rgba(251,113,133,0.05); border-color: rgba(251,113,133,0.22); }
+    .ba-new { background: rgba(52,211,153,0.06); border-color: rgba(52,211,153,0.25); }
+    .ba-tag { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+    .tag-old { background: rgba(251,113,133,0.16); color: var(--bad); }
+    .tag-new { background: rgba(52,211,153,0.16); color: var(--ok); }
+    .ba-arrow { color: var(--acc); display: grid; place-items: center; }
+
+    /* Honest Qualification Filter */
+    .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+    .fit-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+    .fit-yes { border-color: rgba(52,211,153,0.34); }
+    .fit-no { border-color: rgba(251,113,133,0.30); }
+    .fit-card h3 { font-family: var(--display); font-size: 17px; margin-bottom: 12px; }
+    .fit-list { list-style: none; display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
+    .fit-list li { display: flex; gap: 10px; align-items: flex-start; }
+    .xmk { color: var(--bad); margin-top: 2px; flex-shrink: 0; }
+
+    .proof-box { background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: 1.2fr 0.8fr; }
+    .proof-img-wrap { background: #04070d; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 1px solid var(--line); }
+    .proof-img-wrap img { width: 100%; height: auto; max-height: 430px; object-fit: contain; border-radius: 12px; border: 1px solid var(--line); }
+    .proof-meta { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .proof-meta p { color: var(--muted); font-size: 14.5px; }
+
+    .flow-wrap { display: flex; align-items: stretch; gap: 10px; margin-top: 22px; }
+    .f-step { flex: 1; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .f-num { font-family: var(--mono); font-size: 11.5px; color: var(--acc); font-weight: 800; margin-bottom: 6px; }
+    .f-step h3 { font-size: 15px; margin-bottom: 6px; }
+    .f-step p { font-size: 13px; color: var(--muted); }
+    .f-arr { display: grid; place-items: center; color: var(--acc); flex-shrink: 0; }
+
+    .tl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+    .tl-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .tl-d { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--acc); margin-bottom: 6px; }
+    .tl-card p { font-size: 13.5px; color: var(--muted); }
+
+    .calc-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+    .ctrl { margin-bottom: 18px; }
+    .ctrl-head { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin-bottom: 8px; }
+    .ctrl-head strong { font-family: var(--mono); color: var(--acc); white-space: nowrap; }
+    input[type="range"] { width: 100%; accent-color: var(--acc); cursor: pointer; }
+    .calc-out { background: var(--bg3); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .co-item { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .co-lbl { font-size: 12.5px; color: var(--muted); }
+    .co-val { font-family: var(--mono); font-size: 28px; font-weight: 800; color: var(--acc); margin-top: 2px; }
+    .co-sub { font-family: var(--mono); font-size: 18px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .co-note { font-size: 12.5px; color: var(--muted); }
+
+    .offer-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: stretch; }
+    .stack-card, .price-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+    .price-card { border-color: rgba(245,158,11,0.38); background: linear-gradient(160deg, var(--bg2), var(--bg3)); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .stack-list { list-style: none; display: grid; gap: 12px; margin-top: 14px; }
+    .stack-list li { display: flex; gap: 10px; align-items: center; justify-content: space-between; font-size: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+    .st-name { flex: 1; }
+    .st-val { font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    .stack-total { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px; font-size: 14.5px; }
+    .stack-total s { font-family: var(--mono); color: var(--muted); }
+    .chk { color: var(--acc); flex-shrink: 0; }
+    .p-big { font-family: var(--mono); font-size: 34px; font-weight: 800; color: var(--acc); }
+    .p-rows { display: grid; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13.8px; }
+    .p-row { display: flex; justify-content: space-between; gap: 10px; }
+    .p-row span { color: var(--muted); }
+    .risk-box { font-size: 13px; color: var(--muted); background: rgba(0,0,0,0.28); padding: 12px; border-radius: 12px; border: 1px solid var(--line); }
+
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13.5px; vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: rgba(255,255,255,0.03); }
+    td.c-win { color: var(--acc); font-weight: 700; background: rgba(245,158,11,0.14); }
+    tr:last-child td { border-bottom: none; }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .faq-item summary { font-weight: 700; font-size: 15.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-item summary::after { content: "+"; font-family: var(--mono); color: var(--acc); font-size: 18px; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { margin-top: 12px; color: var(--muted); font-size: 14.5px; }
+
+    .cta-band { background: linear-gradient(135deg, var(--bg2), var(--bg3)); border: 1px solid rgba(245,158,11,0.38); border-radius: 24px; padding: 34px 28px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: center; }
+    .cta-box { display: flex; flex-direction: column; gap: 10px; }
+    .kw-btn { background: rgba(255,255,255,0.06); border: 1px dashed var(--acc); color: var(--acc); padding: 10px 14px; border-radius: 12px; font-family: var(--mono); font-size: 13px; font-weight: 700; cursor: pointer; }
+    footer { padding: 28px 0 88px; font-size: 13px; color: var(--muted); }
+    .f-flex { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    .mob-bar { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90; background: rgba(13,20,36,0.95); backdrop-filter: blur(14px); border: 1px solid rgba(245,158,11,0.38); border-radius: 16px; padding: 10px 12px; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.55); }
+    .mob-bar strong { font-family: var(--mono); font-size: 13px; color: var(--acc); }
+    .mob-bar a { padding: 9px 15px; border-radius: 999px; background: var(--acc); color: var(--acc-ink); font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .proof-box, .calc-grid, .offer-grid, .cta-band, .fit-grid { grid-template-columns: 1fr; }
+      .h-grid, .tl-grid { grid-template-columns: repeat(2, 1fr); }
+      .ba-row { grid-template-columns: 1fr; }
+      .ba-arrow { transform: rotate(90deg); }
+      .flow-wrap { flex-direction: column; }
+      .f-arr { transform: rotate(90deg); }
+      .proof-img-wrap { border-right: none; border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 620px) {
+      .metrics, .h-grid, .tl-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .ui-row { flex-direction: column; align-items: flex-start; }
+      .mob-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProg"></div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="../index.html"><span class="mark">K11</span><span>KONTUR AI · Отзывы и SEO Ozon и WB</span></a>
+      <div class="nav-links">
+        <a href="#proof">Тест-драйв</a>
+        <a href="#value">Ценность</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#offer">Пакет</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <a class="ver-pill" href="mp-reviews-seo-b.html">Деловая B</a>
+        <a class="ver-pill" href="../artem.html">Об авторе</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="crumb">
+          <a href="../index.html">Портал KONTUR AI</a><span>/</span><span>Эшелон 3 · Коммерция</span><span>/</span>
+          <span class="badge">Продукт #11 · HITL-контроль · Версия A</span>
+        </div>
+        <div class="hero-grid">
+          <div>
+            <h1>ИИ-оператор отзывов и вопросов <span>WB и Ozon с HITL-щитом в Telegram</span></h1>
+            <p class="lead">Отвечаем на 5-звёздочные отзывы по делу с мягкой рекомендацией сопутствующего SKU, а все 1, 2 и 3 звезды плюс сложные вопросы отправляем менеджеру в Telegram на 1-клик подтверждение. Плюс еженедельный контроль карточек и цен конкурентов.</p>
+            <div class="actions">
+              <a class="btn btn-acc" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9E%D1%82%D0%B7%D1%8B%D0%B2%D1%8B%20%D0%B8%20SEO%20Ozon%20%D0%B8%20WB%20%28%D0%9E%D0%A2%D0%97%D0%AB%D0%92%D0%AB%D0%9C%D0%9F%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Обсудить запуск в Telegram</a>
+              <a class="btn btn-ghost" href="#proof">Покликать тест-драйв</a>
+              
+            </div>
+            <div class="metrics"><div class="m-card"><div class="m-v">5 минут</div><div class="m-l">ответ на вопрос покупателя до ухода к конкуренту</div></div>
+<div class="m-card"><div class="m-v">HITL-фильтр</div><div class="m-l">негатив на 1, 2 и 3 звезды только через клик менеджера</div></div>
+<div class="m-card"><div class="m-v">от 75 000 руб.</div><div class="m-l">внедрение под ключ от 7 рабочих дней</div></div></div>
+          </div>
+          <aside class="ui-panel" aria-label="Срез работы системы">
+            <div class="ui-head"><div class="ui-dots"><i></i><i></i><i></i></div><div class="ui-title">Поток отзывов, вопросов и сигналов карточек (пример)</div></div>
+            <div class="ui-list"><div class="ui-row ui-ok">
+          <div><div class="ui-t">Вопрос по SKU 48219 (Ozon)</div><div class="ui-s">Подскажите длину рукава в размере L?</div></div>
+          <span class="ui-b b-ok">Ответ из таблицы за 3 мин.</span>
+        </div>
+<div class="ui-row ui-ok">
+          <div><div class="ui-t">Отзыв 5 звезд (WB)</div><div class="ui-s">Классная куртка, тёплая! Рекомендуем в комплект шапку арт. 9912</div></div>
+          <span class="ui-b b-ok">Отправлено авто</span>
+        </div>
+<div class="ui-row ui-warn">
+          <div><div class="ui-t">Отзыв 2 звезды (WB · Брак шва)</div><div class="ui-s">Черновик с разбором и инструкцией возврата отправлен в Telegram</div></div>
+          <span class="ui-b b-warn">Ждёт клик менеджера</span>
+        </div>
+<div class="ui-row ui-bad">
+          <div><div class="ui-t">Сводка причин возвратов (неделя)</div><div class="ui-s">По SKU 7731 выросло число жалоб на размер (маломерит на 1 шаг)</div></div>
+          <span class="ui-b b-bad">Обновить инфографику</span>
+        </div></div>
+            <div class="ui-foot"><span class="repo-chip">ilyautov/marketplaces-mcp-ru</span> <span class="repo-chip">eslazarev/wildberries-sdk</span> <span class="repo-chip">dgtlmoon/changedetection.io</span></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <section id="proof">
+      <div class="wrap">
+        <div class="sec-k">Интерактивная демонстрация и архитектура</div>
+        <h2>Проверь вживую, как работает контур под капотом</h2>
+        <p class="sec-sub">Кликай по реальным рабочим сценариям ниже: мы показываем точную механику, открытый стек и контроль человеком без чёрного ящика.</p>
+        
+    <div class="sim-box">
+      <div class="sim-head">
+        <div>
+          <div class="sim-k">Интерактивный тест-драйв сценария</div>
+          <h3>Посмотри живой фильтр отзывов и вопросов покупателей</h3>
+          <p class="sim-hint">Проверь, как система разделяет 5 звёзд, предпродажные вопросы и опасный негатив:</p>
+        </div>
+        <div class="sim-tabs"><button type="button" class="sim-tab active" data-sim="0">Вопрос до покупки</button><button type="button" class="sim-tab" data-sim="1">Отзыв 5 звёзд + допродажа</button><button type="button" class="sim-tab" data-sim="2">Негатив 2 звезды (HITL)</button></div>
+      </div>
+      <div class="sim-stage">
+        <div class="sim-top">
+          <strong id="simTitle"></strong>
+          <span id="simBadge" class="ui-b b-ok"></span>
+        </div>
+        <p id="simBody" class="sim-body"></p>
+        <div id="simNote" class="sim-note"></div>
+      </div>
+    </div>
+        <div class="flow-wrap"><div class="f-step"><div class="f-num">Шаг 1</div><h3>Новые отзывы и вопросы</h3><p>Забор по официальному API WB и Ozon каждые 5 минут</p></div><div class="f-arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+<div class="f-step"><div class="f-num">Шаг 2</div><h3>Светофор риска (HITL)</h3><p>5 звёзд и простые вопросы уходят быстро; оценки ниже 4 и споры идут на проверку менеджеру</p></div><div class="f-arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+<div class="f-step"><div class="f-num">Шаг 3</div><h3>Умные ответы и кросс-сейл</h3><p>Опора строго на характеристики SKU, размерную сетку и карту допродаж</p></div><div class="f-arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+<div class="f-step"><div class="f-num">Шаг 4</div><h3>Аналитика брака и SEO</h3><p>Еженедельный отчёт причин возвратов и проверка релевантных ключей в описаниях</p></div></div>
+      </div>
+    </section>
+
+    <section id="value">
+      <div class="wrap">
+        <div class="sec-k">Уравнение ценности для бизнеса в РФ</div>
+        <h2>Почему это внедрение окупается предсказуемо</h2>
+        <p class="sec-sub">Четыре твёрдые опоры: измеримый результат в рублях, математика в коде с HITL, быстрый старт и минимум нагрузки на сотрудников.</p>
+        <div class="h-grid"><article class="h-card"><div class="h-idx">01</div><h3>Желанный результат</h3><p>Карточки выглядят живыми и вызывающими доверие, покупатели быстрее получают ответы по размерам и совместимости, а допродажи сопутствующих товаров в ответах поднимают средний чек.</p></article>
+<article class="h-card"><div class="h-idx">02</div><h3>Вероятность и контроль</h3><p>Система никогда не хамит и не обещает лишних возвратов на 1 звезду: весь негатив готовится черновиком и уходит на публикацию только после одобрения человеком в Telegram.</p></article>
+<article class="h-card"><div class="h-idx">03</div><h3>Минимальный срок</h3><p>Подключаем официальные API отзывов и вопросов и запускаем в работу от 7 рабочих дней.</p></article>
+<article class="h-card"><div class="h-idx">04</div><h3>Минимум усилий команды</h3><p>Менеджер тратит 10 минут утром на подтверждение 5 сложных случаев вместо 3 часов ежедневной рутины.</p></article></div>
+      </div>
+    </section>
+
+    <section id="transform">
+      <div class="wrap">
+        <div class="sec-k">До и После + Честный фильтр</div>
+        <h2>Что меняется в работе и кому это реально нужно</h2>
+        <div class="ba-grid"><div class="ba-row"><div class="ba-cell ba-old"><span class="ba-tag tag-old">Было</span><p>На все 300 отзывов в неделю бот отвечает одной фразой Спасибо за отзыв, носите с удовольствием, что выглядит мёртво.</p></div><div class="ba-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div><div class="ba-cell ba-new"><span class="ba-tag tag-new">Стало</span><p>Каждый ответ учитывает конкретный цвет, размер, деталь отзыва и аккуратно рекомендует дополняющий артикул.</p></div></div>
+<div class="ba-row"><div class="ba-cell ba-old"><span class="ba-tag tag-old">Было</span><p>Покупатель задал вопрос Подойдёт ли на модель 2024 года, а ответ пришёл через 2 дня, когда он уже купил у другого.</p></div><div class="ba-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div><div class="ba-cell ba-new"><span class="ba-tag tag-new">Стало</span><p>Ответ с точной характеристикой из карточки уходит за 5 минут, пока покупатель ещё держит товар в корзине.</p></div></div>
+<div class="ba-row"><div class="ba-cell ba-old"><span class="ba-tag tag-old">Было</span><p>Автоответчик написал весёлое Спасибо на 1-звёздочный отзыв про порванную упаковку и опозорил бренд.</p></div><div class="ba-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div><div class="ba-cell ba-new"><span class="ba-tag tag-new">Стало</span><p>Любой отзыв с оценкой 1, 2 или 3 звезды блокируется от автоотправки и приходит с черновиком извинения менеджеру.</p></div></div>
+<div class="ba-row"><div class="ba-cell ba-old"><span class="ba-tag tag-old">Было</span><p>Накопившиеся жалобы по одной партии брака (молния заедает, маломерит на размер) теряются в потоке.</p></div><div class="ba-arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div><div class="ba-cell ba-new"><span class="ba-tag tag-new">Стало</span><p>Еженедельная сводка главных причин возвратов и негатива по каждому SKU для исправления партии и описания.</p></div></div></div>
+        <div class="fit-grid">
+          <div class="fit-card fit-yes">
+            <h3>Кому это окупится быстро</h3>
+            <ul class="fit-list"><li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Селлеры WB и Ozon от 250 отзывов и вопросов в месяц (одежда, обувь, дом, техника, косметика).</span></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Бренды, которым важна живая репутация, быстрые ответы на вопросы и аналитика причин брака.</span></li></ul>
+          </div>
+          <div class="fit-card fit-no">
+            <h3>Кому честно отговорим покупать</h3>
+            <ul class="fit-list"><li><span class="xmk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span>Если на кабинете приходит 15 отзывов в месяц и менеджер легко отвечает сам.</span></li>
+<li><span class="xmk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span>Если нужен запрещённый спам с внешними ссылками и контактами в ответах.</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="wrap">
+        <div class="sec-k">Юнит-экономика под твои цифры</div>
+        <h2>Посчитай эффект быстрых ответов, допродаж и экономии менеджера</h2>
+        <p class="sec-sub">Подвинь ползунки под объёмы своей компании, чтобы увидеть спокойный прогноз без завышенных сказок.</p>
+        <div class="calc-grid">
+          <div><div class="ctrl">
+          <div class="ctrl-head"><label for="slA">Отзывов и вопросов на WB и Ozon в месяц</label><strong id="outA"></strong></div>
+          <input type="range" id="slA" min="100" max="5000" step="100" value="900" />
+        </div>
+<div class="ctrl">
+          <div class="ctrl-head"><label for="slB">Вопросов до покупки, где важен быстрый ответ</label><strong id="outB"></strong></div>
+          <input type="range" id="slB" min="20" max="1000" step="20" value="180" />
+        </div>
+<div class="ctrl">
+          <div class="ctrl-head"><label for="slC">Средняя прибыль с одного заказа (руб.)</label><strong id="outC"></strong></div>
+          <input type="range" id="slC" min="300" max="5000" step="100" value="850" />
+        </div></div>
+          <div class="calc-out">
+            <div class="co-item"><div class="co-lbl">Расчётный эффект в месяц</div><div class="co-val" id="kpiMonth"></div></div>
+            <div class="co-item"><div class="co-lbl">Эффект за 12 месяцев</div><div class="co-sub" id="kpiYear"></div></div>
+            <div class="co-item"><div class="co-lbl">Ориентир окупаемости (от 75 000 руб.)</div><div class="co-sub" id="kpiPayback"></div></div>
+            <div class="co-note">Учитываем 25% дополнительной конверсии вопросов в заказ за счёт скорости ответа плюс экономию ручного времени команды.</div>
+            <a class="btn btn-acc" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9E%D1%82%D0%B7%D1%8B%D0%B2%D1%8B%20%D0%B8%20SEO%20Ozon%20%D0%B8%20WB%20%28%D0%9E%D0%A2%D0%97%D0%AB%D0%92%D0%AB%D0%9C%D0%9F%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Проверить расчёт на твоих данных</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offer">
+      <div class="wrap">
+        <div class="sec-k">Стек ценности, этапы запуска и гарантия</div>
+        <h2>Что входит в пакет под ключ и как идёт внедрение</h2>
+        <div class="offer-grid">
+          <div class="stack-card">
+            <h3>Детализация комплекта (рыночный эквивалент)</h3>
+            <ul class="stack-list"><li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Подключение официальных API отзывов и вопросов WB и Ozon</span><strong class="st-val">45 000 руб.</strong></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Настройка живого голоса бренда и карты кросс-продаж по SKU</span><strong class="st-val">40 000 руб.</strong></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Жёсткий HITL-щит в Telegram для всех оценок 1, 2 и 3 звезды</span><strong class="st-val">35 000 руб.</strong></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Еженедельная аналитика причин брака, возвратов и стоп-слов</span><strong class="st-val">30 000 руб.</strong></li>
+<li><span class="chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Аудит SEO-ключей карточек и 14 дней калибровки ответов</span><strong class="st-val">25 000 руб.</strong></li></ul>
+            <div class="stack-total"><span>Стоимость модулей по отдельности:</span><s>175 000 руб.</s></div>
+          </div>
+          <div class="price-card">
+            <div>
+              <span class="badge">Эшелон 3 · Коммерция</span>
+              <div class="p-big" style="margin-top:10px;">от 75 000 руб.</div>
+              <div style="font-size:13.5px;color:var(--muted);margin-top:4px;">Запуск под ключ с передачей кода и прав</div>
+            </div>
+            <div class="p-rows">
+              <div class="p-row"><span>Срок запуска</span><strong>от 7 рабочих дней</strong></div>
+              <div class="p-row"><span>Диагностика до 5 дней</span><strong>бесплатный разбор 10 карточек</strong></div>
+              <div class="p-row"><span>Опциональный ретейнер</span><strong>30 000 руб. в мес.</strong></div>
+              <div class="p-row"><span>Приёмка качества</span><strong>20 сценариев клиента</strong></div>
+            </div>
+            <div class="risk-box"><strong>Гарантия честного старта:</strong> сумма платной диагностики полностью засчитывается в запуск. Если увидим, что система не окупится, скажем об этом прямо на диагностике.</div>
+            <a class="btn btn-acc" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9E%D1%82%D0%B7%D1%8B%D0%B2%D1%8B%20%D0%B8%20SEO%20Ozon%20%D0%B8%20WB%20%28%D0%9E%D0%A2%D0%97%D0%AB%D0%92%D0%AB%D0%9C%D0%9F%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Написать Артёму @papochkaaaaa</a>
+          </div>
+        </div>
+        <div class="tl-grid"><div class="tl-card"><div class="tl-d">День 1</div><p>Разбираем 10 прошлых негативных отзывов и размерные таблицы твоих карточек.</p></div>
+<div class="tl-card"><div class="tl-d">День 3</div><p>Настраиваем живой тон, фильтр стоп-слов маркетплейсов и карту допродаж.</p></div>
+<div class="tl-card"><div class="tl-d">День 5</div><p>Прогоняем 20 тестовых отзывов и проверяем перехват 1, 2 и 3 звёзд в Telegram.</p></div>
+<div class="tl-card"><div class="tl-d">День 7</div><p>Включаем боевой поток и запускаем еженедельный отчёт причин возвратов.</p></div></div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="wrap">
+        <div class="sec-k">Честное сравнение на рынке РФ</div>
+        <h2>Почему компании выбирают этот формат</h2>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Критерий</th><th>Наше внедрение (KONTUR AI)</th><th>Дешёвые сервисы / фриланс</th><th>Наём в штат или интегратор</th></tr></thead>
+            <tbody><tr><td><strong>Защита от позорных автоответов на негатив</strong></td><td class="c-win">Жёсткий HITL-фильтр в Telegram</td><td>Слепой автоответчик на всё</td><td>Зависит от усталости менеджера</td></tr>
+<tr><td><strong>Ответы на сложные вопросы по размерам</strong></td><td class="c-win">Читает реальные таблицы SKU</td><td>Пишет общие отписки</td><td>Отвечают через 2 дня</td></tr>
+<tr><td><strong>Польза для продукта и возвратов</strong></td><td class="c-win">Еженедельный срез причин брака</td><td>Нет аналитики смыслов</td><td>Теряется в переписке</td></tr>
+<tr><td><strong>Срок запуска</strong></td><td class="c-win">от 7 рабочих дней</td><td>Шаблоны быстро надоедают</td><td>Нужен отдельный контент-менеджер</td></tr>
+<tr><td><strong>Стоимость</strong></td><td class="c-win">от 75 000 руб.</td><td>Ежемесячная плата за каждый кабинет</td><td>от 70 000 руб./мес. зарплаты</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="sec-k">Ответы на жёсткие вопросы ЛПР</div>
+        <h2>Частые сомнения и прямые ответы</h2>
+        <div class="faq-list"><details class="faq-item"><summary>Не нарушает ли это правила Wildberries и Ozon по автоответам?</summary><p>Нет, мы используем официальные API отзывов и вопросов, без запрещённого спама, ссылок на сторонние сайты и накруток. Более того, живые уникальные ответы ранжируются лучше шаблонов.</p></details>
+<details class="faq-item"><summary>А если покупатель спрашивает то, чего нет в характеристиках товара?</summary><p>Система не выдумывает ответ, а сразу отправляет вопрос менеджеру в Telegram. После твоего ответа факт сохраняется в базу знаний товара, и в следующий раз система уже знает верный ответ.</p></details>
+<details class="faq-item"><summary>Можно ли вставлять в ответы рекомендации других наших артикулов?</summary><p>Да, мы привязываем к каждому товару список комплементарных артикулов именно твоего бренда, и система естественно предлагает их довольным покупателям.</p></details>
+<details class="faq-item"><summary>Учитываются ли правила маркетплейсов по стоп-словам в ответах?</summary><p>Да, встроен жёсткий фильтр запрещённых слов, контактов и внешних ссылок, чтобы карточка никогда не получила штраф.</p></details>
+<details class="faq-item"><summary>Подойдёт ли это, если у нас пока 20 карточек, но высокий поток отзывов?</summary><p>Да, эффект заметен уже от 200 отзывов и вопросов в месяц, особенно в одежде, технике, косметике и товарах для дома.</p></details></div>
+      </div>
+    </section>
+
+    <section style="border-bottom:none;">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <span class="badge">Быстрый старт без длинных презентаций</span>
+            <h2 style="margin-top:12px;">Разберём твой процесс за 20 минут и покажем живой план</h2>
+            <p style="color:var(--muted);margin-top:8px;">Нажми кнопку справа: чат в Telegram <strong>@papochkaaaaa</strong> откроется с уже готовым сообщением по слову <strong>ОТЗЫВЫМП</strong>. Общаешься напрямую со мной, без менеджеров продаж.</p>
+          </div>
+          <div class="cta-box">
+            <a class="btn btn-acc" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9E%D1%82%D0%B7%D1%8B%D0%B2%D1%8B%20%D0%B8%20SEO%20Ozon%20%D0%B8%20WB%20%28%D0%9E%D0%A2%D0%97%D0%AB%D0%92%D0%AB%D0%9C%D0%9F%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Написать в Telegram (1 клик)</a>
+            <button type="button" class="kw-btn" id="copyKwBtn" data-kw="ОТЗЫВЫМП">Скопировать слово: ОТЗЫВЫМП</button>
+            <a class="btn btn-ghost" href="mp-reviews-seo-b.html">Посмотреть деловую версию B</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mob-bar">
+    <div><div style="font-size:11px;color:var(--muted);">Отзывы и SEO Ozon и WB</div><strong>от 75 000 руб.</strong></div>
+    <a href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%9E%D1%82%D0%B7%D1%8B%D0%B2%D1%8B%20%D0%B8%20SEO%20Ozon%20%D0%B8%20WB%20%28%D0%9E%D0%A2%D0%97%D0%AB%D0%92%D0%AB%D0%9C%D0%9F%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Обсудить в Telegram</a>
+  </div>
+
+  <footer>
+    <div class="wrap f-flex">
+      <div>Артём Григорян · KONTUR AI · Продукт #11 · ИИ-оператор отзывов, вопросов и SEO Ozon и WB</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="../artem.html">Личная страница</a>
+        <a href="../index.html">Все 21 продукт</a>
+        <a href="https://t.me/artem_grigoryan_ai" target="_blank" rel="noopener">Канал @artem_grigoryan_ai</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    (function() {
+      // Scroll progress
+      const prog = document.getElementById('scrollProg');
+      if (prog) {
+        window.addEventListener('scroll', function() {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          prog.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+        }, { passive: true });
+      }
+
+      // Interactive Live Micro-Simulator
+      const SIM = [{"title": "Вопрос до покупки", "body": "Покупатель (Ozon): Подскажите длину рукава в размере L и тянется ли ткань?", "badge": "Ответ из таблицы за 3 мин.", "kind": "ok", "note": "Точные сантиметры из карточки ушли, пока товар ещё в корзине, и конверсия заметно выросла."}, {"title": "Отзыв 5 звёзд + допродажа", "body": "Отзыв: Классная куртка, тёплая! · Ответ без шаблона + мягкая рекомендация шапки арт. 9912", "badge": "Отправлено автоматически", "kind": "ok", "note": "Никаких мёртвых фраз Спасибо за покупку: живой голос бренда и рост среднего чека."}, {"title": "Негатив 2 звезды (HITL)", "body": "Отзыв: Пришла с разошедшимся швом · Автоотправка ЗАБЛОКИРОВАНА!", "badge": "Черновик в Telegram менеджеру", "kind": "bad", "note": "Менеджер жмёт Одобрить или правит 1 фразу за 10 секунд, исключая позорные ляпы робота."}];
+      const simBtns = document.querySelectorAll('[data-sim]');
+      function renderSim(idx) {
+        const item = SIM[idx] || SIM[0];
+        simBtns.forEach(function(b) { b.classList.toggle('active', Number(b.getAttribute('data-sim')) === idx); });
+        const t = document.getElementById('simTitle');
+        const b = document.getElementById('simBody');
+        const bg = document.getElementById('simBadge');
+        const n = document.getElementById('simNote');
+        if (t) t.textContent = item.title;
+        if (b) b.textContent = item.body;
+        if (bg) {
+          bg.textContent = item.badge;
+          bg.className = 'ui-b b-' + item.kind;
+        }
+        if (n) n.textContent = item.note;
+      }
+      simBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() { renderSim(Number(btn.getAttribute('data-sim'))); });
+      });
+      if (simBtns.length) renderSim(0);
+
+      // Dual-page PDF switcher if present
+      document.querySelectorAll('[data-pdf-src]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('[data-pdf-src]').forEach(function(x) { x.classList.remove('active'); });
+          btn.classList.add('active');
+          const img = document.getElementById('proofMainImg');
+          if (img) img.src = btn.getAttribute('data-pdf-src');
+        });
+      });
+
+      // Product-Specific ROI Calculator
+      const sA = document.getElementById('slA');
+      const sB = document.getElementById('slB');
+      const sC = document.getElementById('slC');
+      const uA = " шт.";
+      const uB = " вопр.";
+      const uC = " руб.";
+      function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
+      function recalc() {
+        const a = Number(sA.value);
+        const b = Number(sB.value);
+        const c = Number(sC.value);
+        document.getElementById('outA').textContent = (a >= 1000 ? fmt(a) : a) + uA;
+        document.getElementById('outB').textContent = (b >= 1000 ? fmt(b) : b) + uB;
+        document.getElementById('outC').textContent = (c >= 1000 ? fmt(c) : c) + uC;
+        const monthly = Math.max(0, Math.round(b * 0.25 * c + a * 35));
+        const yearly = monthly * 12;
+        const payback = monthly > 0 ? Math.max(0.4, Math.round((75000 / monthly) * 10) / 10) : 0;
+        document.getElementById('kpiMonth').textContent = fmt(monthly) + ' руб.';
+        document.getElementById('kpiYear').textContent = fmt(yearly) + ' руб.';
+        document.getElementById('kpiPayback').textContent = payback > 0 ? (payback + ' мес.') : 'После диагностики';
+      }
+      [sA, sB, sC].forEach(function(el) { el.addEventListener('input', recalc); });
+      recalc();
+
+      // Copy keyword helper
+      const copyBtn = document.getElementById('copyKwBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function() {
+          const kw = copyBtn.getAttribute('data-kw');
+          if (navigator.clipboard) navigator.clipboard.writeText(kw).catch(function() {});
+          const old = copyBtn.textContent;
+          copyBtn.textContent = 'Скопировано: ' + kw;
+          setTimeout(function() { copyBtn.textContent = old; }, 2200);
+        });
+      }
+    })();
+    
+  </script>
+</body>
+</html>

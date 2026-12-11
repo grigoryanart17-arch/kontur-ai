@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Артём Григорян · Системное внедрение ИИ и автоматизация бизнес-процессов (KONTUR AI)</title>
+  <meta name="description" content="Артём Григорян: системное внедрение ИИ в бизнес-процессы и разработка рабочих цифровых сервисов для компаний в России. Диагностика до 5 рабочих дней за 45 000 руб. со 100% зачётом, запуск от 2 недель, 152-ФЗ и контроль человеком." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Артём Григорян",
+    "jobTitle": "Системный внедритель ИИ и автоматизации бизнес-процессов",
+    "brand": "KONTUR AI",
+    "address": {"@type": "PostalAddress", "addressLocality": "Москва", "addressCountry": "RU"},
+    "sameAs": ["https://t.me/artem_grigoryan_ai", "https://t.me/papochkaaaaa"]
+  }
+  </script>
+  <style>
+    :root {
+      --dark: #080c14;
+      --dark2: #0f1624;
+      --dark3: #162033;
+      --ivory: #f6f5f0;
+      --white: #ffffff;
+      --ink-dark: #f2f5fc;
+      --muted-dark: #94a3bf;
+      --ink-light: #111827;
+      --muted-light: #4b5563;
+      --lime: #a3e635;
+      --pine: #0f5c63;
+      --cyan: #22d3ee;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --line-d: rgba(255,255,255,0.10);
+      --line-l: #e2e0d8;
+      --display: "Manrope", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--dark); color: var(--ink-dark); line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+    /* Top Nav */
+    header {
+      position: sticky; top: 0; z-index: 80;
+      background: rgba(8, 12, 20, 0.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line-d);
+    }
+    .nav { max-width: 1180px; margin: 0 auto; padding: 12px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; letter-spacing: -0.01em; }
+    .mark { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--lime), var(--cyan)); color: #080c14; font-family: var(--mono); font-weight: 800; font-size: 12px; display: grid; place-items: center; }
+    .nav-links { display: flex; gap: 18px; font-size: 13.5px; color: var(--muted-dark); flex-wrap: wrap; }
+    .nav-links a:hover { color: var(--lime); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 999px; font-weight: 800; font-size: 13.5px;
+      cursor: pointer; border: 1px solid transparent; transition: .18s; font-family: inherit;
+    }
+    .btn-lime { background: linear-gradient(135deg, #bdf74b, var(--lime)); color: #080c14; }
+    .btn-lime:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(163,230,53,0.32); }
+    .btn-pine { background: var(--pine); color: #ffffff; }
+    .btn-pine:hover { background: #0c4b51; transform: translateY(-1px); }
+    .btn-ghost-d { background: rgba(255,255,255,0.04); border-color: var(--line-d); color: var(--ink-dark); }
+    .btn-ghost-d:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* HERO WITH EDITORIAL PORTRAIT SLOT */
+    .hero-band {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(34,211,238,0.13), transparent 40%),
+        radial-gradient(circle at 12% 70%, rgba(163,230,53,0.09), transparent 36%),
+        var(--dark);
+      padding: 54px 0 64px;
+      border-bottom: 1px solid var(--line-d);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.32fr 0.88fr; gap: 36px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
+      background: rgba(163,230,53,0.12); border: 1px solid rgba(163,230,53,0.30); color: var(--lime);
+      font-size: 12px; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero h1 { font-family: var(--display); font-size: clamp(28px, 4.1vw, 48px); line-height: 1.09; letter-spacing: -0.03em; margin-bottom: 18px; }
+    .hero h1 span { color: var(--lime); }
+    .hero-lead { font-size: 16.5px; color: var(--muted-dark); margin-bottom: 24px; max-width: 640px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .proof-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 20px; border-top: 1px solid var(--line-d); }
+    .ps-v { font-family: var(--mono); font-size: 20px; font-weight: 800; color: var(--ink-dark); }
+    .ps-l { font-size: 12.5px; color: var(--muted-dark); margin-top: 3px; }
+
+    /* Portrait Frame */
+    .portrait-card {
+      position: relative; border-radius: 24px; overflow: hidden;
+      background: linear-gradient(160deg, #131e33 0%, #0a101d 100%);
+      border: 1px solid rgba(163,230,53,0.32);
+      aspect-ratio: 4 / 5; max-width: 420px; width: 100%; margin-left: auto;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .portrait-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: none;
+    }
+    .portrait-card.has-photo .portrait-img { display: block; }
+    .portrait-card.has-photo .portrait-placeholder { display: none; }
+    .portrait-overlay {
+      position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,12,20,0.12) 0%, rgba(8,12,20,0.0) 45%, rgba(8,12,20,0.90) 100%);
+      pointer-events: none;
+    }
+    .portrait-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px;
+      background: rgba(8,12,20,0.78); border: 1px solid var(--line-d); font-size: 11.5px; font-weight: 700;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+    .portrait-placeholder {
+      position: relative; z-index: 2; margin: auto; text-align: center; padding: 18px;
+      border: 1.5px dashed rgba(163,230,53,0.45); border-radius: 18px; background: rgba(15,22,36,0.72);
+    }
+    .portrait-placeholder svg { width: 64px; height: 64px; margin-bottom: 10px; opacity: 0.78; }
+    .portrait-placeholder strong { display: block; font-size: 14.5px; margin-bottom: 5px; }
+    .portrait-placeholder p { font-size: 12.5px; color: var(--muted-dark); margin-bottom: 12px; }
+    .upload-lbl {
+      display: inline-block; padding: 7px 14px; border-radius: 999px; background: rgba(163,230,53,0.18);
+      color: var(--lime); font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid rgba(163,230,53,0.4);
+    }
+    .portrait-foot { position: relative; z-index: 2; }
+    .portrait-name { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .portrait-role { font-size: 13px; color: #cbd5e1; margin-top: 2px; }
+
+    /* IVORY EDITORIAL BANDS */
+    .ivory-band { background: var(--ivory); color: var(--ink-light); padding: 68px 0; border-bottom: 1px solid var(--line-l); }
+    .dark-band { background: var(--dark); color: var(--ink-dark); padding: 68px 0; border-bottom: 1px solid var(--line-d); }
+    .sec-tag { font-family: var(--mono); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; display: block; }
+    .ivory-band .sec-tag { color: var(--pine); }
+    .dark-band .sec-tag { color: var(--lime); }
+    .sec-h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.18; letter-spacing: -0.025em; margin-bottom: 12px; max-width: 820px; }
+    .sec-sub { font-size: 15.5px; max-width: 740px; margin-bottom: 28px; }
+    .ivory-band .sec-sub { color: var(--muted-light); }
+    .dark-band .sec-sub { color: var(--muted-dark); }
+
+    /* 3 Pillars */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card-l { background: var(--white); border: 1px solid var(--line-l); border-radius: 18px; padding: 24px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    .card-l h3 { font-size: 18px; margin-bottom: 10px; color: var(--ink-light); }
+    .card-l p { font-size: 14.2px; color: var(--muted-light); }
+    .pillar-num { font-family: var(--mono); font-size: 13px; font-weight: 800; color: var(--pine); background: #e6f4f1; display: inline-block; padding: 4px 10px; border-radius: 8px; margin-bottom: 12px; }
+
+    /* Hormozi Value Equation Box */
+    .hormozi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+    .h-card { background: var(--dark2); border: 1px solid var(--line-d); border-radius: 16px; padding: 18px; border-top: 3px solid var(--lime); }
+    .h-card.den { border-top-color: var(--cyan); }
+    .h-card small { font-family: var(--mono); font-size: 11px; color: var(--muted-dark); text-transform: uppercase; }
+    .h-card h3 { font-size: 16px; margin: 6px 0 8px; }
+    .h-card p { font-size: 13.5px; color: var(--muted-dark); }
+
+    /* Interactive ROI Simulator */
+    .calc-shell { background: var(--white); border: 1px solid var(--line-l); border-radius: 22px; padding: 26px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 26px; align-items: center; }
+    .calc-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .ctab { padding: 8px 13px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .ctab.active { background: var(--pine); color: #ffffff; border-color: var(--pine); }
+    .ctrl { margin-bottom: 16px; }
+    .ctrl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .ctrl input[type=range] { width: 100%; accent-color: var(--pine); }
+    .calc-res { background: var(--dark); color: var(--ink-dark); border-radius: 18px; padding: 22px; display: grid; gap: 14px; }
+    .cr-row { border-bottom: 1px solid var(--line-d); padding-bottom: 12px; }
+    .cr-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .cr-lbl { font-size: 12px; color: var(--muted-dark); }
+    .cr-val { font-family: var(--mono); font-size: 26px; font-weight: 800; color: var(--lime); margin-top: 2px; }
+
+    /* Proof Gallery */
+    .shot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .shot-card { background: var(--dark2); border: 1px solid var(--line-d); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .shot-card img { width: 100%; height: 210px; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line-d); background: #0d1525; }
+    .shot-cap { padding: 14px; font-size: 13.5px; }
+    .shot-cap strong { display: block; margin-bottom: 4px; color: var(--ink-dark); }
+    .shot-cap span { color: var(--muted-dark); font-size: 12.5px; }
+
+    /* Comparison Table */
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line-l); border-radius: 16px; background: var(--white); }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 13.8px; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid var(--line-l); text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 800; font-size: 12.5px; }
+    tr:last-child td { border-bottom: none; }
+    .hi-col { background: #ecfdf5; font-weight: 600; color: #064e3b; }
+
+    /* 21 Products Arsenal Grid */
+    .pmini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .pmini { background: var(--dark2); border: 1px solid var(--line-d); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; transition: .18s; }
+    .pmini:hover { border-color: rgba(163,230,53,0.45); transform: translateY(-2px); }
+    .pmini-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pmini-id { font-family: var(--mono); font-size: 12px; color: var(--muted-dark); }
+    .pmini-st { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(34,211,238,0.14); color: var(--cyan); }
+    .pmini h3 { font-size: 15.5px; line-height: 1.3; }
+    .pmini-tier { font-size: 12px; color: var(--muted-dark); }
+    .pmini-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line-d); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pmini-price { font-family: var(--mono); font-size: 13.5px; font-weight: 800; color: var(--lime); }
+    .pmini-links { display: flex; gap: 6px; }
+    .pmini-links a { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 7px; background: var(--dark3); border: 1px solid var(--line-d); color: var(--ink-dark); }
+    .pmini-links a:hover { border-color: var(--lime); color: var(--lime); }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 10px; }
+    details.faq-item { background: var(--white); border: 1px solid var(--line-l); border-radius: 14px; padding: 16px 18px; }
+    details.faq-item summary { font-weight: 800; font-size: 15.5px; cursor: pointer; color: var(--ink-light); }
+    details.faq-item p { margin-top: 10px; font-size: 14.2px; color: var(--muted-light); }
+
+    footer { background: #05080f; padding: 36px 0; font-size: 13px; color: var(--muted-dark); border-top: 1px solid var(--line-d); }
+    .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .calc-shell, .grid-3, .hormozi-grid, .shot-grid, .pmini-grid { grid-template-columns: 1fr; }
+      .portrait-card { margin: 0 auto; max-width: 340px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .grid-2, .proof-strip { grid-template-columns: 1fr; }
+      .ivory-band, .dark-band { padding: 46px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html"><span class="mark">АГ</span> Артём Григорян · KONTUR AI</a>
+      <nav class="nav-links">
+        <a href="#pillars">Подход</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#arsenal">21 продукт</a>
+        <a href="#compare">Сравнение</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="btn btn-lime" href="https://t.me/papochkaaaaa" target="_blank" rel="noreferrer">Написать в @papochkaaaaa</a>
+    </div>
+  </header>
+
+  <!-- HERO WITH PORTRAIT SLOT -->
+  <section class="hero-band">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero">
+          <div class="eyebrow">Внедрение ИИ и автоматизация бизнес-процессов · Москва и РФ</div>
+          <h1>Внедряю ИИ в работу компании так, чтобы он <span>окупался в рублях</span>, а не жил в красивой презентации</h1>
+          <p class="hero-lead">Я не продаю шаблонных чат-ботов и сказки про увольнение всех сотрудников. Смотрю на твой бизнес глазами коммерческого директора, юриста и инженера: диагностика до 5 рабочих дней со 100% зачётом, запуск первого рабочего контура от 2 недель и защита данных по 152-ФЗ.</p>
+          <div class="hero-actions">
+            <a class="btn btn-lime" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%B2%D0%BD%D0%B5%D0%B4%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%98%D0%98%20%D0%B2%20%D0%BD%D0%B0%D1%88%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81." target="_blank" rel="noreferrer">Разобрать мой процесс за 20 минут</a>
+            <a class="btn btn-ghost-d" href="#arsenal">Смотреть арсенал 21 продукта</a>
+            <a class="btn btn-ghost-d" href="studio/index.html" target="_blank" rel="noreferrer">Покликать Page Studio</a>
+          </div>
+          <div class="proof-strip">
+            <div><div class="ps-v">45 000 руб.</div><div class="ps-l">Диагностика до 5 дней (100% в зачёт)</div></div>
+            <div><div class="ps-v">от 2 недель</div><div class="ps-l">Запуск рабочего контура под ключ</div></div>
+            <div><div class="ps-v">152-ФЗ + HITL</div><div class="ps-l">Закрытый контур РФ и контроль человеком</div></div>
+          </div>
+        </div>
+
+        <!-- ART-DIRECTED PORTRAIT SLOT FOR ARTEM -->
+        <div class="portrait-card" id="portraitCard">
+          <img class="portrait-img" id="portraitImg" alt="Артём Григорян · KONTUR AI" />
+          <div class="portrait-overlay"></div>
+          <div class="portrait-top">
+            <span class="live-pill"><span class="live-dot"></span> Лично веду архитектуру и запуск</span>
+            <span class="live-pill">Москва · РФ</span>
+          </div>
+          <div class="portrait-placeholder">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="22" r="12" stroke="#a3e635" stroke-width="2.5"/>
+              <path d="M12 54C12 43 20.5 36 32 36C43.5 36 52 43 52 54" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <strong>Место для твоего портрета (формат 4:5)</strong>
+            <p>Положи фото в файл <code>assets/artem-portrait.jpg</code> либо примерь прямо сейчас с телефона или ноутбука.</p>
+            <label class="upload-lbl">
+              Примерить моё фото
+              <input type="file" id="portraitInput" accept="image/*" style="display:none" />
+            </label>
+          </div>
+          <div class="portrait-foot">
+            <div class="portrait-name">Артём Григорян</div>
+            <div class="portrait-role">Основатель KONTUR AI · Коммерция, право и разработка ИИ-систем</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 PILLARS OF DIFFERENTIATION (IVORY) -->
+  <section class="ivory-band" id="pillars">
+    <div class="wrap">
+      <span class="sec-tag">Почему со мной работают собственники</span>
+      <h2 class="sec-h2">Три редкие опоры в одном человеке, которые снимают главные страхи бизнеса перед ИИ</h2>
+      <p class="sec-sub">Обычный программист не понимает воронку и налоги, маркетолог не умеет собирать надёжный код, а дешёвые студии ботов игнорируют 152-ФЗ. Я закрываю все три контура сразу.</p>
+      <div class="grid-3">
+        <div class="card-l">
+          <span class="pillar-num">01 · Коммерческий взгляд</span>
+          <h3>Считаю деньги, а не количество нейросетей</h3>
+          <p>За плечами управление маркетингом и коммерцией. На диагностике честно показываю, где ИИ окупится за два месяца, а где вообще не нужна нейросеть и хватит простого правила в CRM.</p>
+        </div>
+        <div class="card-l">
+          <span class="pillar-num">02 · Юридический фундамент</span>
+          <h3>152-ФЗ, ФЗ-38, 44-ФЗ и договоры без сюрпризов</h3>
+          <p>Юридическое образование и практика в управлении госзакупок. Сразу закладываем локальное обезличивание ПДн, тихие часы звонков, чистые белые API площадок и договор с чётким SLA.</p>
+        </div>
+        <div class="card-l">
+          <span class="pillar-num">03 · Инженерная сборка руками</span>
+          <h3>Математика в строгом коде, а контроль за человеком</h3>
+          <p>Деньги, НДС, остатки и формулы всегда считает детерминированный код, а критические действия утверждает сотрудник в 1 клик (HITL). Ноль слепого доверия и галлюцинаций.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORMOZI VALUE EQUATION (DARK) -->
+  <section class="dark-band">
+    <div class="wrap">
+      <span class="sec-tag">Архитектура результата</span>
+      <h2 class="sec-h2">Как мы делаем так, чтобы вложение в автоматизацию было очевидно выгодным</h2>
+      <p class="sec-sub">Четыре принципа, по которым строится каждый проект KONTUR AI от первого созвона до боевой сдачи.</p>
+      <div class="hormozi-grid">
+        <div class="h-card">
+          <small>1. Желанный результат</small>
+          <h3>Эффект в рублях и часах</h3>
+          <p>Закрываем конкретную дыру: часы врачей и юристов, ошибки УПД в 1С, слитые лиды Авито или комиссии агрегаторов.</p>
+        </div>
+        <div class="h-card">
+          <small>2. Доказательность</small>
+          <h3>Стресс-тест на 20 примерах</h3>
+          <p>До боевого пуска прогоняем систему на 20 твоих реальных документах или заявках и показываем точность и себестоимость API.</p>
+        </div>
+        <div class="h-card den">
+          <small>3. Скорость запуска</small>
+          <h3>От 2 недель до результата</h3>
+          <p>Не растягиваем стройку на полгода: диагностика до 5 рабочих дней, первый рабочий модуль запускается от 2 недель.</p>
+        </div>
+        <div class="h-card den">
+          <small>4. Минимум твоих усилий</small>
+          <h3>Без ломки 1С, МИС и CRM</h3>
+          <p>Подключаемся поверх привычных программ команды, обучаем сотрудников за 1 живую сессию и снимаем риск 100% зачётом диагностики.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ROI CALCULATOR (IVORY) -->
+  <section class="ivory-band" id="calc">
+    <div class="wrap">
+      <span class="sec-tag">Честная математика</span>
+      <h2 class="sec-h2">Проверь окупаемость внедрения на цифрах своей компании</h2>
+      <p class="sec-sub">Выбери профиль бизнеса и подвигай ползунки: калькулятор честно учитывает и запуск, и сопровождение 55 000 руб. в мес.</p>
+      <div class="calc-shell">
+        <div>
+          <div class="calc-tabs" id="calcTabs">
+            <button class="ctab active" data-preset="clinic" type="button">Клиника / Медицина</button>
+            <button class="ctab" data-preset="docs" type="button">1С, юристы и тендеры</button>
+            <button class="ctab" data-preset="sales" type="button">Авито, WB/Ozon и продажи</button>
+          </div>
+          <div class="ctrl">
+            <label><span id="lblA">Врачей или сотрудников на рутине</span><strong id="valA">6</strong></label>
+            <input type="range" id="rngA" min="1" max="30" step="1" value="6" />
+          </div>
+          <div class="ctrl">
+            <label><span id="lblB">Часов ручной рутины в неделю на 1 человека</span><strong id="valB">8 ч.</strong></label>
+            <input type="range" id="rngB" min="2" max="25" step="1" value="8" />
+          </div>
+          <div class="ctrl">
+            <label><span id="lblC">Стоимость часа сотрудника с налогами ФОТ</span><strong id="valC">1 400 руб.</strong></label>
+            <input type="range" id="rngC" min="600" max="4000" step="100" value="1400" />
+          </div>
+        </div>
+        <div class="calc-res">
+          <div class="cr-row">
+            <div class="cr-lbl">Высвобождаемый ресурс команды в месяц (консервативно 65%)</div>
+            <div class="cr-val" id="resSave">188 900 руб.</div>
+          </div>
+          <div class="cr-row">
+            <div class="cr-lbl">Чистый плюс в месяц после сопровождения 55 000 руб.</div>
+            <div class="cr-val" id="resNet" style="color:var(--cyan)">133 900 руб.</div>
+          </div>
+          <div class="cr-row">
+            <div class="cr-lbl">Расчётный срок возврата запуска (190 000 руб.)</div>
+            <div class="cr-val" id="resPayback">1.4 мес.</div>
+          </div>
+          <a class="btn btn-lime" href="https://t.me/papochkaaaaa" target="_blank" rel="noreferrer" style="width:100%">Посчитать точно по моей компании</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE PROOF SCREENSHOTS (DARK) -->
+  <section class="dark-band">
+    <div class="wrap">
+      <span class="sec-tag">Живые доказательства без выдумок</span>
+      <h2 class="sec-h2">Не обещания на словах, а реальные рабочие экраны и инструменты</h2>
+      <p class="sec-sub">Часть систем работает на нашем сервере уже сегодня, а корпоративные платформы разворачиваем на проверенном открытом коде с чистой лицензией MIT и Apache-2.0.</p>
+      <div class="shot-grid">
+        <div class="shot-card">
+          <img src="assets/seo-typst-p1.png" alt="Живой PDF-аудит SEO и GEO от Typst" />
+          <div class="shot-cap">
+            <strong>Наш боевой SEO и GEO-аудитор v2.0</strong>
+            <span>Реальный PDF-отчёт за 0.16 сек. через Typst: 14 поисковых и ИИ-роботов, многостраничный обход и YMYL.</span>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/puck-studio-live.png" alt="Живой визуальный редактор KONTUR Page Studio на Puck" />
+          <div class="shot-cap">
+            <strong>Наш конструктор KONTUR Page Studio (Puck MIT)</strong>
+            <span>Реальный работающий визуальный редактор продающих лендингов в фирменном брендбуке без подписки.</span>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/offer-live.png" alt="Живой персональный пресейл-портал /offer" />
+          <div class="shot-cap">
+            <strong>Наш генератор пресейл-порталов /offer</strong>
+            <span>За 2 минуты собирает именную страницу предложения с калькулятором, квизом и SLA для директора.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARSENAL OF 21 PRODUCTS (DARK2) -->
+  <section class="dark-band" id="arsenal" style="background:#0a0f1a">
+    <div class="wrap">
+      <span class="sec-tag">Полный арсенал KONTUR AI</span>
+      <h2 class="sec-h2">21 готовое направление с отдельными страницами (2 версии под каждую задачу)</h2>
+      <p class="sec-sub">У каждого продукта есть две страницы: Тёмная A (инженерная для директоров) и Деловая B (чистая светлая без лишнего техно-жаргона). Выбирай любой продукт и смотри детали.</p>
+      <div class="pmini-grid">
+        <article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#01</span><span class="pmini-st">Живой стенд</span></div>
+      <h3>Сквозная аналитика клиник и бизнеса</h3>
+      <div class="pmini-tier">Эшелон 2 · Флагманы</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 190 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/clinic-analytics-a.html">Тёмная A</a>
+          <a href="pages/clinic-analytics-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#02</span><span class="pmini-st">Флагман</span></div>
+      <h3>Ассистент врача по медкартам (152-ФЗ)</h3>
+      <div class="pmini-tier">Эшелон 2 · Флагманы</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 290 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/doctor-assistant-152fz-a.html">Тёмная A</a>
+          <a href="pages/doctor-assistant-152fz-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#03</span><span class="pmini-st">Живой стенд v2.0</span></div>
+      <h3>SEO и GEO-аудитор под Алису и нейропоиск</h3>
+      <div class="pmini-tier">Эшелон 1 · Быстрый вход</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 60 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/seo-geo-auditor-v2-a.html">Тёмная A</a>
+          <a href="pages/seo-geo-auditor-v2-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#04</span><span class="pmini-st">Готовая сборка</span></div>
+      <h3>Белый NPS-щит, Яндекс Карты, 2ГИС и ПроДокторов</h3>
+      <div class="pmini-tier">Эшелон 1 · Быстрый вход</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 60 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/white-nps-maps-a.html">Тёмная A</a>
+          <a href="pages/white-nps-maps-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#05</span><span class="pmini-st">Готовая сборка</span></div>
+      <h3>Сверка первички УПД и счетов с 1С и МойСклад</h3>
+      <div class="pmini-tier">Эшелон 2 · Флагманы</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 190 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/upd-1c-reconciliation-a.html">Тёмная A</a>
+          <a href="pages/upd-1c-reconciliation-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#06</span><span class="pmini-st">Готовая сборка</span></div>
+      <h3>ИИ-юрист по договорам с правками в Word</h3>
+      <div class="pmini-tier">Эшелон 2 · Флагманы</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 190 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/ai-lawyer-redline-a.html">Тёмная A</a>
+          <a href="pages/ai-lawyer-redline-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#07</span><span class="pmini-st">Готовая сборка</span></div>
+      <h3>Авторазбор тендеров 44-ФЗ и 223-ФЗ за 3 мин.</h3>
+      <div class="pmini-tier">Эшелон 2 · Флагманы</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 190 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/tender-44fz-analyzer-a.html">Тёмная A</a>
+          <a href="pages/tender-44fz-analyzer-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#08</span><span class="pmini-st">Белый API</span></div>
+      <h3>Авито Умный ассистент чатов (ответ 30 сек.)</h3>
+      <div class="pmini-tier">Эшелон 1 · Быстрый вход</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 90 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/avito-chat-qualifier-a.html">Тёмная A</a>
+          <a href="pages/avito-chat-qualifier-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#09</span><span class="pmini-st">Белый API</span></div>
+      <h3>Авито Автозагрузка из 1С и Биддер ставок</h3>
+      <div class="pmini-tier">Эшелон 1 · Быстрый вход</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 90 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/avito-autoload-bidder-a.html">Тёмная A</a>
+          <a href="pages/avito-autoload-bidder-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#10</span><span class="pmini-st">Официальный API</span></div>
+      <h3>Контроль чистой маржи и стока Ozon и WB</h3>
+      <div class="pmini-tier">Эшелон 3 · Коммерция</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 120 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/mp-margin-control-a.html">Тёмная A</a>
+          <a href="pages/mp-margin-control-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#11</span><span class="pmini-st">HITL-контроль</span></div>
+      <h3>ИИ-оператор отзывов, вопросов и SEO Ozon и WB</h3>
+      <div class="pmini-tier">Эшелон 3 · Коммерция</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 75 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/mp-reviews-seo-a.html">Тёмная A</a>
+          <a href="pages/mp-reviews-seo-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#12</span><span class="pmini-st">152-ФЗ</span></div>
+      <h3>Аудит меддокументации и реестров ДМС и ОМС</h3>
+      <div class="pmini-tier">Эшелон 2 · Флагманы</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 250 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/med-dms-oms-audit-a.html">Тёмная A</a>
+          <a href="pages/med-dms-oms-audit-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#13</span><span class="pmini-st">LibreChat MIT</span></div>
+      <h3>Приватный корпоративный ИИ-портал (152-ФЗ)</h3>
+      <div class="pmini-tier">Эшелон 4 · Масштаб</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 150 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/corporate-ai-portal-152fz-a.html">Тёмная A</a>
+          <a href="pages/corporate-ai-portal-152fz-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#14</span><span class="pmini-st">Natasha + Presidio</span></div>
+      <h3>Локальный шлюз обезличивания ПДн (152-ФЗ)</h3>
+      <div class="pmini-tier">Эшелон 4 · Масштаб</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 190 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/pii-152fz-gateway-a.html">Тёмная A</a>
+          <a href="pages/pii-152fz-gateway-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#15</span><span class="pmini-st">Живой стенд /offer</span></div>
+      <h3>Генератор персональных пресейл-порталов и КП</h3>
+      <div class="pmini-tier">Эшелон 1 · Быстрый вход</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 90 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/presale-offer-portal-a.html">Тёмная A</a>
+          <a href="pages/presale-offer-portal-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#16</span><span class="pmini-st">Astro + Typst</span></div>
+      <h3>Интерактивные веб-калькуляторы с PDF-сметой</h3>
+      <div class="pmini-tier">Эшелон 1 · Быстрый вход</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 60 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/interactive-calc-pdf-a.html">Тёмная A</a>
+          <a href="pages/interactive-calc-pdf-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#17</span><span class="pmini-st">Astro MIT</span></div>
+      <h3>Фабрика программного SEO под города и услуги</h3>
+      <div class="pmini-tier">Эшелон 3 · Коммерция</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 120 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/pseo-pages-factory-a.html">Тёмная A</a>
+          <a href="pages/pseo-pages-factory-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#18</span><span class="pmini-st">PocketBase + TMA</span></div>
+      <h3>Клиентский личный кабинет и Telegram Mini App</h3>
+      <div class="pmini-tier">Эшелон 3 · Коммерция</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 150 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/client-portal-tma-a.html">Тёмная A</a>
+          <a href="pages/client-portal-tma-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#19</span><span class="pmini-st">RapidFuzz + Docling</span></div>
+      <h3>Матчинг прайсов поставщиков и смет КС-2/КС-3</h3>
+      <div class="pmini-tier">Эшелон 3 · Коммерция</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 190 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/price-matching-estimates-a.html">Тёмная A</a>
+          <a href="pages/price-matching-estimates-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#20</span><span class="pmini-st">LiveKit + Stagehand</span></div>
+      <h3>Голосовой перезвон 30 сек., копилот CRM и RPA</h3>
+      <div class="pmini-tier">Эшелон 4 · Масштаб</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 190 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/voice-copilot-rpa-a.html">Тёмная A</a>
+          <a href="pages/voice-copilot-rpa-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+<article class="pmini">
+      <div class="pmini-top"><span class="pmini-id">#21</span><span class="pmini-st">Живой стенд Puck</span></div>
+      <h3>KONTUR Page Studio: свой конструктор лендингов</h3>
+      <div class="pmini-tier">Эшелон 1 · Быстрый вход</div>
+      <div class="pmini-foot">
+        <span class="pmini-price">от 120 000 руб.</span>
+        <div class="pmini-links">
+          <a href="pages/kontur-page-studio-a.html">Тёмная A</a>
+          <a href="pages/kontur-page-studio-b.html">Деловая B</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON VS MARKET (IVORY) -->
+  <section class="ivory-band" id="compare">
+    <div class="wrap">
+      <span class="sec-tag">Трезвое сравнение</span>
+      <h2 class="sec-h2">Чем работа со мной отличается от найма в штат, фрилансеров и крупных студий</h2>
+      <p class="sec-sub">Понятная таблица без маркетинговых лозунгов, чтобы ты сразу видел границу окупаемости.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Критерий</th>
+              <th>Фрилансер на конструкторах</th>
+              <th>Крупный IT-интегратор</th>
+              <th>Найм сотрудника в штат</th>
+              <th class="hi-col">Артём Григорян · KONTUR AI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Бюджет входа</strong></td>
+              <td>30 000 руб. и переделка с нуля</td>
+              <td>от 1 500 000 руб.</td>
+              <td>от 180 000 руб./мес. с налогами</td>
+              <td class="hi-col">45 000 руб. диагностика (100% в зачёт) · запуск от 60 000 руб.</td>
+            </tr>
+            <tr>
+              <td><strong>Срок до результата</strong></td>
+              <td>Быстро, но ломается через неделю</td>
+              <td>От 4 до 9 месяцев</td>
+              <td>От 2 месяцев на поиск и адаптацию</td>
+              <td class="hi-col">Диагностика до 5 рабочих дней, первый рабочий контур от 2 недель</td>
+            </tr>
+            <tr>
+              <td><strong>Закон 152-ФЗ и API</strong></td>
+              <td>Шлют данные в чужие облака, серые парсеры</td>
+              <td>Делают, но долго и очень дорого</td>
+              <td>Риски человеческого фактора</td>
+              <td class="hi-col">Официальные API РФ, обезличивание ПДн и локальные модели под 152-ФЗ</td>
+            </tr>
+            <tr>
+              <td><strong>Точность и контроль</strong></td>
+              <td>Нейросеть сама придумывает цены</td>
+              <td>Сложная система без гибкости</td>
+              <td>Усталость, отпуск и больничные</td>
+              <td class="hi-col">Деньги считает строгий код, критические действия утверждает человек (HITL)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ & FINAL CTA (IVORY + DARK CTA) -->
+  <section class="ivory-band" id="faq">
+    <div class="wrap">
+      <span class="sec-tag">Частые вопросы</span>
+      <h2 class="sec-h2">Прямые ответы без маркетинговых увёрток</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Что если диагностика покажет, что ИИ в нашем процессе не нужен?</summary>
+          <p>Я прямо скажу тебе об этом. Ты получишь подробную карту потерь в воронке и список простых правок в CRM, которые можно сделать без больших вложений, вместо того чтобы потратить сотни тысяч впустую.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Сколько стоят сервер и токены нейросетей в месяц после запуска?</summary>
+          <p>Расходы на сервер РФ и API всегда выносим отдельной прозрачной строкой прямо на твои аккаунты без скрытой наценки. Для большинства типовых задач МСБ это около 9 000 руб. в месяц, точный замер даём на тесте из 20 сценариев.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Мы не в Москве. Как проходит внедрение и можно ли встретиться лично?</summary>
+          <p>Вся разработка, интеграции и обучение команды идут онлайн по всей России, а при желании в Москве я открыт к личным встречам по предварительной договорённости.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Мы хотим проект не из списка 21 продукта. Возьмёшься?</summary>
+          <p>Да. Список 21 продукта это опорный арсенал, а не потолок. Если задача окупается и имеет понятные данные, мы проектируем и собираем рабочий сервис под твой конкретный бизнес-процесс.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-band" style="padding:56px 0">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap">
+      <div style="max-width:680px">
+        <span class="sec-tag">Следующий шаг</span>
+        <h2 class="sec-h2" style="margin-bottom:10px">Разберём твой процесс за 20 минут и покажу реальные системы на экране</h2>
+        <p class="sec-sub" style="margin-bottom:0">Напиши в личку свою отрасль и главную головную боль. Без навязчивого отдела продаж: посмотрим, где деньги лежат ближе всего, и назову честный план запуска.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a class="btn btn-lime" href="https://t.me/papochkaaaaa" target="_blank" rel="noreferrer">Написать Артёму в @papochkaaaaa</a>
+        <a class="btn btn-ghost-d" href="https://t.me/artem_grigoryan_ai" target="_blank" rel="noreferrer">Читать канал @artem_grigoryan_ai</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-in">
+      <span>Артём Григорян · KONTUR AI · Системное внедрение ИИ и автоматизация бизнеса</span>
+      <span>Личка: <a href="https://t.me/papochkaaaaa" style="color:var(--lime)">@papochkaaaaa</a> · Канал: <a href="https://t.me/artem_grigoryan_ai" style="color:var(--cyan)">@artem_grigoryan_ai</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Try loading assets/artem-portrait.jpg automatically if Artem drops his portrait there
+    (function() {
+      const img = document.getElementById('portraitImg');
+      const card = document.getElementById('portraitCard');
+      const test = new Image();
+      test.onload = function() { img.src = 'assets/artem-portrait.jpg'; card.classList.add('has-photo'); };
+      test.src = 'assets/artem-portrait.jpg';
+      document.getElementById('portraitInput').addEventListener('change', function(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) { img.src = ev.target.result; card.classList.add('has-photo'); };
+        reader.readAsDataURL(file);
+      });
+    })();
+
+    // Interactive ROI Calculator
+    const PRESETS = {
+      clinic: { aL: 'Врачей и администраторов на рутине', bL: 'Часов рутины в неделю на 1 чел.', cL: 'Стоимость часа с налогами ФОТ', a: 6, b: 8, c: 1400 },
+      docs:   { aL: 'Бухгалтеров, юристов и тендерщиков', bL: 'Часов ручной сверки в неделю на 1 чел.', cL: 'Стоимость часа с налогами ФОТ', a: 4, b: 12, c: 1600 },
+      sales:  { aL: 'Менеджеров по Авито, CRM и маркетплейсам', bL: 'Часов рутины и потерь в неделю на 1 чел.', cL: 'Стоимость часа с налогами ФОТ', a: 5, b: 10, c: 1300 }
+    };
+    function recalc() {
+      const a = Number(document.getElementById('rngA').value);
+      const b = Number(document.getElementById('rngB').value);
+      const c = Number(document.getElementById('rngC').value);
+      document.getElementById('valA').textContent = a;
+      document.getElementById('valB').textContent = b + ' ч.';
+      document.getElementById('valC').textContent = c.toLocaleString('ru-RU') + ' руб.';
+      const monthly = Math.round(a * b * 4.3 * c * 0.65);
+      const net = monthly - 55000;
+      const payback = net > 0 ? Math.max(0.5, Math.round((190000 / net) * 10) / 10) : 0;
+      document.getElementById('resSave').textContent = monthly.toLocaleString('ru-RU') + ' руб.';
+      document.getElementById('resNet').textContent = (net > 0 ? '+' : '') + net.toLocaleString('ru-RU') + ' руб.';
+      document.getElementById('resPayback').textContent = net > 0 ? payback + ' мес.' : 'Лучше начать с малого модуля от 60 000 руб.';
+    }
+    document.getElementById('calcTabs').querySelectorAll('.ctab').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.getElementById('calcTabs').querySelectorAll('.ctab').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        const p = PRESETS[btn.getAttribute('data-preset')];
+        document.getElementById('lblA').textContent = p.aL;
+        document.getElementById('lblB').textContent = p.bL;
+        document.getElementById('lblC').textContent = p.cL;
+        document.getElementById('rngA').value = p.a;
+        document.getElementById('rngB').value = p.b;
+        document.getElementById('rngC').value = p.c;
+        recalc();
+      });
+    });
+    ['rngA','rngB','rngC'].forEach(function(id) { document.getElementById(id).addEventListener('input', recalc); });
+    recalc();
+  </script>
+</body>
+</html>
