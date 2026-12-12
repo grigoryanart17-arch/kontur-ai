@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Решения KONTUR AI для частных клиник РФ · 118н, ПП № 736, 152-ФЗ, аналитика и ИИ</title>
+  <meta name="description" content="Сквозная аналитика клиник, Щит сайта под Приказ Минздрава № 118н, Постановление № 736 и 152-ФЗ (штрафы 420-ФЗ), SEO и GEO под Алису и ассистент врача по медкартам на локальной LLM." />
+  <link rel="stylesheet" href="assets/fonts/local-fonts.css" />
+  <style>
+    :root {
+      --bg: #070b13;
+      --bg2: #0f1726;
+      --bg3: #162238;
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #f3f7ff;
+      --muted: #98a7c4;
+      --lime: #a3e635;
+      --cyan: #22d3ee;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --display: "Manrope", "Inter", sans-serif;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 70;
+      background: rgba(7, 11, 19, 0.90); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 13px 0; flex-wrap: wrap;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 15px; }
+    .mark {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--lime), var(--cyan));
+      color: #070b13; font-family: var(--mono); font-weight: 800; font-size: 12px;
+      display: grid; place-items: center;
+    }
+    .nav-links { display: flex; gap: 18px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
+    .nav-links a:hover, .nav-links a.active { color: var(--lime); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px; font-weight: 800; font-size: 13.5px;
+      cursor: pointer; border: 1px solid transparent; transition: .18s; font-family: inherit;
+    }
+    .btn-lime { background: linear-gradient(135deg, #bdf74b, var(--lime)); color: #070b13; }
+    .btn-lime:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(163, 230, 53, 0.32); }
+    .btn-ghost { background: rgba(255,255,255,0.04); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .hero {
+      background:
+        radial-gradient(circle at 84% 12%, rgba(34, 211, 238, 0.14), transparent 40%),
+        radial-gradient(circle at 12% 76%, rgba(163, 230, 53, 0.10), transparent 36%),
+        var(--bg);
+      padding: 58px 0 64px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
+      background: rgba(163, 230, 53, 0.12); border: 1px solid rgba(163, 230, 53, 0.30);
+      color: var(--lime); font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .pill-warn {
+      background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.32); color: var(--rose);
+    }
+    h1 {
+      font-family: var(--display); font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.09; letter-spacing: -0.025em; margin-bottom: 16px; max-width: 920px;
+    }
+    h1 span { color: var(--lime); }
+    h2 {
+      font-family: var(--display); font-size: clamp(23px, 3vw, 34px);
+      line-height: 1.16; letter-spacing: -0.02em; margin-bottom: 12px;
+    }
+    .lead { font-size: 16px; color: var(--muted); max-width: 780px; margin-bottom: 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .stat { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
+    .stat-v { font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--lime); }
+    .stat-l { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card.accent { border-color: rgba(163, 230, 53, 0.42); background: linear-gradient(180deg, rgba(163,230,53,0.07), var(--bg2)); }
+    .card.warn { border-color: rgba(251, 113, 133, 0.36); background: linear-gradient(180deg, rgba(251,113,133,0.06), var(--bg2)); }
+    .card h3 { font-family: var(--display); font-size: 18px; line-height: 1.25; }
+    .card p, .card li { font-size: 14px; color: var(--muted); }
+    .card ul { padding-left: 18px; display: grid; gap: 6px; }
+    .price { font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--lime); }
+    .card-links { margin-top: auto; padding-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip-link {
+      font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 8px;
+      background: var(--bg3); border: 1px solid var(--border); color: var(--text);
+    }
+    .chip-link:hover { border-color: var(--lime); color: var(--lime); }
+
+    .lead-box {
+      background: linear-gradient(135deg, rgba(163,230,53,0.08), rgba(34,211,238,0.06), var(--bg2));
+      border: 1px solid rgba(163,230,53,0.34); border-radius: 22px; padding: 30px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .field input, .field select {
+      width: 100%; background: #080d18; color: var(--text); border: 1px solid var(--border);
+      border-radius: 11px; padding: 11px 13px; font-size: 14px; font-family: inherit;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--cyan); }
+    .consent-lbl { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; color: var(--muted); margin: 12px 0 14px; cursor: pointer; }
+    .consent-lbl input { accent-color: var(--lime); margin-top: 3px; flex-shrink: 0; }
+    .consent-lbl a { color: var(--cyan); text-decoration: underline; }
+    .form-status {
+      display: none; margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(163,230,53,0.10); border: 1px solid rgba(163,230,53,0.36); font-size: 13px; color: #e2f8c6;
+    }
+    .form-status a { color: var(--lime); text-decoration: underline; font-weight: 700; }
+
+    footer { padding: 30px 0; font-size: 13px; color: var(--muted); }
+    .foot-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer a { color: var(--cyan); }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 960px) {
+      .stats, .grid-2, .grid-3, .grid-4, .lead-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="mark">K/AI</span> Артём Григорян · KONTUR AI</a>
+      <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="clinics.html" class="active">Клиникам</a>
+        <a href="benchmark.html">Индекс 4 356 клиник</a>
+        <a href="products.html">Каталог</a>
+        <a href="artem.html">Об авторе</a>
+      </nav>
+      <a class="btn btn-lime" href="#lead-form">Запросить разбор</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">Отраслевое направление · Исследование 4 356 частных клиник РФ</span>
+      <h1>Защита клиники от штрафов <span>118н, 736 и 420-ФЗ</span>, сквозная аналитика и локальный ИИ</h1>
+      <p class="lead">
+        Мы проанализировали отчётность 4 356 частных клиник России и проверили вживую 1 899 сайтов. Треть клиник работает в убытке или теряет маржу, а на каждом третьем сайте висят прямые нарушения Приказа Минздрава № 118н от 13.03.2025, Постановления Правительства № 736 и 152-ФЗ (штрафы 420-ФЗ от 30.05.2025). Закрываем риски за 5 рабочих дней и возвращаем прибыль в расписание.
+      </p>
+      <div class="actions">
+        <a class="btn btn-lime" href="benchmark.html">Пройти бесплатный 2-минутный индекс клиники</a>
+        <a class="btn btn-ghost" href="#solutions">Смотреть решения и цены</a>
+        <a class="btn btn-ghost" href="https://t.me/papochkaaaaa" target="_blank" rel="noopener">Написать @papochkaaaaa</a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-v">4 356</div>
+          <div class="stat-l">частных клиник РФ в нашей исследовательской базе (388.6 млрд руб.)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-v">33.3%</div>
+          <div class="stat-l">клиник в убытке или сжатии маржи без сквозной аналитики МИС</div>
+        </div>
+        <div class="stat">
+          <div class="stat-v">118н + 736</div>
+          <div class="stat-l">актуальные требования к сайту вместо отменённого старого приказа</div>
+        </div>
+        <div class="stat">
+          <div class="stat-v">от 2 недель</div>
+          <div class="stat-l">запуск рабочей системы, а Щит сайта и прототип за 5 рабочих дней</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="law">
+    <div class="wrap">
+      <span class="pill pill-warn">Юридическая реальность 2025 и 2026 годов</span>
+      <h2>Почему старый сайт клиники сегодня стал источником прямых штрафов</h2>
+      <p class="lead">Роскомнадзор и Росздравнадзор проверяют сайты клиник дистанционно без выезда, а после 30.05.2025 штрафы по 420-ФЗ выросли кратно. Вот три главные зоны риска, которые мы находим почти на каждой проверке:</p>
+      <div class="grid-3">
+        <div class="card warn">
+          <h3>Приказ Минздрава № 118н от 13.03.2025</h3>
+          <p>Заменил устаревшие нормы к содержанию сайта медорганизации. Обязательны корректная версия для слабовидящих, структура разделов, лицензии, сведения о врачах, графики приёма и ссылки на официальные порталы.</p>
+        </div>
+        <div class="card warn">
+          <h3>Постановление Правительства № 736</h3>
+          <p>Жёстко регламентирует правила предоставления платных медицинских услуг: актуальный прейскурант с кодами, стандарты и клинические рекомендации, порядок заключения договора и сроки ожидания.</p>
+        </div>
+        <div class="card warn">
+          <h3>152-ФЗ и штрафы 420-ФЗ от 30.05.2025</h3>
+          <p>Подгрузка Google Fonts, зарубежные трекеры в формах записи, отсутствие отдельного чекбокса согласия на обработку ПДн и размещение данных вне РФ теперь прямо бьют по бюджету клиники.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="solutions">
+    <div class="wrap">
+      <span class="pill">4 ключевых решения для клиник</span>
+      <h2>От быстрого закрытия штрафов за 5 рабочих дней до полной системы клиники</h2>
+      <p class="lead">Никакой воды и растянутых строек. Начинаем с бесплатного индекса или быстрого входа до 5 рабочих дней, а затем запускаем полноценный контур под твои цифры.</p>
+      <div class="grid-2">
+        <div class="card accent">
+          <span class="pill" style="margin-bottom:4px;align-self:flex-start;">Быстрый вход · до 5 рабочих дней</span>
+          <h3>Щит сайта: 118н + ПП № 736 + 152-ФЗ + GEO под Алису</h3>
+          <div class="price">55 000 руб.</div>
+          <p>Убираем Google Fonts на локальные файлы РФ, приводим сайт к требованиям Приказа № 118н и Постановления № 736, настраиваем чекбоксы и политику ПДн под 420-ФЗ, плюс внедряем Schema MedicalClinic и llms.txt для видимости в Алисе.</p>
+          <div class="card-links">
+            <a class="chip-link" href="pages/med-site-compliance-shield-a.html">Инженерная версия A</a>
+            <a class="chip-link" href="pages/med-site-compliance-shield-b.html">Деловая версия B</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill" style="margin-bottom:4px;align-self:flex-start;">Быстрый вход · до 5 рабочих дней</span>
+          <h3>Рабочий прототип на 20 реальных данных клиники</h3>
+          <div class="price">45 000 руб.</div>
+          <p>Берём 20 твоих реальных записей, звонков, медкарт или выгрузок МИС и за 5 рабочих дней собираем работающий прототип с честным расчётом окупаемости в рублях. 100% суммы идёт в зачёт при запуске основной системы.</p>
+          <div class="card-links">
+            <a class="chip-link" href="#lead-form">Заказать прототип</a>
+            <a class="chip-link" href="benchmark.html">Сначала пройти индекс</a>
+          </div>
+        </div>
+
+        <div class="card accent">
+          <span class="pill" style="margin-bottom:4px;align-self:flex-start;">Запуск системы · от 2 недель</span>
+          <h3>Сквозная аналитика клиники до выручки в МИС</h3>
+          <div class="price">от 190 000 руб.</div>
+          <p>Связываем рекламу, коллтрекинг, CRM и МИС (МЕДЛОК, Инфоклиника, Renovatio, Dental4Windows, Битрикс24) в живой экран собственника: видишь реальную маржу по креслам, врачам, каналам и потерянным заявкам.</p>
+          <div class="card-links">
+            <a class="chip-link" href="pages/clinic-analytics-a.html">Инженерная версия A</a>
+            <a class="chip-link" href="pages/clinic-analytics-b.html">Деловая версия B</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill" style="margin-bottom:4px;align-self:flex-start;">Флагман 152-ФЗ · от 2 недель</span>
+          <h3>Ассистент врача по медкартам на локальной LLM</h3>
+          <div class="price">от 190 000 руб.</div>
+          <p>Закрытый контур на сервере в РФ без утечки медтайны в облака. Ассистент расшифровывает приём и собирает чистый черновик протокола по стандарту, а врач проверяет и утверждает его в один клик (контроль человеком).</p>
+          <div class="card-links">
+            <a class="chip-link" href="pages/doctor-assistant-152fz-a.html">Инженерная версия A</a>
+            <a class="chip-link" href="pages/doctor-assistant-152fz-b.html">Деловая версия B</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+        <div>
+          <strong style="color:var(--lime);font-family:var(--mono);font-size:13px;">СОПРОВОЖДЕНИЕ И РАЗВИТИЕ ПОСЛЕ ЗАПУСКА</strong>
+          <p style="margin-top:4px;">Мониторинг стабильности и обновлений законов: <strong style="color:var(--text);">15 000 руб. в мес.</strong> · Полная поддержка и развитие системы клиники: <strong style="color:var(--text);">от 45 000 руб. в мес.</strong></p>
+        </div>
+        <a class="btn btn-ghost" href="products.html">Весь каталог решений</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="lead-form" style="border-bottom:none;">
+    <div class="wrap">
+      <div class="lead-box">
+        <div>
+          <span class="pill">Прямой разбор клиники без отдела продаж</span>
+          <h2>Оставь заявку на Щит 118н, прототип или разбор аналитики</h2>
+          <p style="color:var(--muted);font-size:14.5px;margin:10px 0 16px;">
+            Напиши домен клиники и главную задачу. Я лично посмотрю сайт и процесс, покажу на экране рабочие решения и честно скажу, где деньги и риски лежат ближе всего.
+          </p>
+          <p style="color:#cbd5e1;font-size:13.5px;margin-bottom:18px;">
+            Если удобнее сразу в мессенджере, пиши напрямую в личку <strong style="color:var(--lime);">@papochkaaaaa</strong>.
+          </p>
+          <a class="btn btn-ghost" href="https://t.me/papochkaaaaa" target="_blank" rel="noopener">Написать в Telegram @papochkaaaaa</a>
+        </div>
+
+        <form id="clinicLeadForm">
+          <div class="field">
+            <label for="cName">Твоё имя и роль</label>
+            <input id="cName" type="text" required placeholder="Например: Ирина, собственник клиники" />
+          </div>
+          <div class="field">
+            <label for="cContact">Контакт (Telegram или телефон)</label>
+            <input id="cContact" type="text" required placeholder="@username или +7 999 000 00 00" />
+          </div>
+          <div class="field">
+            <label for="cSite">Клиника, город и сайт</label>
+            <input id="cSite" type="text" required placeholder="Например: МедЦентр, Казань, site.ru" />
+          </div>
+          <div class="field">
+            <label for="cTask">Что нужно в первую очередь</label>
+            <select id="cTask">
+              <option value="Щит сайта 118н + 736 + 152-ФЗ + GEO (55 000 руб.)">Щит сайта 118н + 736 + 152-ФЗ + GEO (55 000 руб.)</option>
+              <option value="Рабочий прототип на 20 данных (45 000 руб.)">Рабочий прототип на 20 данных (45 000 руб.)</option>
+              <option value="Сквозная аналитика клиники до МИС (от 190 000 руб.)">Сквозная аналитика клиники до МИС (от 190 000 руб.)</option>
+              <option value="Ассистент врача по медкартам и локальная LLM">Ассистент врача по медкартам и локальная LLM</option>
+              <option value="Бесплатный 2-страничный PDF-аудит клиники">Бесплатный 2-страничный PDF-аудит клиники</option>
+            </select>
+          </div>
+          <label class="consent-lbl">
+            <input type="checkbox" id="cConsent" required />
+            <span>Ознакомлен с <a href="privacy.html" target="_blank" rel="noopener">Политикой обработки ПДн</a> и даю согласие на обработку указанных данных для связи по заявке (152-ФЗ, сервер в РФ).</span>
+          </label>
+          <button type="submit" class="btn btn-lime" id="cSubmit" style="width:100%;">Отправить заявку на разбор</button>
+          <div class="form-status" id="cStatus"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>ИП Григорян Артём Самвелович · ПСН 62 (разработка ПО и веб-сервисов) · Москва · <a href="privacy.html">Политика обработки ПДн</a></span>
+      <span>Личка: <a href="https://t.me/papochkaaaaa" target="_blank" rel="noopener">@papochkaaaaa</a> · Канал: <a href="https://t.me/artem_grigoryan_ai" target="_blank" rel="noopener">@artem_grigoryan_ai</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('clinicLeadForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('cSubmit');
+      const st = document.getElementById('cStatus');
+      const payload = {
+        source: 'clinics-spoke',
+        name: document.getElementById('cName').value.trim(),
+        contact: document.getElementById('cContact').value.trim(),
+        company: document.getElementById('cSite').value.trim(),
+        task: document.getElementById('cTask').value,
+        consent_152fz: document.getElementById('cConsent').checked
+      };
+      const summary = 'Привет! Заявка со страницы клиник. Имя: ' + payload.name + ', контакт: ' + payload.contact + ', клиника: ' + payload.company + ', задача: ' + payload.task + '.';
+      const tgUrl = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(summary);
+
+      btn.disabled = true;
+      btn.textContent = 'Отправляем...';
+      try {
+        const resp = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (resp.ok) {
+          st.style.display = 'block';
+          st.innerHTML = 'Заявка сохранена на сервере в РФ. Свяжусь в ближайшее рабочее время. Можно также сразу написать в <a href="' + tgUrl + '" target="_blank" rel="noopener">Telegram @papochkaaaaa</a>.';
+          this.reset();
+        } else {
+          throw new Error('non-200');
+        }
+      } catch (err) {
+        st.style.display = 'block';
+        st.innerHTML = 'Сайт открыт в статическом режиме: скопируй заявку ниже или отправь в один клик в <a href="' + tgUrl + '" target="_blank" rel="noopener">Telegram @papochkaaaaa</a>.<div style="margin-top:8px;padding:8px 10px;background:#070b13;border-radius:8px;font-size:12px;color:#cbd5e1;user-select:all;">' + summary.replace(/</g,'&lt;') + '</div>';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Отправить заявку на разбор';
+      }
+    });
+  </script>
+  <!-- Yandex.Metrika counter placeholder: подключить при активации ID счётчика РФ -->
+</body>
+</html>

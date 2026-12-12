@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Экспресс-реанимация сайта клиники за 7 рабочих дней · Деловое решение под ключ</title>
+  <meta name="description" content="Без затяжных 4-месячных разработок и потери поисковых позиций: чиним HTTPS и мобильную версию, ставим запись в 2 клика, калькулятор стоимости ключевой услуги, Приказ № 118н и ПП № 736 и полную готовность к Яндексу и Алисе." />
+  <link rel="stylesheet" href="../assets/fonts/local-fonts.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Экспресс-реанимация сайта клиники за 7 рабочих дней",
+      "description": "Без затяжных 4-месячных разработок и потери поисковых позиций: чиним HTTPS и мобильную версию, ставим запись в 2 клика, калькулятор стоимости ключевой услуги, Приказ № 118н и ПП № 736 и полную готовность к Яндексу и Алисе.",
+      "areaServed": "RU",
+      "provider": {
+        "@type": "Organization",
+        "name": "Артём Григорян · Системное внедрение и аналитика",
+        "sameAs": "https://t.me/papochkaaaaa"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "75000",
+        "priceCurrency": "RUB",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Не потеряем ли мы позиции в Яндексе при обновлении сайта?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет: мы обязательно снимаем карту всех текущих проиндексированных URL и ставим 301-редиректы, а за счёт ускорения и Schema.org позиции обычно растут уже в первый месяц."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли оставить нашу текущую CMS, например WordPress или Битрикс?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, можем либо реанимировать и ускорить текущую CMS, либо перенести сайт на быстрый чистый стек без тормозных плагинов."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Подключите ли нашу МИС для онлайн-записи?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, встраиваем виджет МедФлекс, Ident, Реновацио, YClients или форму мгновенной заявки в Telegram и CRM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько стоит дальнейшее SEO-продвижение после реанимации?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ежемесячный поисковый рост сайта стоит 60 000 руб. в мес., либо пакет вместе с Картами и агрегаторами за 75 000 руб. в мес."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что нужно от клиники для старта?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Только домен и прайс-лист: первый обновлённый экран соберём и покажем вам за 48 часов."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --paper: #f7f5ef; --white: #ffffff; --ink: #0f172a; --muted: #475569; --line: #e3dfd4;
+      --acc: #0f5c63; --ok: #047857; --warn: #b45309; --bad: #be123c;
+      --display: "Manrope", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--paper); color: var(--ink); line-height: 1.62; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    #scrollProg { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 120; background: var(--acc); }
+
+    header { position: sticky; top: 0; z-index: 80; background: rgba(247,245,239,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1120px; margin: 0 auto; padding: 13px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--ink); }
+    .dot { width: 12px; height: 12px; border-radius: 3px; background: var(--acc); display: inline-block; }
+    .nav-links { display: flex; gap: 18px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
+    .nav-links a:hover { color: var(--acc); }
+    .sw-link { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font-size: 12px; font-weight: 700; color: var(--muted); }
+    .sw-link:hover { border-color: var(--acc); color: var(--acc); }
+
+    .b-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 12px; font-weight: 700; font-size: 14.5px; cursor: pointer; border: 1px solid transparent; transition: .18s; font-family: inherit; }
+    .b-btn-p { background: var(--acc); color: #ffffff; box-shadow: 0 8px 22px rgba(15,23,42,0.12); }
+    .b-btn-p:hover { filter: brightness(0.92); transform: translateY(-1px); }
+    .b-btn-out { background: var(--white); border-color: var(--line); color: var(--ink); }
+    .b-btn-out:hover { border-color: var(--acc); color: var(--acc); }
+
+    .b-hero { padding: 52px 0 56px; border-bottom: 1px solid var(--line); }
+    .b-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--acc); background: var(--white); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+    .b-hgrid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: start; }
+    h1 { font-family: var(--display); font-size: clamp(30px, 4vw, 48px); line-height: 1.10; letter-spacing: -0.03em; margin-bottom: 18px; color: #0c1220; }
+    h1 span { color: var(--acc); }
+    .b-lead { font-size: 17px; color: var(--muted); margin-bottom: 26px; max-width: 640px; }
+    .b-acts { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .b-aside { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: 0 12px 32px rgba(17,24,39,0.05); }
+    .b-aside-t { font-size: 11.5px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 14px; font-weight: 700; }
+    .b-kpis { display: grid; gap: 12px; }
+    .b-kpi { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .b-kpi:last-child { border-bottom: none; padding-bottom: 0; }
+    .b-kv { font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--acc); }
+    .b-kl { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    section { padding: 54px 0; border-bottom: 1px solid var(--line); }
+    .bg-white { background: var(--white); }
+    .b-k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--acc); font-weight: 700; margin-bottom: 8px; }
+    h2 { font-family: var(--display); font-size: clamp(24px, 3vw, 35px); letter-spacing: -0.025em; margin-bottom: 12px; color: #0c1220; }
+    .b-sub { font-size: 15.5px; color: var(--muted); max-width: 680px; margin-bottom: 26px; }
+
+    /* Light Interactive Micro-Simulator */
+    .sim-box { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+    .sim-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .sim-k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--acc); font-weight: 800; margin-bottom: 4px; }
+    .sim-head h3 { font-family: var(--display); font-size: 20px; color: var(--ink); }
+    .sim-hint { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .sim-tabs, .pdf-sw { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pdf-sw { margin-bottom: 12px; }
+    .sim-tab { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; transition: .15s; }
+    .sim-tab.active, .sim-tab:hover { border-color: var(--acc); color: #ffffff; background: var(--acc); }
+    .sim-stage { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .sim-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .sim-top strong { font-family: var(--display); font-size: 17px; }
+    .sim-body { font-size: 15px; color: var(--ink); margin-bottom: 12px; }
+    .sim-note { font-size: 13.8px; color: var(--acc); padding-top: 10px; border-top: 1px solid var(--line); font-weight: 600; }
+
+    .b-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .b-card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .b-step { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--acc); display: block; margin-bottom: 8px; }
+    .b-card h3 { font-family: var(--display); font-size: 16px; margin-bottom: 8px; }
+    .b-card p { font-size: 13.8px; color: var(--muted); }
+
+    .b-ba-list { display: grid; gap: 12px; }
+    .b-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .b-old, .b-new { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .b-old { border-left: 4px solid #e11d48; }
+    .b-new { border-left: 4px solid var(--acc); }
+    .b-old span, .b-new span { font-family: var(--mono); font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; display: block; margin-bottom: 6px; }
+    .b-old span { color: #be123c; }
+    .b-new span { color: var(--acc); }
+
+    .b-fit { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .b-fbox { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .b-fbox h3 { font-family: var(--display); font-size: 17px; margin-bottom: 12px; }
+    .b-flist { list-style: none; display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
+    .b-flist li { display: flex; gap: 10px; align-items: flex-start; }
+    .b-x { color: #be123c; margin-top: 3px; flex-shrink: 0; }
+
+    .b-visual { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; }
+    .b-frame { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+    .b-frame img { width: 100%; height: auto; max-height: 410px; object-fit: contain; border-radius: 10px; display: block; border: 1px solid var(--line); }
+    .b-cap { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+    .ui-list { display: grid; gap: 10px; }
+    .ui-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+    .ui-t { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .ui-s { font-size: 12.2px; color: var(--muted); margin-top: 2px; }
+    .ui-b { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+    .b-ok { background: #d1fae5; color: #065f46; }
+    .b-warn { background: #fef3c7; color: #92400e; }
+    .b-bad { background: #ffe4e6; color: #9f1239; }
+
+    .b-flow, .b-tl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+    .b-flow-item, .b-tl { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .b-fn { font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: var(--acc); margin-bottom: 6px; }
+    .b-flow-item h3 { font-family: var(--display); font-size: 15px; margin-bottom: 6px; }
+    .b-flow-item p, .b-tl p { font-size: 13.2px; color: var(--muted); }
+
+    .b-calc { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: 0 12px 32px rgba(17,24,39,0.04); }
+    .ctrl { margin-bottom: 18px; }
+    .ctrl-head { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; margin-bottom: 8px; }
+    .ctrl-head strong { font-family: var(--mono); color: var(--acc); white-space: nowrap; }
+    input[type="range"] { width: 100%; accent-color: var(--acc); cursor: pointer; }
+    .b-calc-res { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .b-res-row { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .b-res-lbl { font-size: 12.5px; color: var(--muted); }
+    .b-res-big { font-family: var(--mono); font-size: 28px; font-weight: 800; color: var(--acc); }
+    .b-res-mid { font-family: var(--mono); font-size: 18px; font-weight: 800; color: var(--ink); }
+
+    .b-offer { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; }
+    .b-box { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .b-price-box { background: var(--white); border: 2px solid var(--acc); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .b-list { list-style: none; display: grid; gap: 12px; margin-top: 14px; }
+    .b-list li { display: flex; gap: 10px; align-items: center; justify-content: space-between; font-size: 14.2px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+    .st-name { flex: 1; }
+    .st-val { font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    .b-total { display: flex; justify-content: space-between; margin-top: 14px; font-size: 14.5px; }
+    .b-total s { font-family: var(--mono); color: var(--muted); }
+    .b-chk { color: var(--acc); flex-shrink: 0; }
+    .b-price { font-family: var(--mono); font-size: 34px; font-weight: 800; color: var(--acc); }
+    .b-meta { display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14px; }
+    .b-mrow { display: flex; justify-content: space-between; gap: 10px; }
+    .b-mrow span { color: var(--muted); }
+
+    .b-tbl { overflow-x: auto; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
+    table { width: 100%; border-collapse: collapse; min-width: 660px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+    th { background: var(--paper); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    td.b-win { font-weight: 700; color: var(--acc); background: rgba(15,92,99,0.05); }
+    tr:last-child td { border-bottom: none; }
+
+    .b-faqs { display: grid; gap: 10px; }
+    .b-faq { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+    .b-faq summary { font-weight: 700; font-size: 15.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    .b-faq summary::after { content: "+"; font-family: var(--mono); color: var(--acc); font-size: 18px; }
+    .b-faq[open] summary::after { content: "−"; }
+    .b-faq p { margin-top: 10px; color: var(--muted); font-size: 14.5px; }
+
+    .b-cta { background: #111827; color: #f9fafb; border-radius: 22px; padding: 34px 28px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 22px; align-items: center; }
+    .b-cta h2 { color: #ffffff; }
+    .b-cta p { color: #cbd5e1; margin-top: 8px; }
+    .b-cta-btns { display: flex; flex-direction: column; gap: 10px; }
+    .kw-btn { background: rgba(255,255,255,0.08); border: 1px dashed #94a3b8; color: #f8fafc; padding: 10px 14px; border-radius: 10px; font-family: var(--mono); font-size: 13px; cursor: pointer; }
+    footer { padding: 26px 0 86px; font-size: 13px; color: var(--muted); }
+    .f-row { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+    .mob-bar { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 12px 30px rgba(15,23,42,0.14); }
+    .mob-bar strong { font-family: var(--mono); font-size: 13px; color: var(--acc); }
+    .mob-bar a { padding: 9px 15px; border-radius: 10px; background: var(--acc); color: #ffffff; font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .b-hgrid, .b-visual, .b-calc, .b-offer, .b-cta, .b-fit { grid-template-columns: 1fr; }
+      .b-grid4, .b-flow, .b-tl-grid { grid-template-columns: repeat(2, 1fr); }
+      .b-ba { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .b-grid4, .b-flow, .b-tl-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .ui-row { flex-direction: column; align-items: flex-start; }
+      .mob-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProg"></div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#top"><span class="dot"></span><span>Реанимация сайта клиники</span></a>
+      <div class="nav-links">
+        <a href="#how">Тест-драйв</a>
+        <a href="#benefits">Эффект</a>
+        <a href="#calc">Расчёт</a>
+        <a href="#terms">Условия</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <a class="sw-link" href="clinic-site-express-rescue-a.html">Инженерная A</a>
+        <a class="sw-link" href="../index.html">Каталог</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="b-hero">
+      <div class="wrap">
+        <div class="b-eyebrow">Медицинский веб и конверсия · Быстрый запуск · Запуск от 7 рабочих дней</div>
+        <div class="b-hgrid">
+          <div>
+            <h1>Превратим старый сайт клиники в быстрый <span>канал прямых записей за 7 дней</span></h1>
+            <p class="b-lead">Без затяжных 4-месячных разработок и потери поисковых позиций: чиним HTTPS и мобильную версию, ставим запись в 2 клика, калькулятор стоимости ключевой услуги, Приказ № 118н и ПП № 736 и полную готовность к Яндексу и Алисе.</p>
+            <div class="b-acts">
+              <a class="b-btn b-btn-p" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%A0%D0%B5%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%86%D0%B8%D1%8F%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B8%20%28%D0%A0%D0%95%D0%90%D0%9D%D0%98%D0%9C%D0%90%D0%A6%D0%98%D0%AF%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Запросить разбор задачи</a>
+              <a class="b-btn b-btn-out" href="#how">Покликать примеры работы</a>
+              
+            </div>
+          </div>
+          <aside class="b-aside">
+            <div class="b-aside-t">Ключевые ориентиры проекта</div>
+            <div class="b-kpis"><div class="b-kpi"><div class="b-kv">7 дней</div><div class="b-kl">от старта до быстрого рабочего сайта</div></div>
+<div class="b-kpi"><div class="b-kv">1.2 сек.</div><div class="b-kl">скорость загрузки на мобильном интернете</div></div>
+<div class="b-kpi"><div class="b-kv">от 75 000 руб.</div><div class="b-kl">под ключ без потери позиций в поиске</div></div></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <section id="how" class="bg-white">
+      <div class="wrap">
+        <div class="b-k">Наглядный тест-драйв и порядок работы</div>
+        <h2>Посмотри на реальных примерах, как это работает</h2>
+        <p class="b-sub">Переключай сценарии ниже: спокойное внедрение без поломки твоих привычных программ и с полным контролем руководителя.</p>
+        
+        
+    <div class="sim-box">
+      <div class="sim-head">
+        <div>
+          <div class="sim-k">Интерактивный тест-драйв сценария</div>
+          <h3>Сравни До и После 7-дневной реанимации</h3>
+          <p class="sim-hint">Выбери метрику, чтобы увидеть, что именно меняется на сайте клиники через неделю:</p>
+        </div>
+        <div class="sim-tabs"><button type="button" class="sim-tab active" data-sim="0">Скорость и SSL</button><button type="button" class="sim-tab" data-sim="1">Конверсия мобилки</button><button type="button" class="sim-tab" data-sim="2">Поиск и 118н + 736</button></div>
+      </div>
+      <div class="sim-stage">
+        <div class="sim-top">
+          <strong id="simTitle"></strong>
+          <span id="simBadge" class="ui-b b-ok"></span>
+        </div>
+        <p id="simBody" class="sim-body"></p>
+        <div id="simNote" class="sim-note"></div>
+      </div>
+    </div>
+        <div class="b-visual" style="margin-top:22px;">
+          <div class="b-frame">
+            
+            <img id="proofMainImg" src="../assets/seo-typst-p2.png" alt="Реанимация сайта клиники" loading="lazy" />
+            <div class="b-cap">Техническая карта ускорения и SEO/GEO-готовности сайта клиники после реанимации.</div>
+          </div>
+          <div>
+            <h3 style="margin-bottom:12px;font-size:17px;">Сравнение сайта клиники До и После 7-дневной реанимации</h3>
+            <div class="ui-list"><div class="ui-row ui-ok">
+          <div><div class="ui-t">Скорость загрузки (Mobile)</div><div class="ui-s">Было: 4.1 сек. и отказы 42%</div></div>
+          <span class="ui-b b-ok">Стало: 0.9 сек. · PageSpeed 96</span>
+        </div>
+<div class="ui-row ui-ok">
+          <div><div class="ui-t">SSL и Приказ № 118н и ПП № 736</div><div class="ui-s">Было: ошибка SSL и нет слабовидящих</div></div>
+          <span class="ui-b b-ok">Стало: чистый HTTPS и 100% 118н + 736</span>
+        </div>
+<div class="ui-row ui-ok">
+          <div><div class="ui-t">Конверсия в запись</div><div class="ui-s">Было: 1.4% (только телефон в шапке)</div></div>
+          <span class="ui-b b-ok">Стало: 4.2% (онлайн-слоты + калькулятор)</span>
+        </div>
+<div class="ui-row ui-ok">
+          <div><div class="ui-t">Видимость в Яндексе и Алисе</div><div class="ui-s">Было: нет Schema.org и llms.txt</div></div>
+          <span class="ui-b b-ok">Стало: полная разметка услуг и врачей</span>
+        </div></div>
+            <div style="margin-top:14px;"></div>
+          </div>
+        </div>
+        <div class="b-flow"><div class="b-flow-item"><div class="b-fn">Этап 1</div><h3>Аудит и прототип за 48 ч</h3><p>Фиксируем битые места, карту старых URL и показываем первый экран</p></div>
+<div class="b-flow-item"><div class="b-fn">Этап 2</div><h3>Быстрая сборка и SSL</h3><p>Чиним HTTPS, ускоряем загрузку, переносим прайс, услуги и врачей</p></div>
+<div class="b-flow-item"><div class="b-fn">Этап 3</div><h3>Конверсия и 118н + 736</h3><p>Ставим онлайн-запись, калькулятор лечения, слабовидящих и 152-ФЗ</p></div>
+<div class="b-flow-item"><div class="b-fn">Этап 4</div><h3>Запуск и передача</h3><p>Подключаем Метрику, Schema.org, llms.txt и проверяем 301-редиректы</p></div></div>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <div class="wrap">
+        <div class="b-k">Бизнес-результат без лишнего шума</div>
+        <h2>За что собственники выбирают этот подход</h2>
+        <div class="b-grid4"><article class="b-card"><span class="b-step">01</span><h3>Желанный результат</h3><p>Пациент с телефона открывает сайт за секунду, сразу видит цены, считает стоимость лечения в калькуляторе и записывается без звонка.</p></article>
+<article class="b-card"><span class="b-step">02</span><h3>Вероятность и контроль</h3><p>Сохраняем все старые URL и редиректы, чтобы позиции в Яндексе не просели, а сразу пошли вверх за счёт скорости и Schema.org.</p></article>
+<article class="b-card"><span class="b-step">03</span><h3>Минимальный срок</h3><p>Первый макет обновлённого экрана на вашем бренде показываем за 48 часов, запуск всей реанимации за 7 рабочих дней.</p></article>
+<article class="b-card"><span class="b-step">04</span><h3>Минимум усилий команды</h3><p>Берём все текущие тексты, прайс и врачей прямо с вашего сайта или из карточки клиники, не грузим вас долгими брифами.</p></article></div>
+      </div>
+    </section>
+
+    <section class="bg-white">
+      <div class="wrap">
+        <div class="b-k">Практика до и после + Честный фильтр</div>
+        <h2>Что меняется в работе и кому решение реально подходит</h2>
+        <div class="b-ba-list"><div class="b-ba"><div class="b-old"><span>Ситуация сейчас</span><p>Браузер пугает пациента предупреждением о небезопасном соединении (сломан SSL), и 60% уходят сразу.</p></div><div class="b-new"><span>После внедрения</span><p>Чистый HTTPS-сертификат с автопродлением и стабильный российский хостинг.</p></div></div>
+<div class="b-ba"><div class="b-old"><span>Ситуация сейчас</span><p>Сайт на телефоне грузится 4 секунды, кнопки мелкие, а для записи нужно искать номер и звонить.</p></div><div class="b-new"><span>После внедрения</span><p>Мгновенная мобильная загрузка, липкая кнопка записи в 2 клика и переход в мессенджер.</p></div></div>
+<div class="b-ba"><div class="b-old"><span>Ситуация сейчас</span><p>Посетитель не понимает порядок цен на имплантацию или брекеты и уходит на агрегатор.</p></div><div class="b-new"><span>После внедрения</span><p>Встроенный интерактивный калькулятор стоимости лечения мягко забирает заявку с параметрами.</p></div></div>
+<div class="b-ba"><div class="b-old"><span>Ситуация сейчас</span><p>Поиск и Алиса не считывают структуру клиники из-за старой вёрстки без разметки.</p></div><div class="b-new"><span>После внедрения</span><p>Полная медицинская разметка Schema.org MedicalClinic, llms.txt и соответствие Приказу Минздрава № 118н от 13.03.2025 и Постановлению № 736.</p></div></div></div>
+        <div class="b-fit">
+          <div class="b-fbox"><h3>Кому это окупится быстро</h3><ul class="b-flist"><li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Клиники со сломанным SSL, долгой загрузкой от 3 секунд или устаревшей вёрсткой.</span></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Стоматологии и медцентры, чьи сайты на WordPress, Joomla, MODX или Tilda плохо конвертят с телефона.</span></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Собственники, которым нужен результат за 7 дней вместо 4-месячной студии за полмиллиона.</span></li></ul></div>
+          <div class="b-fbox"><h3>Кому честно отговорим покупать</h3><ul class="b-flist"><li><span class="b-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span>Если клинике нужен огромный самописный портал с личным кабинетом и мобильным приложением (для этого есть продукт #18).</span></li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="wrap">
+        <div class="b-k">Калькулятор окупаемости</div>
+        <h2>Посчитай, сколько первичных записей теряет медленный или сломанный сайт клиники</h2>
+        <p class="b-sub">Выставь реальные цифры своей компании и оцени спокойный прогноз возврата вложений.</p>
+        <div class="b-calc">
+          <div><div class="ctrl">
+          <div class="ctrl-head"><label for="slA">Посетителей сайта в месяц</label><strong id="outA"></strong></div>
+          <input type="range" id="slA" min="500" max="25000" step="500" value="3000" />
+        </div>
+<div class="ctrl">
+          <div class="ctrl-head"><label for="slB">Прирост конверсии после реанимации (%)</label><strong id="outB"></strong></div>
+          <input type="range" id="slB" min="1" max="4" step="1" value="2" />
+        </div>
+<div class="ctrl">
+          <div class="ctrl-head"><label for="slC">Средний чек первичного пациента (руб.)</label><strong id="outC"></strong></div>
+          <input type="range" id="slC" min="4000" max="35000" step="1000" value="12000" />
+        </div></div>
+          <div class="b-calc-res">
+            <div class="b-res-row"><div class="b-res-lbl">Оценка эффекта в месяц</div><div class="b-res-big" id="kpiMonth"></div></div>
+            <div class="b-res-row"><div class="b-res-lbl">Эффект за год работы</div><div class="b-res-mid" id="kpiYear"></div></div>
+            <div class="b-res-row" style="border-bottom:none;"><div class="b-res-lbl">Срок окупаемости (от 75 000 руб.)</div><div class="b-res-mid" id="kpiPayback"></div></div>
+            <p style="font-size:12.8px;color:var(--muted);">Учитываем 60% доходимость заявок с сайта до визита при среднем чеке первичного пациента.</p>
+            <a class="b-btn b-btn-p" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%A0%D0%B5%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%86%D0%B8%D1%8F%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B8%20%28%D0%A0%D0%95%D0%90%D0%9D%D0%98%D0%9C%D0%90%D0%A6%D0%98%D0%AF%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Получить расчёт под твою компанию</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms" class="bg-white">
+      <div class="wrap">
+        <div class="b-k">Прозрачные условия, состав и этапы</div>
+        <h2>Что входит в запуск и как движемся по дням</h2>
+        <div class="b-offer">
+          <div class="b-box">
+            <h3>Полная комплектация (рыночный эквивалент)</h3>
+            <ul class="b-list"><li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Починка SSL, ускорение загрузки и перенос с 301-редиректами</span><strong class="st-val">45 000 руб.</strong></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Мобильная версия с записью в 2 клика и мессенджером</span><strong class="st-val">40 000 руб.</strong></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Интерактивный калькулятор стоимости лечения под маржинальную услугу</span><strong class="st-val">45 000 руб.</strong></li>
+<li><span class="b-chk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="st-name">Закрытие Приказа Минздрава № 118н от 13.03.2025 и Постановления № 736, 152-ФЗ, Schema.org и llms.txt</span><strong class="st-val">45 000 руб.</strong></li></ul>
+            <div class="b-total"><span>Стоимость частей по отдельности:</span><s>175 000 руб.</s></div>
+          </div>
+          <div class="b-price-box">
+            <div><div style="font-size:13px;font-weight:700;color:var(--muted);">Внедрение под ключ</div><div class="b-price">от 75 000 руб.</div></div>
+            <div class="b-meta">
+              <div class="b-mrow"><span>Ориентир запуска</span><strong>от 7 рабочих дней</strong></div>
+              <div class="b-mrow"><span>Диагностика до 5 дней</span><strong>0 руб. (прототип экрана)</strong></div>
+              <div class="b-mrow"><span>Сопровождение (по желанию)</span><strong>60 000 руб. в мес.</strong></div>
+              <div class="b-mrow"><span>Приёмка качества</span><strong>20 сценариев клиента</strong></div>
+            </div>
+            <p style="font-size:13px;color:var(--muted);">Сумма платной диагностики 45 000 руб. на 100% засчитывается в запуск. Все данные и права остаются на твоей стороне в РФ.</p>
+            <a class="b-btn b-btn-p" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%A0%D0%B5%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%86%D0%B8%D1%8F%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B8%20%28%D0%A0%D0%95%D0%90%D0%9D%D0%98%D0%9C%D0%90%D0%A6%D0%98%D0%AF%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Обсудить запуск с Артёмом</a>
+          </div>
+        </div>
+        <div class="b-tl-grid"><div class="b-tl"><div class="b-fn">День 1</div><p>Снимаем карту всех URL, фиксируем ошибки SSL и скорости.</p></div>
+<div class="b-tl"><div class="b-fn">День 2</div><p>Показываем интерактивный прототип обновлённого первого экрана на вашем бренде.</p></div>
+<div class="b-tl"><div class="b-fn">День 5</div><p>Собираем мобильную версию, калькулятор лечения, 118н, 736 и онлайн-запись.</p></div>
+<div class="b-tl"><div class="b-fn">День 7</div><p>Выкатываем на домен с проверкой всех редиректов, Метрики и заявок.</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="b-k">Сравнение с альтернативами</div>
+        <h2>Как это решение выглядит на фоне других вариантов</h2>
+        <div class="b-tbl">
+          <table>
+            <thead><tr><th>Параметр</th><th>Наше решение под ключ</th><th>Массовые сервисы / серые методы</th><th>Расширение штата / интегратор</th></tr></thead>
+            <tbody><tr><td><strong>Срок запуска</strong></td><td class="b-win">7 рабочих дней</td><td>3 месяца в веб-студии</td><td>Бесконечные правки фрилансера</td></tr>
+<tr><td><strong>Позиции в Яндексе</strong></td><td class="b-win">Сохраняем все URL + рост скорости</td><td>Часто теряют трафик при переезде</td><td>Ломают индексацию</td></tr>
+<tr><td><strong>Медицинский комплаенс</strong></td><td class="b-win">Встроен Приказ Минздрава № 118н, ПП № 736 и 152-ФЗ (420-ФЗ)</td><td>Студия забывает про медицину</td><td>Риск штрафов РКН</td></tr>
+<tr><td><strong>Бюджет</strong></td><td class="b-win">от 75 000 руб. под ключ</td><td>от 350 000 руб.</td><td>Постоянные доплаты</td></tr>
+<tr><td><strong>Владение</strong></td><td class="b-win">Полный код на вашем хостинге</td><td>Привязка к подписке</td><td>Нет исходников</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="bg-white">
+      <div class="wrap">
+        <div class="b-k">Вопросы и ответы</div>
+        <h2>Что чаще всего уточняют руководители перед стартом</h2>
+        <div class="b-faqs"><details class="b-faq"><summary>Не потеряем ли мы позиции в Яндексе при обновлении сайта?</summary><p>Нет: мы обязательно снимаем карту всех текущих проиндексированных URL и ставим 301-редиректы, а за счёт ускорения и Schema.org позиции обычно растут уже в первый месяц.</p></details>
+<details class="b-faq"><summary>Можно ли оставить нашу текущую CMS, например WordPress или Битрикс?</summary><p>Да, можем либо реанимировать и ускорить текущую CMS, либо перенести сайт на быстрый чистый стек без тормозных плагинов.</p></details>
+<details class="b-faq"><summary>Подключите ли нашу МИС для онлайн-записи?</summary><p>Да, встраиваем виджет МедФлекс, Ident, Реновацио, YClients или форму мгновенной заявки в Telegram и CRM.</p></details>
+<details class="b-faq"><summary>Сколько стоит дальнейшее SEO-продвижение после реанимации?</summary><p>Ежемесячный поисковый рост сайта стоит 60 000 руб. в мес., либо пакет вместе с Картами и агрегаторами за 75 000 руб. в мес.</p></details>
+<details class="b-faq"><summary>Что нужно от клиники для старта?</summary><p>Только домен и прайс-лист: первый обновлённый экран соберём и покажем вам за 48 часов.</p></details></div>
+      </div>
+    </section>
+
+    <section style="border-bottom:none;">
+      <div class="wrap">
+        <div class="b-cta">
+          <div>
+            <h2>Готов посмотреть, как это сработает в твоей компании?</h2>
+            <p>Нажми кнопку справа: чат в Telegram <strong>@papochkaaaaa</strong> откроется с уже готовым сообщением по слову <strong>РЕАНИМАЦИЯ</strong>. Проведём короткий деловой разбор на твоих реальных цифрах.</p>
+          </div>
+          <div class="b-cta-btns">
+            <a class="b-btn b-btn-p" href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%A0%D0%B5%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%86%D0%B8%D1%8F%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B8%20%28%D0%A0%D0%95%D0%90%D0%9D%D0%98%D0%9C%D0%90%D0%A6%D0%98%D0%AF%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Написать в Telegram (1 клик)</a>
+            <button type="button" class="kw-btn" id="copyKwBtn" data-kw="РЕАНИМАЦИЯ">Скопировать слово: РЕАНИМАЦИЯ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mob-bar">
+    <div><div style="font-size:11px;color:var(--muted);">Реанимация сайта клиники</div><strong>от 75 000 руб.</strong></div>
+    <a href="https://t.me/papochkaaaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%A0%D0%B5%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%86%D0%B8%D1%8F%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B8%20%28%D0%A0%D0%95%D0%90%D0%9D%D0%98%D0%9C%D0%90%D0%A6%D0%98%D0%AF%29.%20%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B8%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85." target="_blank" rel="noopener">Запросить разбор</a>
+  </div>
+
+  <footer>
+    <div class="wrap f-row">
+      <div>Артём Григорян · Экспресс-реанимация сайта клиники за 7 рабочих дней · Прямой контакт @papochkaaaaa</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="clinic-site-express-rescue-a.html">Инженерная версия A</a>
+        <a href="../artem.html">Об авторе</a>
+        <a href="../index.html">Все решения</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    (function() {
+      // Scroll progress
+      const prog = document.getElementById('scrollProg');
+      if (prog) {
+        window.addEventListener('scroll', function() {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          prog.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+        }, { passive: true });
+      }
+
+      // Interactive Live Micro-Simulator
+      const SIM = [{"title": "Скорость и SSL", "body": "Было: 4.1 сек. и ошибка сертификата · Стало: 0.9 сек. и чистый HTTPS", "badge": "Отказы снизились с 42% до 14%", "kind": "ok", "note": "Сохранены 100% старых URL через 301-редиректы без потери позиций в Яндексе."}, {"title": "Конверсия мобилки", "body": "Добавлена липкая кнопка записи в 2 клика и калькулятор имплантации/брекетов", "badge": "Рост заявок в 2.4 раза", "kind": "ok", "note": "Пациент получает ориентир стоимости за 30 секунд и сразу оставляет контакт."}, {"title": "Поиск и 118н + 736", "body": "Добавлена разметка MedicalClinic, файл llms.txt и версия для слабовидящих", "badge": "Готовность к Яндексу и Алисе 94/100", "kind": "ok", "note": "Сайт одновременно защищён по закону и начинает собирать бесплатный спрос."}];
+      const simBtns = document.querySelectorAll('[data-sim]');
+      function renderSim(idx) {
+        const item = SIM[idx] || SIM[0];
+        simBtns.forEach(function(b) { b.classList.toggle('active', Number(b.getAttribute('data-sim')) === idx); });
+        const t = document.getElementById('simTitle');
+        const b = document.getElementById('simBody');
+        const bg = document.getElementById('simBadge');
+        const n = document.getElementById('simNote');
+        if (t) t.textContent = item.title;
+        if (b) b.textContent = item.body;
+        if (bg) {
+          bg.textContent = item.badge;
+          bg.className = 'ui-b b-' + item.kind;
+        }
+        if (n) n.textContent = item.note;
+      }
+      simBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() { renderSim(Number(btn.getAttribute('data-sim'))); });
+      });
+      if (simBtns.length) renderSim(0);
+
+      // Dual-page PDF switcher if present
+      document.querySelectorAll('[data-pdf-src]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('[data-pdf-src]').forEach(function(x) { x.classList.remove('active'); });
+          btn.classList.add('active');
+          const img = document.getElementById('proofMainImg');
+          if (img) img.src = btn.getAttribute('data-pdf-src');
+        });
+      });
+
+      // Product-Specific ROI Calculator
+      const sA = document.getElementById('slA');
+      const sB = document.getElementById('slB');
+      const sC = document.getElementById('slC');
+      const uA = " чел.";
+      const uB = "%";
+      const uC = " руб.";
+      function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
+      function recalc() {
+        const a = Number(sA.value);
+        const b = Number(sB.value);
+        const c = Number(sC.value);
+        document.getElementById('outA').textContent = (a >= 1000 ? fmt(a) : a) + uA;
+        document.getElementById('outB').textContent = (b >= 1000 ? fmt(b) : b) + uB;
+        document.getElementById('outC').textContent = (c >= 1000 ? fmt(c) : c) + uC;
+        const monthly = Math.max(0, Math.round(a * (b / 100) * 0.6 * c));
+        const yearly = monthly * 12;
+        const payback = monthly > 0 ? Math.max(0.4, Math.round((75000 / monthly) * 10) / 10) : 0;
+        document.getElementById('kpiMonth').textContent = fmt(monthly) + ' руб.';
+        document.getElementById('kpiYear').textContent = fmt(yearly) + ' руб.';
+        document.getElementById('kpiPayback').textContent = payback > 0 ? (payback + ' мес.') : 'После диагностики';
+      }
+      [sA, sB, sC].forEach(function(el) { el.addEventListener('input', recalc); });
+      recalc();
+
+      // Copy keyword helper
+      const copyBtn = document.getElementById('copyKwBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function() {
+          const kw = copyBtn.getAttribute('data-kw');
+          if (navigator.clipboard) navigator.clipboard.writeText(kw).catch(function() {});
+          const old = copyBtn.textContent;
+          copyBtn.textContent = 'Скопировано: ' + kw;
+          setTimeout(function() { copyBtn.textContent = old; }, 2200);
+        });
+      }
+    })();
+    
+  </script>
+</body>
+</html>

@@ -4,19 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Артём Григорян · KONTUR AI: внедрение ИИ в работу компании и ИИ-сервисы под задачу</title>
-  <meta name="description" content="Системное внедрение ИИ в бизнес-процессы и запуск ИИ-сервисов под задачу бизнеса от 2 недель: ассистент врача по медкартам, локальные LLM под 152-ФЗ, ИИ-директор, сквозная аналитика и решения под твою задачу." />
+  <meta name="description" content="Системное внедрение ИИ в бизнес-процессы и запуск рабочих ИИ-сервисов под задачу бизнеса от 2 недель: сквозная аналитика клиник, Щит 118н + 736 + 152-ФЗ, SEO и GEO под Алису, ассистент врача и локальные LLM." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Артём Григорян · KONTUR AI: внедрение ИИ в работу компании и ИИ-сервисы под задачу" />
-  <meta property="og:description" content="Руками внедряю ИИ в реальные процессы и собираю рабочие ИИ-сервисы под задачу с расчётом в рублях и контролем человека. Диагностика 45 000 руб. со 100% зачётом в запуск." />
-  <meta property="og:url" content="https://grigoryanart17-arch.github.io/kontur-ai/" />
-  <meta property="og:image" content="https://grigoryanart17-arch.github.io/kontur-ai/og-cover.png" />
+  <meta property="og:description" content="Руками внедряю ИИ в реальные процессы и собираю рабочие ИИ-сервисы под задачу с расчётом в рублях и контролем человека. Быстрый вход за 5 рабочих дней, запуск от 2 недель." />
+  <meta property="og:url" content="https://pipeline-ai.ru/" />
+  <meta property="og:image" content="https://pipeline-ai.ru/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://grigoryanart17-arch.github.io/kontur-ai/og-cover.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <meta name="twitter:image" content="https://pipeline-ai.ru/og-cover.png" />
+  <link rel="stylesheet" href="assets/fonts/local-fonts.css" />
   <style>
     :root {
       --bg: #060911;
@@ -34,7 +32,7 @@
       --cyan-glow: rgba(34, 211, 238, 0.25);
       --warn: #fbbf24;
       --danger: #fb7185;
-      --font-display: "Space Grotesk", "Inter", -apple-system, sans-serif;
+      --font-display: "Manrope", "Space Grotesk", "Inter", -apple-system, sans-serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -59,14 +57,14 @@
 
     header {
       position: sticky; top: 0; z-index: 80;
-      background: rgba(6, 9, 17, 0.78); backdrop-filter: blur(18px) saturate(140%);
+      background: rgba(6, 9, 17, 0.80); backdrop-filter: blur(18px) saturate(140%);
       border-bottom: 1px solid var(--border); transition: background 0.25s var(--ease), box-shadow 0.25s var(--ease);
     }
     header.scrolled { background: rgba(6, 9, 17, 0.94); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45); }
     .nav { display: flex; align-items: center; justify-content: space-between; min-height: 70px; padding: 10px 0; gap: 16px; }
     .logo {
       display: inline-flex; align-items: center; gap: 10px;
-      font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: -0.02em;
+      font-family: var(--font-display); font-weight: 800; font-size: 15.5px; letter-spacing: -0.02em;
       color: var(--text); text-decoration: none; white-space: nowrap;
     }
     .logo-mark {
@@ -75,8 +73,8 @@
       display: grid; place-items: center; color: #060911; font-family: var(--font-mono); font-size: 12px; font-weight: 800;
       box-shadow: 0 0 22px rgba(163, 230, 53, 0.35);
     }
-    .nav-links { display: flex; gap: 22px; font-size: 14px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; white-space: nowrap; transition: color 0.18s; position: relative; padding: 4px 0; }
+    .nav-links { display: flex; gap: 20px; font-size: 13.5px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; white-space: nowrap; transition: color 0.18s; position: relative; padding: 4px 0; }
     .nav-links a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--lime), var(--cyan)); transition: width 0.22s var(--ease); }
     .nav-links a:hover { color: var(--text); }
     .nav-links a:hover::after { width: 100%; }
@@ -87,120 +85,114 @@
       padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 14px;
       text-decoration: none; cursor: pointer; border: 1px solid transparent;
       transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s, border-color 0.22s;
-      position: relative; overflow: hidden;
+      position: relative; overflow: hidden; font-family: inherit;
     }
     .btn-lime {
       background: linear-gradient(135deg, #b6f542, var(--lime)); color: #060911;
       box-shadow: 0 6px 24px rgba(163, 230, 53, 0.24), inset 0 1px 0 rgba(255,255,255,0.45);
     }
-    .btn-lime::before {
-      content: ""; position: absolute; top: 0; left: -120%; width: 70%; height: 100%;
-      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent); transition: left 0.6s var(--ease);
-    }
     .btn-lime:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(163, 230, 53, 0.42); }
-    .btn-lime:hover::before { left: 140%; }
     .btn-ghost { background: rgba(255, 255, 255, 0.03); color: var(--text); border-color: rgba(255,255,255,0.16); }
     .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(34, 211, 238, 0.08); transform: translateY(-2px); }
 
-    section { padding: 80px 0; position: relative; scroll-margin-top: 76px; }
-    .hero { padding: 66px 0 64px; overflow: hidden; }
+    section { padding: 72px 0; position: relative; scroll-margin-top: 76px; }
+    .hero { padding: 56px 0 60px; overflow: hidden; }
     .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; }
-    .hero::before { width: 520px; height: 520px; top: -160px; right: -80px; background: radial-gradient(circle, rgba(34, 211, 238, 0.2), transparent 70%); animation: floatOrb 12s ease-in-out infinite alternate; }
-    .hero::after { width: 440px; height: 440px; bottom: -180px; left: -100px; background: radial-gradient(circle, rgba(163, 230, 53, 0.14), transparent 70%); animation: floatOrb 15s ease-in-out infinite alternate-reverse; }
-    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(28px, 24px) scale(1.08); } }
+    .hero::before { width: 520px; height: 520px; top: -160px; right: -80px; background: radial-gradient(circle, rgba(34, 211, 238, 0.2), transparent 70%); }
+    .hero::after { width: 440px; height: 440px; bottom: -180px; left: -100px; background: radial-gradient(circle, rgba(163, 230, 53, 0.14), transparent 70%); }
 
-    .hero-grid { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 42px; align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 38px; align-items: start; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 9px;
-      font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--lime); margin-bottom: 18px; padding: 6px 13px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--lime); margin-bottom: 16px; padding: 6px 13px; border-radius: 999px;
       background: rgba(163, 230, 53, 0.08); border: 1px solid rgba(163, 230, 53, 0.25);
     }
-    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); animation: pulseDot 2s infinite; }
-    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.35); } }
-    h1 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 50px); line-height: 1.07; letter-spacing: -0.03em; font-weight: 700; margin-bottom: 20px; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+    h1 { font-family: var(--font-display); font-size: clamp(29px, 3.8vw, 48px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; margin-bottom: 18px; }
     .grad-txt { background: linear-gradient(95deg, var(--lime) 0%, #6ee7b7 52%, var(--cyan) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    h2 { font-family: var(--font-display); font-size: clamp(25px, 3.1vw, 38px); line-height: 1.13; letter-spacing: -0.025em; font-weight: 700; margin-bottom: 14px; }
-    .hero-sub { font-size: 16.5px; color: var(--muted); margin-bottom: 26px; max-width: 590px; }
-    .hero-sub strong { color: var(--text); }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    .micro-trust { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+    h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 36px); line-height: 1.14; letter-spacing: -0.025em; font-weight: 800; margin-bottom: 14px; }
+    .hero-sub { font-size: 16px; color: var(--muted); margin-bottom: 24px; max-width: 590px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 18px; }
+    .micro-trust { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); }
     .micro-trust span { display: inline-flex; align-items: center; gap: 6px; }
     .micro-trust span::before { content: "✓"; color: var(--lime); font-weight: 900; }
 
-    .proof-ribbon { margin-top: 44px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    /* Wave-1 4 Flagship Solutions Panel on First Screen */
+    .wave1-panel {
+      background: linear-gradient(180deg, rgba(16, 24, 40, 0.96), rgba(9, 14, 25, 0.98));
+      border: 1px solid rgba(34, 211, 238, 0.30); border-radius: 22px; padding: 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+    }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; color: var(--muted); padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .live-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; background: rgba(163, 230, 53, 0.14); color: var(--lime); font-weight: 700; border: 1px solid rgba(163, 230, 53, 0.28); }
+    .wave1-list { display: grid; gap: 10px; }
+    .w1-item {
+      display: flex; flex-direction: column; gap: 4px; padding: 13px 15px; border-radius: 14px;
+      background: rgba(22, 34, 56, 0.72); border: 1px solid var(--border);
+      text-decoration: none; color: inherit; transition: .18s;
+    }
+    .w1-item:hover { border-color: var(--lime); transform: translateX(3px); background: rgba(22, 34, 56, 0.96); }
+    .w1-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .w1-title { font-family: var(--font-display); font-size: 15px; font-weight: 800; color: var(--text); }
+    .w1-price { font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--lime); }
+    .w1-desc { font-size: 12.8px; color: var(--muted); }
+    .w1-foot {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted);
+    }
+    .w1-foot a { color: var(--cyan); font-weight: 700; text-decoration: none; }
+    .w1-foot a:hover { text-decoration: underline; }
+
+    .proof-ribbon { margin-top: 38px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .proof-tile {
       background: linear-gradient(180deg, rgba(22, 34, 56, 0.72), rgba(11, 17, 32, 0.85));
-      border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
-      transition: border-color 0.22s, transform 0.22s var(--ease);
+      border: 1px solid var(--border); border-radius: 16px; padding: 17px 18px;
     }
-    .proof-tile:hover { border-color: rgba(34, 211, 238, 0.35); transform: translateY(-2px); }
-    .proof-num { font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 4px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-    .proof-num small { font-size: 12px; color: var(--lime); font-weight: 700; }
+    .proof-num { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 4px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .proof-num small { font-size: 11.5px; color: var(--lime); font-weight: 700; }
     .proof-tile p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-
-    .pipeline-panel {
-      background: linear-gradient(180deg, rgba(16, 24, 40, 0.96), rgba(9, 14, 25, 0.98));
-      border: 1px solid rgba(34, 211, 238, 0.3); border-radius: 22px; padding: 24px;
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(163, 230, 53, 0.08) inset;
-    }
-    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; color: var(--muted); padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-    .live-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; background: rgba(163, 230, 53, 0.14); color: var(--lime); font-weight: 700; border: 1px solid rgba(163, 230, 53, 0.28); }
-    .live-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); display: inline-block; animation: pulseDot 1.6s infinite; }
-    .run-sim-btn { background: rgba(34, 211, 238, 0.12); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 999px; padding: 4px 11px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.18s; }
-    .run-sim-btn:hover { background: var(--cyan); color: #060911; }
-    .pipe-nodes { display: grid; gap: 8px; }
-    .pipe-node { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 13px; background: rgba(22, 34, 56, 0.72); border: 1px solid var(--border); cursor: pointer; transition: transform 0.2s var(--ease), border-color 0.2s, background 0.2s, box-shadow 0.2s; }
-    .pipe-node:hover { border-color: rgba(34, 211, 238, 0.5); transform: translateX(3px); }
-    .pipe-node.active { border-color: var(--cyan); background: linear-gradient(90deg, rgba(34, 211, 238, 0.14), rgba(163, 230, 53, 0.06)); box-shadow: 0 0 24px rgba(34, 211, 238, 0.14); }
-    .pipe-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .pipe-idx { width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0; display: grid; place-items: center; font-family: var(--font-mono); font-size: 11px; font-weight: 800; background: rgba(255,255,255,0.06); color: var(--muted); transition: 0.2s; }
-    .pipe-node.active .pipe-idx { background: var(--lime); color: #060911; }
-    .pipe-node-title { font-size: 13.5px; font-weight: 700; }
-    .pipe-node-tag { font-family: var(--font-mono); font-size: 11px; color: var(--cyan); white-space: nowrap; }
-    .pipe-detail { margin-top: 14px; padding: 15px 16px; border-radius: 13px; background: #070b13; border: 1px solid rgba(163, 230, 53, 0.3); font-size: 13px; color: var(--muted); }
-    .pipe-detail strong { color: var(--lime); display: block; margin-bottom: 4px; font-family: var(--font-mono); font-size: 12px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; position: relative; overflow: hidden; transition: transform 0.26s var(--ease), border-color 0.26s, box-shadow 0.26s; }
-    .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.11), transparent 60%); }
-    .card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.2); box-shadow: 0 20px 48px rgba(0,0,0,0.42); }
-    .card:hover::before { opacity: 1; }
-    .card.accent { border-color: var(--border-hi); background: linear-gradient(180deg, rgba(163,230,53,0.08), rgba(15,23,38,0.92)); box-shadow: 0 18px 46px rgba(163, 230, 53, 0.08); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; position: relative; overflow: hidden; transition: transform 0.22s var(--ease), border-color 0.22s; display: flex; flex-direction: column; }
+    .card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.2); }
+    .card.accent { border-color: var(--border-hi); background: linear-gradient(180deg, rgba(163,230,53,0.08), rgba(15,23,38,0.92)); }
     .card.cyan-accent { border-color: rgba(34, 211, 238, 0.38); background: linear-gradient(180deg, rgba(34,211,238,0.07), rgba(15,23,38,0.92)); }
-    .card-icon { width: 42px; height: 42px; border-radius: 12px; margin-bottom: 14px; display: grid; place-items: center; background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.22); color: var(--cyan); }
-    .card.accent .card-icon { background: rgba(163, 230, 53, 0.14); border-color: rgba(163, 230, 53, 0.3); color: var(--lime); }
-    .badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; background: rgba(34, 211, 238, 0.14); color: var(--cyan); margin-bottom: 12px; }
+    .badge { display: inline-block; align-self: flex-start; padding: 4px 11px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; background: rgba(34, 211, 238, 0.14); color: var(--cyan); margin-bottom: 12px; }
     .badge.lime { background: rgba(163, 230, 53, 0.15); color: var(--lime); }
     .badge.warn { background: rgba(251, 191, 36, 0.15); color: var(--warn); }
-    .card h3 { font-family: var(--font-display); font-size: 18.5px; margin-bottom: 10px; line-height: 1.25; }
+    .card h3 { font-family: var(--font-display); font-size: 18px; margin-bottom: 10px; line-height: 1.25; }
     .card p, .card li { font-size: 14px; color: var(--muted); }
     .card ul { padding-left: 18px; display: grid; gap: 7px; }
+    .card-link { margin-top: auto; padding-top: 14px; font-size: 13px; font-weight: 700; color: var(--cyan); text-decoration: none; }
+    .card-link:hover { color: var(--lime); }
 
     .note-strip {
       margin-top: 20px; padding: 16px 20px; border-radius: 16px;
       background: rgba(34, 211, 238, 0.05); border: 1px solid rgba(34, 211, 238, 0.22);
       font-size: 13.5px; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
     }
     .note-strip strong { color: var(--text); }
 
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 20px; }
-    .tab-btn { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--muted); font-size: 13.5px; font-weight: 700; cursor: pointer; transition: all 0.2s var(--ease); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 18px; }
+    .tab-btn { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--muted); font-size: 13.5px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; }
     .tab-btn:hover { border-color: rgba(255,255,255,0.28); color: var(--text); }
-    .tab-btn.active { background: var(--lime); color: #060911; border-color: var(--lime); box-shadow: 0 6px 20px rgba(163, 230, 53, 0.3); }
-    .scen-card-anim { animation: fadeSwap 0.32s var(--ease); }
-    @keyframes fadeSwap { from { opacity: 0.4; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-btn.active { background: var(--lime); color: #060911; border-color: var(--lime); }
 
-    .calc-wrap { background: linear-gradient(160deg, rgba(16, 24, 40, 0.95), rgba(10, 15, 27, 0.98)); border: 1px solid rgba(34, 211, 238, 0.28); border-radius: 26px; padding: 36px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5); }
+    .calc-wrap { background: linear-gradient(160deg, rgba(16, 24, 40, 0.95), rgba(10, 15, 27, 0.98)); border: 1px solid rgba(34, 211, 238, 0.28); border-radius: 26px; padding: 34px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5); }
     .calc-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 20px 0 24px; }
     .field label { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 7px; font-weight: 500; }
     .field label b { color: var(--lime); font-family: var(--font-mono); }
-    .field input { width: 100%; background: #070b13; color: var(--text); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 12px 14px; font-size: 14px; font-family: var(--font-sans); transition: border-color 0.2s, box-shadow 0.2s; }
-    .field input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16); }
+    .field input, .field select, .field textarea {
+      width: 100%; background: #070b13; color: var(--text); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 12px 14px; font-size: 14px; font-family: var(--font-sans); transition: border-color 0.2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--cyan); }
     .field input[type="range"] { padding: 4px 0; border: none; background: transparent; accent-color: var(--lime); cursor: pointer; margin-top: 6px; }
-    .kpi-val { font-family: var(--font-mono); font-size: 26px; font-weight: 800; color: var(--lime); margin-bottom: 4px; }
+    .kpi-val { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: var(--lime); margin-bottom: 4px; }
     .kpi-val.cyan { color: var(--cyan); }
 
     .roi-bars { margin-top: 20px; padding: 18px 20px; border-radius: 16px; background: #070b13; border: 1px solid var(--border); display: grid; gap: 12px; }
@@ -210,68 +202,60 @@
     .bar-fill.old { background: linear-gradient(90deg, #fb7185, #fbbf24); }
     .bar-fill.sav { background: linear-gradient(90deg, var(--cyan), var(--lime)); }
 
-    .vc-strip {
-      margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
-    }
+    .vc-strip { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .vc-link-card {
       display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
       padding: 20px 22px; border-radius: 18px; text-decoration: none;
-      background: rgba(15, 23, 38, 0.85); border: 1px solid var(--border);
-      transition: border-color 0.22s, transform 0.22s var(--ease);
+      background: rgba(15, 23, 38, 0.85); border: 1px solid var(--border); transition: .22s;
     }
     .vc-link-card:hover { border-color: var(--lime); transform: translateY(-3px); }
     .vc-link-card .vc-tag { font-family: var(--font-mono); font-size: 11px; color: var(--lime); text-transform: uppercase; letter-spacing: 0.06em; }
-    .vc-link-card h4 { font-family: var(--font-display); font-size: 16px; color: var(--text); line-height: 1.3; }
+    .vc-link-card h4 { font-family: var(--font-display); font-size: 15.5px; color: var(--text); line-height: 1.3; }
     .vc-link-card span { font-size: 13px; color: var(--cyan); font-weight: 600; }
 
-    .anchor-strip { margin-top: 22px; padding: 18px 22px; border-radius: 16px; background: rgba(163, 230, 53, 0.06); border: 1px dashed rgba(163, 230, 53, 0.35); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 13.5px; color: var(--muted); }
-    .anchor-strip strong { color: var(--text); }
-
-    .faq-item { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); margin-bottom: 10px; overflow: hidden; transition: border-color 0.2s; }
+    .faq-item { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); margin-bottom: 10px; overflow: hidden; }
     .faq-item.open { border-color: rgba(34, 211, 238, 0.35); }
-    .faq-q { width: 100%; text-align: left; background: none; border: none; color: var(--text); padding: 19px 22px; font-size: 15.5px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .faq-q span { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: rgba(255,255,255,0.06); color: var(--lime); font-family: var(--font-mono); transition: transform 0.28s var(--ease); }
+    .faq-q { width: 100%; text-align: left; background: none; border: none; color: var(--text); padding: 18px 22px; font-size: 15.5px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: inherit; }
+    .faq-q span { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: rgba(255,255,255,0.06); color: var(--lime); font-family: var(--font-mono); transition: transform 0.25s; }
     .faq-item.open .faq-q span { transform: rotate(45deg); background: rgba(163,230,53,0.16); }
-    .faq-a-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.32s var(--ease); }
+    .faq-a-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s var(--ease); }
     .faq-item.open .faq-a-wrap { grid-template-rows: 1fr; }
     .faq-a { overflow: hidden; padding: 0 22px; font-size: 14px; color: var(--muted); }
-    .faq-item.open .faq-a { padding-bottom: 20px; }
+    .faq-item.open .faq-a { padding-bottom: 18px; }
 
-    .contact-box { background: linear-gradient(135deg, rgba(163, 230, 53, 0.1), rgba(34, 211, 238, 0.08), rgba(15, 23, 38, 0.95)); border: 1px solid rgba(163, 230, 53, 0.34); border-radius: 26px; padding: 38px; box-shadow: 0 26px 64px rgba(0,0,0,0.5); }
-    .step-list { display: grid; gap: 10px; }
-    .step-pill { padding: 14px 16px; border-radius: 14px; background: rgba(7, 11, 19, 0.72); border: 1px solid var(--border); font-size: 14px; color: var(--muted); }
-    .step-pill strong { color: var(--text); display: block; margin-bottom: 3px; }
+    .contact-box {
+      background: linear-gradient(135deg, rgba(163, 230, 53, 0.08), rgba(34, 211, 238, 0.07), rgba(15, 23, 38, 0.96));
+      border: 1px solid rgba(163, 230, 53, 0.34); border-radius: 26px; padding: 36px;
+      box-shadow: 0 26px 64px rgba(0,0,0,0.5);
+    }
+    .lead-form { display: grid; gap: 12px; }
+    .consent-lbl { display: flex; align-items: flex-start; gap: 9px; font-size: 12.2px; color: var(--muted); cursor: pointer; line-height: 1.45; }
+    .consent-lbl input { accent-color: var(--lime); margin-top: 3px; flex-shrink: 0; }
+    .consent-lbl a { color: var(--cyan); text-decoration: underline; }
+    .form-status {
+      display: none; padding: 12px 14px; border-radius: 12px;
+      background: rgba(163, 230, 53, 0.10); border: 1px solid rgba(163, 230, 53, 0.36);
+      font-size: 13px; color: #e2f8c6;
+    }
+    .form-status a { color: var(--lime); text-decoration: underline; font-weight: 700; }
 
-    .float-cta { position: fixed; right: 22px; bottom: 22px; z-index: 75; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; border-radius: 999px; background: rgba(11, 17, 32, 0.92); backdrop-filter: blur(14px); border: 1px solid rgba(163, 230, 53, 0.42); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6); transform: translateY(120%); opacity: 0; pointer-events: none; transition: transform 0.36s var(--ease), opacity 0.3s; }
+    .float-cta { position: fixed; right: 22px; bottom: 22px; z-index: 75; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; border-radius: 999px; background: rgba(11, 17, 32, 0.92); backdrop-filter: blur(14px); border: 1px solid rgba(163, 230, 53, 0.42); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6); transform: translateY(120%); opacity: 0; pointer-events: none; transition: transform 0.35s var(--ease), opacity 0.3s; }
     .float-cta.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
     .float-cta span { font-size: 13px; color: var(--text); font-weight: 600; white-space: nowrap; }
     .float-cta .btn { padding: 9px 16px; font-size: 13px; }
 
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-
-    footer { border-top: 1px solid var(--border); padding: 36px 0; font-size: 13px; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); padding: 34px 0; font-size: 13px; color: var(--muted); }
     .foot-flex { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
     footer a { color: var(--cyan); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .nav-links, .nav-cta-prefix { display: none; }
-      .logo { font-size: 14px; gap: 8px; }
-      .logo-mark { width: 28px; height: 28px; font-size: 11px; }
-      .nav .btn { padding: 8px 13px; font-size: 12px; }
-      .eyebrow { font-size: 10.5px; letter-spacing: 0.04em; }
-      .pipe-node { flex-wrap: wrap; gap: 6px; }
       .hero-grid, .grid-2, .grid-3, .grid-4, .calc-inputs, .proof-ribbon, .vc-strip { grid-template-columns: 1fr; }
       .bar-row { grid-template-columns: 1fr; gap: 6px; }
-      section { padding: 54px 0; }
+      section { padding: 50px 0; }
       .calc-wrap, .contact-box { padding: 22px; }
       .float-cta { left: 16px; right: 16px; bottom: 14px; justify-content: space-between; }
-      .float-cta span { font-size: 12px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .hero::before, .hero::after, .eyebrow::before, .live-pill i { animation: none; }
     }
   </style>
 </head>
@@ -279,15 +263,15 @@
   <div id="scrollProg"></div>
   <header id="topHeader">
     <div class="container nav">
-      <a href="#" class="logo"><span class="logo-mark">K/AI</span> Артём Григорян · KONTUR AI</a>
+      <a href="index.html" class="logo"><span class="logo-mark">K/AI</span> Артём Григорян · KONTUR AI</a>
       <nav class="nav-links">
+        <a href="clinics.html">Клиникам</a>
+        <a href="benchmark.html">Индекс 4 356 клиник</a>
+        <a href="products.html">Каталог решений</a>
         <a href="artem.html">Об авторе</a>
-        <a href="products.html">Каталог 21</a>
-        <a href="#practice">Практика</a>
-        <a href="#roi">Калькулятор</a>
-        <a href="#pricing">Формат работы</a>
+        <a href="#pricing">Этапы и цены</a>
       </nav>
-      <a href="https://t.me/papochkaaaaa" target="_blank" rel="noopener" class="btn btn-lime"><span class="nav-cta-prefix">Написать </span>@papochkaaaaa</a>
+      <a href="#contact" class="btn btn-lime"><span class="nav-cta-prefix">Оставить </span>заявку</a>
     </div>
   </header>
 
@@ -295,157 +279,205 @@
     <div class="container">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow">Системное внедрение ИИ · Сервисы под задачу · 152-ФЗ</div>
-          <h1>Внедряю ИИ в работу компании и делаю ИИ-сервисы под задачу <span class="grad-txt">от 2 недель</span></h1>
-          <p class="hero-sub">Без шаблонных коробок и сказок про бизнес без людей. Разбираю твой реальный процесс и собираю рабочую систему под конкретную задачу: от ассистента врача по заполнению медкарт и закрытой локальной LLM до ИИ-директора, сквозной аналитики и самостоятельных ИИ-сервисов для компаний, клиник и частных мастеров.</p>
+          <div class="eyebrow">Внедрение ИИ в процессы · 152-ФЗ и 420-ФЗ · Серверы РФ</div>
+          <h1>Внедряю ИИ в работу компании и собираю рабочие ИИ-сервисы <span class="grad-txt">от 2 недель</span></h1>
+          <p class="hero-sub">Без шаблонных коробок и сказок про бизнес без людей. Разбираю твой реальный процесс, снимаю юридические риски 118н, 736 и 152-ФЗ, запускаю сквозную аналитику, ассистентов для врачей и локальные LLM с честным расчётом окупаемости в рублях.</p>
           <div class="hero-ctas">
-            <a href="https://t.me/papochkaaaaa" target="_blank" rel="noopener" class="btn btn-lime">Обсудить задачу в @papochkaaaaa</a>
-            <a href="#roi" class="btn btn-ghost">Калькулятор окупаемости</a>
+            <a href="#contact" class="btn btn-lime">Разобрать задачу и получить план</a>
+            <a href="benchmark.html" class="btn btn-ghost">Индекс 4 356 клиник (2 мин.)</a>
+            <a href="clinics.html" class="btn btn-ghost">Ветка для клиник</a>
           </div>
           <div class="micro-trust">
-            <span>В прошлом директор по маркетингу и коммерческий директор, по базе юрист</span>
-            <span>Диагностика 45 000 руб. до 5 рабочих дней со 100% зачётом в запуск</span>
-            <span>Честный фильтр: сразу скажу, где ИИ не нужен и хватит правила в CRM</span>
+            <span>Быстрый вход до 5 рабочих дней: прототип 45 000 руб. или Щит 55 000 руб.</span>
+            <span>Запуск системы от 2 недель (от 190 000 руб.)</span>
+            <span>Полный контроль человеком (HITL) и локальные серверы РФ</span>
           </div>
         </div>
 
-        <div class="pipeline-panel" id="pipelinePanel">
+        <div class="wave1-panel">
           <div class="panel-head">
-            <span>АРХИТЕКТУРА ПРОЦЕССНОГО КОНТУРА · КЛИКНИ УЗЕЛ</span>
-            <div style="display:flex; gap:8px; align-items:center;">
-              <button type="button" class="run-sim-btn" id="runPipeBtn">▶ Прогнать контур</button>
-              <span class="live-pill"><i></i> HITL ACTIVE</span>
-            </div>
+            <span>4 ФЛАГМАНСКИХ РЕШЕНИЯ ВОЛНЫ 1</span>
+            <span class="live-pill">152-ФЗ READY</span>
           </div>
-          <div class="pipe-nodes">
-            <div class="pipe-node active" data-step="0">
-              <div class="pipe-left"><span class="pipe-idx">01</span><span class="pipe-node-title">Твои базы, CRM, МИС и регламенты</span></div>
-              <span class="pipe-node-tag">Живые данные</span>
-            </div>
-            <div class="pipe-node" data-step="1">
-              <div class="pipe-left"><span class="pipe-idx">02</span><span class="pipe-node-title">ИИ-ядро строго под твой процесс</span></div>
-              <span class="pipe-node-tag">Сборка с нуля</span>
-            </div>
-            <div class="pipe-node" data-step="2">
-              <div class="pipe-left"><span class="pipe-idx">03</span><span class="pipe-node-title">Локальная LLM на твоём сервере</span></div>
-              <span class="pipe-node-tag">152-ФЗ и NDA</span>
-            </div>
-            <div class="pipe-node" data-step="3">
-              <div class="pipe-left"><span class="pipe-idx">04</span><span class="pipe-node-title">Второй пилот (Human-in-the-Loop)</span></div>
-              <span class="pipe-node-tag">Контроль 1 клик</span>
-            </div>
-            <div class="pipe-node" data-step="4">
-              <div class="pipe-left"><span class="pipe-idx">05</span><span class="pipe-node-title">Управленческий слой и экономика</span></div>
-              <span class="pipe-node-tag">P&amp;L контроль ✓</span>
-            </div>
+          <div class="wave1-list">
+            <a class="w1-item" href="pages/clinic-analytics-a.html">
+              <div class="w1-top">
+                <span class="w1-title">1. Сквозная аналитика клиник до МИС</span>
+                <span class="w1-price">от 190 000 руб.</span>
+              </div>
+              <span class="w1-desc">Выручка, кресла, врачи, реклама и потери заявок в одном живом экране собственника.</span>
+            </a>
+            <a class="w1-item" href="pages/med-site-compliance-shield-a.html">
+              <div class="w1-top">
+                <span class="w1-title">2. Щит сайта: 118н + ПП № 736 + 152-ФЗ</span>
+                <span class="w1-price">55 000 руб.</span>
+              </div>
+              <span class="w1-desc">Закрытие штрафов 420-ФЗ, локальные шрифты РФ, версия для слабовидящих и GEO за 5 дней.</span>
+            </a>
+            <a class="w1-item" href="pages/seo-geo-auditor-v2-a.html">
+              <div class="w1-top">
+                <span class="w1-title">3. SEO и GEO-система под Алису и поиск</span>
+                <span class="w1-price">от 55 000 руб.</span>
+              </div>
+              <span class="w1-desc">Техническая разметка MedicalClinic, llms.txt и бесплатный спрос из нейропоиска РФ.</span>
+            </a>
+            <a class="w1-item" href="pages/doctor-assistant-152fz-a.html">
+              <div class="w1-top">
+                <span class="w1-title">4. Рабочий прототип ИИ-процесса под 152-ФЗ</span>
+                <span class="w1-price">45 000 руб.</span>
+              </div>
+              <span class="w1-desc">Ассистент врача по медкартам, локальная LLM или ИИ-директор на 20 твоих реальных данных.</span>
+            </a>
           </div>
-          <div class="pipe-detail" id="pipeDetail">
-            <strong>01 / ТВОИ БАЗЫ, CRM, МИС И РЕГЛАМЕНТЫ · 0.3s</strong>
-            Подключаемся к реальным документам, МИС, Битрикс24, amoCRM, почте или мессенджерам, не ломая привычный ритм команды.
+          <div class="w1-foot">
+            <span>Также в каталоге: AI-голос (П3), Яндекс Карты и ПроДокторов (П2А), 1С и юристы</span>
+            <a href="products.html">Открыть каталог (21)</a>
           </div>
         </div>
       </div>
 
-      <div class="proof-ribbon reveal">
+      <div class="proof-ribbon">
         <div class="proof-tile">
-          <div class="proof-num">Без потолка <small>под любую задачу</small></div>
-          <p>Не ограничен закрытым списком шаблонов: внедряю сложные контуры и собираю отдельные ИИ-продукты с нуля</p>
+          <div class="proof-num">4 356 <small>клиник РФ</small></div>
+          <p>Живое исследование финансовой отчётности (388.6 млрд руб.) и 1 899 сайтов в бесплатном индексе</p>
         </div>
         <div class="proof-tile">
-          <div class="proof-num">45 000 руб. <small>100% в зачёт</small></div>
-          <p>Диагностика процессов на живых данных до 5 рабочих дней (против 180 000 руб. у крупных интеграторов)</p>
+          <div class="proof-num">45 000 руб. <small>100% зачёт</small></div>
+          <p>Рабочий прототип на 20 твоих реальных данных до 5 рабочих дней до крупных вложений</p>
         </div>
         <div class="proof-tile">
-          <div class="proof-num">от 2 недель <small>до рабочего контура</small></div>
-          <p>Короткий инженерный запуск со стресс-тестом на 20 реальных и спорных кейсах до выхода в боевой режим</p>
+          <div class="proof-num">от 2 недель <small>до запуска</small></div>
+          <p>Инженерный контур под ключ со стресс-тестом на спорных кейсах и контролем человеком</p>
         </div>
         <div class="proof-tile">
-          <div class="proof-num">152-ФЗ <small>от +150 000 руб.</small></div>
-          <p>Опция закрытого контура на локальной LLM прямо на твоём сервере под медтайну, коммерческую тайну и NDA</p>
+          <div class="proof-num">118н + 152-ФЗ <small>сервер РФ</small></div>
+          <p>Закрываем требования Минздрава № 118н, ПП № 736 и штрафы 420-ФЗ без зарубежных утечек</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="practice" class="reveal">
+  <section id="practice">
     <div class="container">
-      <div class="eyebrow">01 · Глубина практики, а не закрытый каталог</div>
-      <h2>Примеры сложных систем из моей практики, чтобы ты видел инженерный уровень</h2>
-      <p style="color: var(--muted); max-width: 790px;">Я не привязан к набору из двух или трёх типовых продуктов. Ниже показана лишь часть прошлых решений, чтобы было понятно, с какими задачами я работаю руками. Если у тебя нестандартный процесс или идея отдельного ИИ-продукта, мы проектируем и собираем его под твою экономику.</p>
+      <div class="eyebrow">01 · Глубина практики и открытая архитектура</div>
+      <h2>Примеры сложных систем из практики, чтобы ты видел реальный инженерный уровень</h2>
+      <p style="color: var(--muted); max-width: 790px;">Я не ограничен списком из двух типовых скриптов. Ниже часть рабочих систем, которые уже собраны руками. Если у тебя нестандартный процесс или идея отдельного ИИ-сервиса для компании или частной практики, мы проектируем его строго под твою экономику.</p>
       <div class="grid-3" style="margin-top: 24px;">
         <div class="card accent">
           <span class="badge lime">Флагман · Медицина и HITL</span>
           <h3>Ассистент врача по заполнению медицинских карточек</h3>
-          <p>Запись и расшифровка приёма, извлечение клинических данных по стандарту и сборка готового черновика протокола в МИС. Врач не тратит вечера на переписывание карт, а проверяет и утверждает текст в один клик.</p>
+          <p>Расшифровка приёма, извлечение клинических данных по стандарту и сборка готового черновика протокола в МИС. Врач проверяет и утверждает документ в один клик, не тратя вечера на печать.</p>
+          <a class="card-link" href="pages/doctor-assistant-152fz-a.html">Смотреть архитектуру</a>
         </div>
         <div class="card cyan-accent">
           <span class="badge">Приватность · 152-ФЗ и NDA</span>
           <h3>Локальная LLM прямо на сервере компании</h3>
-          <p>Закрытый контур для клиник, юридических команд и бизнеса с чувствительными базами. Медкарты, договоры и финансы остаются внутри твоего периметра и не зависят от зарубежных блокировок.</p>
+          <p>Закрытый контур для клиник, юридических команд и бизнеса с чувствительными базами. Медкарты, договоры и финансы остаются внутри твоего периметра в РФ без зарубежных облаков.</p>
+          <a class="card-link" href="pages/corporate-ai-portal-152fz-a.html">Смотреть решение</a>
         </div>
         <div class="card">
-          <span class="badge lime">Управление · Стратегия и цифры</span>
-          <h3>ИИ-директор по маркетингу и продажам</h3>
-          <p>Работает с живым контекстом компании, разбирает показатели недели, версионирует редакции и превращает хаос в чатах в понятный следующий шаг с ответственным, сроком и критерием проверки.</p>
+          <span class="badge lime">Управление · Сквозная аналитика</span>
+          <h3>Сквозная аналитика клиник и ИИ-директор</h3>
+          <p>Объединяем МИС, CRM, коллтрекинг и рекламу в один управленческий слой: видишь чистую маржу по врачам, креслам и каналам и фиксируешь следующий шаг недели с ответственным.</p>
+          <a class="card-link" href="clinics.html">Перейти в раздел клиник</a>
         </div>
         <div class="card">
-          <span class="badge">Документы · Право и контроль</span>
-          <h3>ИИ-юрист и контуры работы с документами</h3>
-          <p>Ведение отдельных дел, отбор и проверка файлов, правка формулировок по заданным правилам, предпросмотр и экспорт чистых версий Word с сохранением всей истории правок.</p>
+          <span class="badge warn">Закон 2025 и 2026 · Клиники</span>
+          <h3>Щит 118н + ПП № 736 + 152-ФЗ + GEO</h3>
+          <p>Устраняем Google Fonts, зарубежные скрипты, пробелы по Приказу № 118н и Постановлению № 736, настраиваем согласия 420-ФЗ и разметку под Алису за 5 рабочих дней.</p>
+          <a class="card-link" href="pages/med-site-compliance-shield-a.html">Открыть состав Щита</a>
         </div>
         <div class="card">
-          <span class="badge">Данные и рост · Сквозной контур</span>
-          <h3>Сквозная аналитика, SEO/GEO и контент-системы</h3>
-          <p>Объединяем CRM, МИС, рекламу и поисковую видимость в живые управленческие кабинеты, плюс настраиваем управляемые редакции и разбор обращений там, где это реально возвращает маржу.</p>
+          <span class="badge">Голос и заявки · П3 и П2А</span>
+          <h3>AI-голос за 30 сек. и локальный поток с Карт</h3>
+          <p>Автоперезвон по пропущенным заявкам с соблюдением тихих часов ФЗ-38, плюс белая система привлечения пациентов с Яндекс Карт, 2ГИС и ПроДокторов в каталоге решений.</p>
+          <a class="card-link" href="pages/voice-copilot-rpa-a.html">Смотреть AI-голос</a>
         </div>
         <div class="card accent">
-          <span class="badge lime">Без ограничений · Под твою задачу</span>
-          <h3>Отдельные ИИ-сервисы и автоматизация с нуля</h3>
-          <p>Нужен собственный SaaS, сложный агентный контур, интеграция с редкой базой или компактный рабочий инструмент для небольшой команды и частного мастера? Спроектирую и соберу с нуля под твои цифры.</p>
+          <span class="badge lime">Без потолка · Под твою задачу</span>
+          <h3>Рабочие ИИ-сервисы и документы под ключ</h3>
+          <p>Сверка УПД в 1С, проверка договоров в Word, разбор тендеров 44-ФЗ или самостоятельный цифровой сервис под специфику твоего бизнеса с полной передачей кода и прав.</p>
+          <a class="card-link" href="products.html">Смотреть все 21 решение</a>
         </div>
       </div>
       <div class="note-strip">
-        <strong>Если честно, про базовые вещи:</strong> при необходимости мы тоже подключаем автоответы на сайте, разбор звонков и переписок или рутинную сортировку заявок в CRM. Но это лишь рядовые кирпичики внутри большого процесса, а не потолок того, что можно собрать для твоего бизнеса.
+        <span><strong>Хочешь сначала проверить цифры своей клиники бесплатно?</strong> Пройди 2-минутный интерактивный индекс на реальных данных 4 356 клиник РФ и запроси бесплатный 2-страничный PDF-аудит.</span>
+        <a href="benchmark.html" class="btn btn-lime" style="padding:10px 18px;font-size:13px;">Открыть Индекс клиник</a>
       </div>
     </div>
   </section>
 
-  <section id="scenarios" class="reveal" style="padding-top: 20px;">
+  <section id="pricing" style="padding-top: 24px;">
     <div class="container">
-      <div class="eyebrow">02 · Как меняется работа команды</div>
-      <h2>Запускаем рабочий контур от 2 недель без ломки привычных процессов</h2>
-      <div class="tabs" id="scenTabs">
-        <button class="tab-btn active" data-scen="med">Ассистент врача и протоколы (HITL)</button>
-        <button class="tab-btn" data-scen="local">Локальная LLM и 152-ФЗ</button>
-        <button class="tab-btn" data-scen="director">ИИ-директор и сквозная аналитика</button>
-        <button class="tab-btn" data-scen="custom">ИИ-сервис и документы</button>
-      </div>
-      <div class="grid-2" id="scenBody">
+      <div class="eyebrow">02 · Единая 4-шаговая лестница работы</div>
+      <h2>Понятный вход без кота в мешке: от бесплатной проверки за 2 минуты до боевого контура</h2>
+      <div class="grid-4" style="margin-top: 24px;">
         <div class="card">
-          <span class="badge warn">БЫЛО (Точка А)</span>
-          <h3 id="scBeforeTitle">Ключевые специалисты тратят по до 2 часов в день на карточки, протоколы и ручной ввод</h3>
-          <p id="scBeforeText">Врачи, юристы и сильные эксперты выгорают от переписывания итогов приёма или встречи в МИС и CRM. Приём задерживается, часть деталей теряется, а самый дорогой ресурс компании уходит на механическую печать.</p>
+          <span class="badge">Шаг 1 · 2 минуты</span>
+          <h3>Бесплатный индекс клиники</h3>
+          <div class="kpi-val cyan">0 руб.</div>
+          <p style="margin-bottom: 12px;"><em>Бесплатный микроразбор</em></p>
+          <ul>
+            <li>Сравнение маржи с медианой города среди 4 356 клиник</li>
+            <li>Индекс готовности сайта к 118н, 736 и Алисе</li>
+            <li>Запрос 2-страничного PDF-аудита по домену</li>
+          </ul>
+          <a class="card-link" href="benchmark.html">Пройти за 2 минуты</a>
         </div>
+
+        <div class="card">
+          <span class="badge lime">Шаг 2 · до 5 раб. дн.</span>
+          <h3>Быстрый вход</h3>
+          <div class="kpi-val">45 000 / 55 000 руб.</div>
+          <p style="margin-bottom: 12px;"><em>Прототип (100% зачёт) или Щит</em></p>
+          <ul>
+            <li><strong>45 000 руб.</strong> Рабочий прототип на 20 твоих реальных данных</li>
+            <li><strong>55 000 руб.</strong> Щит 118н + 736 + 152-ФЗ + GEO для клиник</li>
+            <li>Честный фильтр, где хватит правки CRM</li>
+          </ul>
+          <a class="card-link" href="#contact">Выбрать быстрый вход</a>
+        </div>
+
         <div class="card accent">
-          <span class="badge lime">СТАЛО от 2 недель (Точка Б)</span>
-          <h3 id="scAfterTitle">Готовый структурированный черновик по стандарту и утверждение человеком в один клик</h3>
-          <p id="scAfterText">Ассистент расшифровывает встречу или приём, раскладывает факты по нужным полям и собирает чистый черновик протокола или документа. Специалист быстро проверяет смысл, при необходимости правит деталь и утверждает в работу.</p>
+          <span class="badge lime">Шаг 3 · от 2 недель</span>
+          <h3>Запуск системы</h3>
+          <div class="kpi-val">от 190 000 руб.</div>
+          <p style="margin-bottom: 12px;"><em>Под ключ с гарантией 14 дней</em></p>
+          <ul>
+            <li>Боевая сборка под твои МИС, CRM, 1С и процессы</li>
+            <li>Стресс-тест на 20 реальных и спорных кейсах</li>
+            <li>Контроль человеком (HITL) и передача всех прав</li>
+          </ul>
+          <a class="card-link" href="#contact">Запросить расчёт</a>
+        </div>
+
+        <div class="card">
+          <span class="badge">Шаг 4 · Ежемесячно</span>
+          <h3>Сопровождение</h3>
+          <div class="kpi-val cyan">от 15 000 руб./м</div>
+          <p style="margin-bottom: 12px;"><em>Полная поддержка от 45 000 руб./м</em></p>
+          <ul>
+            <li>Мониторинг и обновления законов: 15 000 руб. в мес.</li>
+            <li>Полная поддержка и развитие системы: от 45 000 руб. в мес.</li>
+            <li>Прямые оплаты серверов РФ и API без накруток</li>
+          </ul>
+          <a class="card-link" href="artem.html#ladder">Подробно о тарифах</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="roi" class="reveal">
+  <section id="roi">
     <div class="container">
       <div class="calc-wrap">
         <div class="eyebrow">03 · Честный калькулятор окупаемости</div>
-        <h2>Проверь экономику запуска с учётом налогов ФОТ и сопровождения 55 000 руб. в мес.</h2>
-        <p style="color: var(--muted); font-size: 14px;">В модели заложены налоги на ФОТ (коэффициент 1.4), ориентир прямых расходов на API и серверы (8 000 руб. в мес., ты платишь напрямую провайдерам), ежемесячное сопровождение (55 000 руб. в мес.) и доля снятой рутины 35%, 55% или 75%.</p>
+        <h2>Проверь экономику запуска с учётом налогов ФОТ и поддержки от 45 000 руб. в мес.</h2>
+        <p style="color: var(--muted); font-size: 14px;">В модели заложены налоги на ФОТ (коэффициент 1.4), ориентир прямых расходов на сервер РФ и API (8 000 руб. в мес., ты платишь напрямую провайдерам), полная поддержка системы (45 000 руб. в мес.) и доля снятой рутины 35%, 55% или 75%.</p>
 
         <div class="tabs" id="roiScenTabs" style="margin-bottom: 12px;">
-          <button class="tab-btn" data-rate="0.35">Консервативный (35%)</button>
-          <button class="tab-btn active" data-rate="0.55">Базовый (55%)</button>
-          <button class="tab-btn" data-rate="0.75">Оптимистичный (75%)</button>
+          <button class="tab-btn" type="button" data-rate="0.35">Консервативный (35%)</button>
+          <button class="tab-btn active" type="button" data-rate="0.55">Базовый (55%)</button>
+          <button class="tab-btn" type="button" data-rate="0.75">Оптимистичный (75%)</button>
         </div>
 
         <div class="calc-inputs">
@@ -472,11 +504,11 @@
             <p>Высвобождаемый ресурс ФОТ в месяц (с коэффициентом 1.4)</p>
           </div>
           <div class="card">
-            <div class="kpi-val cyan" id="oNet">75 600 руб.</div>
-            <p>Чистый эффект в месяц после API (8 000 руб.) и сопровождения (55 000 руб.)</p>
+            <div class="kpi-val cyan" id="oNet">85 600 руб.</div>
+            <p>Чистый эффект в месяц после API (8 000 руб.) и поддержки (45 000 руб.)</p>
           </div>
           <div class="card accent">
-            <div class="kpi-val" id="oPayback">2.5 мес.</div>
+            <div class="kpi-val" id="oPayback">2.2 мес.</div>
             <p>Окупаемость запуска 190 000 руб. (без учёта дополнительной выручки от скорости)</p>
           </div>
         </div>
@@ -488,46 +520,19 @@
             <strong id="barOldVal" style="font-family:var(--font-mono); text-align:right; color:var(--warn);">252 000 руб./м</strong>
           </div>
           <div class="bar-row">
-            <span style="color:var(--text); font-weight:600;">Чистая экономия после MRR</span>
-            <div class="bar-track"><div class="bar-fill sav" id="barSav" style="width:30%;"></div></div>
-            <strong id="barSavVal" style="font-family:var(--font-mono); text-align:right; color:var(--lime);">75 600 руб./м</strong>
+            <span style="color:var(--text); font-weight:600;">Чистая экономия после поддержки</span>
+            <div class="bar-track"><div class="bar-fill sav" id="barSav" style="width:34%;"></div></div>
+            <strong id="barSavVal" style="font-family:var(--font-mono); text-align:right; color:var(--lime);">85 600 руб./м</strong>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="security" class="reveal">
+  <section id="cases" style="padding-top: 20px;">
     <div class="container">
-      <div class="eyebrow">04 · Бизнес-логика, инженерия и право</div>
-      <h2>Почему связка коммерческого опыта, разработки и права снимает главные риски</h2>
-      <div class="grid-3" style="margin-top: 24px;">
-        <div class="card accent">
-          <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <span class="badge lime">Локальная LLM · от +150 000 руб.</span>
-          <h3>152-ФЗ, медтайна и NDA</h3>
-          <p>Не гоним рабочие базы в публичные чаты. Если в процессе есть персональные данные, медицина или коммерческая тайна, разворачиваю закрытый контур на локальной LLM прямо на твоём сервере.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></div>
-          <span class="badge">Zero Vendor Lock-in</span>
-          <h3>Прямые оплаты API и твои права</h3>
-          <p>Серверы, API и транскрибацию ты оплачиваешь напрямую провайдерам без скрытых накруток. Все доступы, код, базы и документация полностью принадлежат тебе.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-          <span class="badge">Честный фильтр и стресс-тест</span>
-          <h3>Проверка на 20 реальных кейсах</h3>
-          <p>На диагностике честно скажу, где нейросеть лишняя и хватит настройки CRM. Перед боевым запуском прогоняем 20 реальных и спорных случаев, плюс даю 14 дней гарантии после сдачи.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="cases" class="reveal">
-    <div class="container">
-      <div class="eyebrow">05 · Подтверждённые цифры и живые разборы</div>
-      <h2>Факты из практики управления воронками, процессами и аудитов CRM</h2>
+      <div class="eyebrow">04 · Подтверждённые цифры и живые разборы</div>
+      <h2>Факты из практики управления воронками, процессами и сквозной аналитики</h2>
       <div class="grid-3" style="margin-top: 22px;">
         <div class="card accent">
           <span class="badge lime">Кейс #1 · Сеть из 5 клиник (12 направлений)</span>
@@ -542,14 +547,14 @@
           <p><strong>Факт за 2 года:</strong> 512 лидов по средней цене 845 руб., 154 оплативших пациента, 8 006 177 руб. подтверждённой выручки и знак Хорошее место.</p>
         </div>
         <div class="card">
-          <span class="badge warn">Пример диагностики за 45 000 руб. · Битрикс24 и МИС</span>
+          <span class="badge warn">Пример разбора за 45 000 руб. · Битрикс24 и МИС</span>
           <h3>Нашли причину нуля в отчётах на 38 цепочках и 1 264 сообщениях</h3>
-          <p style="margin-bottom: 10px;"><strong>Обезличенный аудит:</strong> разобрали связку МИС, AVECME и Битрикс24, 232 страницы базы знаний и 1 264 сообщения переписки с интеграторами.</p>
+          <p style="margin-bottom: 10px;"><strong>Обезличенный разбор:</strong> проверили связку МИС, AVECME и Битрикс24, 232 страницы базы знаний и 1 264 сообщения переписки с интеграторами.</p>
           <p><strong>Находка:</strong> из 38 карточек возврата 37 застревали открытыми после визита, а 34 были просрочены уже в момент создания. Сняли иллюзию нуля и дали точный план починки.</p>
         </div>
       </div>
 
-      <div class="vc-strip" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+      <div class="vc-strip">
         <a href="https://vc.ru/id4531531/3294355-kak-nayti-sliv-zayavok-v-klinike" target="_blank" rel="noopener" class="vc-link-card">
           <div class="vc-tag">Разбор на VC.ru · SEO и загрузка кресел</div>
           <h4>SEO растёт, а кресла пустые: как найти реальный слив заявок в клинике за один день</h4>
@@ -569,209 +574,93 @@
     </div>
   </section>
 
-  <section id="pricing" class="reveal">
+  <section id="faq" style="padding-top: 20px;">
     <div class="container">
-      <div class="eyebrow">06 · Формат работы и понятные этапы</div>
-      <h2>Поэтапный вход без кота в мешке: диагностика со 100% зачётом, запуск и развитие</h2>
-      <div class="grid-4" style="margin-top: 24px;">
-        <div class="card">
-          <span class="badge">Шаг 1 · до 5 раб. дн.</span>
-          <h3>Разбор процесса (диагностика)</h3>
-          <div class="kpi-val" style="font-size: 23px;">45 000 руб.</div>
-          <p style="margin-bottom: 12px;"><em>100% в зачёт при старте за 30 дней</em></p>
-          <ul>
-            <li>Карта потерь процесса в рублях</li>
-            <li>Честный фильтр, где хватит CRM</li>
-            <li>Схема защиты 152-ФЗ от юриста</li>
-            <li>Архитектура и прогноз API</li>
-          </ul>
-        </div>
-        <div class="card accent">
-          <span class="badge lime">Шаг 2 · от 2 недель</span>
-          <h3>Запуск ИИ-сервиса под задачу</h3>
-          <div class="kpi-val" style="font-size: 23px;">от 190 000 руб.</div>
-          <p style="margin-bottom: 12px;"><em>Берём до 3 новых запусков в месяц</em></p>
-          <ul>
-            <li>Рабочий ИИ-сервис под вашу задачу</li>
-            <li>Приёмка на 20 реальных кейсах</li>
-            <li>Внедрение HITL без саботажа</li>
-            <li>50% старт, 50% по сдаче и 14 дней гарантии</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge">Шаг 3 · Ежемесячно</span>
-          <h3>Сопровождение MRR</h3>
-          <div class="kpi-val cyan" style="font-size: 23px;">55 000 руб./м</div>
-          <p style="margin-bottom: 12px;"><em>Доп. модуль: +30 000 руб./м</em></p>
-          <ul>
-            <li>Мониторинг и стабильность</li>
-            <li>Обновление базы и правил</li>
-            <li>Ежемесячная сводка эффекта</li>
-            <li>API и серверы напрямую</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge warn">Опция ИБ · Разово</span>
-          <h3>Локальная LLM</h3>
-          <div class="kpi-val" style="font-size: 23px;">от +150 000 руб.</div>
-          <p style="margin-bottom: 12px;"><em>152-ФЗ и медтайна</em></p>
-          <ul>
-            <li>Закрытый контур на сервере</li>
-            <li>Данные не уходят в облако</li>
-            <li>Подключение к CRM и МИС</li>
-            <li>NDA и передача всех прав</li>
-          </ul>
-        </div>
-      </div>
-      <div class="anchor-strip">
-        <span><strong>Для небольших команд и частных мастеров:</strong> если задача компактнее или нужен отдельный ИИ-инструмент под конкретный процесс, напиши в личку. Подберём адекватный масштаб и формат без накрутки лишних модулей.</span>
-        <a href="https://t.me/papochkaaaaa" target="_blank" rel="noopener" class="btn btn-lime" style="padding: 10px 18px; font-size: 13px;">Обсудить в @papochkaaaaa</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq" class="reveal">
-    <div class="container">
-      <div class="eyebrow">07 · Частые вопросы</div>
+      <div class="eyebrow">05 · Частые вопросы</div>
       <h2>Прямые ответы без маркетинговых увёрток</h2>
       <div style="margin-top: 20px;">
         <div class="faq-item open">
-          <button class="faq-q">Почему системный контур стоит от 190 000 руб., если на бирже обещают бота за 20 000 руб.?<span>+</span></button>
-          <div class="faq-a-wrap"><div class="faq-a">Бот за 20 000 руб. без проверок и 152-ФЗ ломается после первого обновления CRM и начинает выдумывать факты в работе с клиентами или документами. Здесь ты получаешь рабочий инженерный контур под реальные данные, со стресс-тестом на 20 спорных кейсах, контролем человека (HITL), защитой данных и полной передачей прав.</div></div>
+          <button class="faq-q" type="button">Почему системный контур стоит от 190 000 руб., если на бирже обещают бота за 20 000 руб.?<span>+</span></button>
+          <div class="faq-a-wrap"><div class="faq-a">Бот за 20 000 руб. без проверок и 152-ФЗ ломается после первого обновления CRM и начинает выдумывать факты в работе с клиентами или документами. Здесь ты получаешь рабочий инженерный контур под реальные данные, со стресс-тестом на 20 спорных кейсах, контролем человека (HITL), защитой данных на сервере РФ и полной передачей прав.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Ты работаешь только с клиниками и готовыми шаблонами, или берёшь другие ниши?<span>+</span></button>
-          <div class="faq-a-wrap"><div class="faq-a">Никаких рамок по нише или каталогу нет. Медицина дала сильную практику по сложным документам, высокой цене ошибки и 152-ФЗ, но сама архитектура переносится в B2B, услуги, торговлю, производство, онлайн-проекты и задачи частных мастеров. Можно как встроить ИИ в текущий процесс, так и собрать отдельный индивидуальный продукт с нуля.</div></div>
+          <button class="faq-q" type="button">Что такое Щит 118н + 736 + 152-ФЗ за 55 000 руб. и зачем он клинике?<span>+</span></button>
+          <div class="faq-a-wrap"><div class="faq-a">Прежние правила к сайтам медорганизаций утратили силу с 01.09.2025, вместо них действуют Приказ Минздрава № 118н от 13.03.2025 и Постановление Правительства № 736, а с 30.05.2025 заработали повышенные штрафы 420-ФЗ за нарушения 152-ФЗ и зарубежные скрипты. За 5 рабочих дней мы приводим сайт клиники в полный порядок, переводим шрифты локально в РФ и добавляем GEO-разметку под Алису.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Что будет, если на диагностике выяснится, что нейросеть нам вообще не нужна?<span>+</span></button>
-          <div class="faq-a-wrap"><div class="faq-a">Скажу тебе об этом прямо на разборе и покажу, какое простое правило в Битрикс24, amoCRM или регламенте команды закроет задачу без нейросетей. Так ты сэкономишь сотни тысяч рублей и несколько месяцев на ненужной разработке.</div></div>
+          <button class="faq-q" type="button">Ты работаешь только с клиниками или берёшь другие отрасли?<span>+</span></button>
+          <div class="faq-a-wrap"><div class="faq-a">Ограничений по нише нет. Медицина дала сильную практику по высокой цене ошибки, сложным документам и 152-ФЗ, но та же инженерная архитектура переносится в B2B, услуги, торговлю, строительство, производство и задачи частных мастеров.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Как увидеть реальные системы и твой инженерный уровень до оплаты?<span>+</span></button>
-          <div class="faq-a-wrap"><div class="faq-a">Напиши мне напрямую в Telegram <strong>@papochkaaaaa</strong>. На 20-минутном созвоне покажу экраны живых решений: ассистента врача по протоколам, ИИ-директора, сквозную аналитику и закрытые контуры, без вылизанных слайдов.</div></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Команда не будет бояться увольнений и саботировать внедрение?<span>+</span></button>
-          <div class="faq-a-wrap"><div class="faq-a">Я принципиально против хайпа про увольнение штата. ИИ работает как второй пилот в режиме Human-in-the-Loop: забирает однообразную рутину (карточки, черновики документов, сверки, отчёты), а финальное решение всегда остаётся за специалистом в один клик.</div></div>
+          <button class="faq-q" type="button">Как увидеть реальные системы до оплаты?<span>+</span></button>
+          <div class="faq-a-wrap"><div class="faq-a">Оставь заявку в форме ниже или напиши напрямую в Telegram <strong>@papochkaaaaa</strong>. На 20-минутном созвоне покажу живые экраны рабочих решений без вылизанных слайдов.</div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="reveal">
+  <section id="contact">
     <div class="container">
-      <div class="contact-box grid-2" style="align-items: center;">
+      <div class="contact-box grid-2" style="align-items: start; gap: 30px;">
         <div>
-          <span class="badge lime">Прямой контакт · Telegram @papochkaaaaa</span>
-          <h2>Разберём твой процесс за 20 минут и покажу реальные системы вживую</h2>
-          <p style="color: var(--muted); margin-top: 10px; margin-bottom: 22px;">Без длинных анкет и посредников. Напиши напрямую в личку <strong>@papochkaaaaa</strong>: расскажи, какой процесс съедает время и маржу или какой индивидуальный продукт ты хочешь собрать, и мы честно проверим, окупится ли здесь ИИ.</p>
-          <div style="display:flex; flex-wrap:wrap; gap:12px;">
-            <a href="https://t.me/papochkaaaaa" target="_blank" rel="noopener" class="btn btn-lime">Написать в Telegram @papochkaaaaa</a>
-            <a href="https://t.me/artem_grigoryan_ai" target="_blank" rel="noopener" class="btn btn-ghost">Канал в Telegram @artem_grigoryan_ai</a>
+          <span class="badge lime">Прямой разбор с Артёмом · без отдела продаж</span>
+          <h2>Оставь заявку на разбор процесса или напиши сразу в Telegram</h2>
+          <p style="color: var(--muted); margin-top: 10px; margin-bottom: 18px;">Укажи контакт, сайт и задачу. Посмотрю твою ситуацию, покажу на созвоне работающие системы и честно скажу, с чего выгоднее начать: с бесплатного индекса, прототипа за 45 000 руб., Щита за 55 000 руб. или полного запуска.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom: 18px;">
+            <a href="https://t.me/papochkaaaaa" target="_blank" rel="noopener" class="btn btn-ghost">Личка @papochkaaaaa</a>
+            <a href="https://t.me/artem_grigoryan_ai" target="_blank" rel="noopener" class="btn btn-ghost">Канал @artem_grigoryan_ai</a>
           </div>
+          <p style="font-size: 12.5px; color: var(--muted);">Данные формы хранятся строго на сервере в РФ по 152-ФЗ, без зарубежных шрифтов и рекламных пикселей.</p>
         </div>
-        <div class="step-list">
-          <div class="step-pill">
-            <strong>1. Короткая переписка в Telegram</strong>
-            Описываешь задачу своими словами: где теряются часы специалистов, деньги на операционке или какая есть идея продукта.
+
+        <form class="lead-form" id="hubLeadForm">
+          <div class="field">
+            <label for="hName">Твоё имя</label>
+            <input id="hName" type="text" required placeholder="Например: Дмитрий, собственник" />
           </div>
-          <div class="step-pill">
-            <strong>2. Созвон 20 минут и живой показ</strong>
-            Показываю работающие системы из практики и сразу говорю, нужен ли тут ИИ или хватит простой настройки процессов.
+          <div class="field">
+            <label for="hContact">Контакт (Telegram или телефон)</label>
+            <input id="hContact" type="text" required placeholder="@username или +7 999 000 00 00" />
           </div>
-          <div class="step-pill">
-            <strong>3. Диагностика до 5 дней (45 000 руб.)</strong>
-            Разбираем живые данные, фиксируем архитектуру и расчёт в рублях; при запуске вся сумма полностью идёт в зачёт.
+          <div class="field">
+            <label for="hCompany">Компания, город и сайт</label>
+            <input id="hCompany" type="text" required placeholder="Например: Клиника Здоровье, Москва, site.ru" />
           </div>
-        </div>
+          <div class="field">
+            <label for="hTask">Какое направление интересно</label>
+            <select id="hTask">
+              <option value="Рабочий прототип ИИ-процесса на 20 данных (45 000 руб.)">Рабочий прототип ИИ-процесса на 20 данных (45 000 руб.)</option>
+              <option value="Щит клиники 118н + 736 + 152-ФЗ + GEO (55 000 руб.)">Щит клиники 118н + 736 + 152-ФЗ + GEO (55 000 руб.)</option>
+              <option value="Сквозная аналитика клиники до МИС (от 190 000 руб.)">Сквозная аналитика клиники до МИС (от 190 000 руб.)</option>
+              <option value="SEO и GEO под Алису и нейропоиск">SEO и GEO под Алису и нейропоиск</option>
+              <option value="Ассистент врача по медкартам / Локальная LLM (152-ФЗ)">Ассистент врача по медкартам / Локальная LLM (152-ФЗ)</option>
+              <option value="Другой процесс или рабочий ИИ-сервис под задачу">Другой процесс или рабочий ИИ-сервис под задачу</option>
+            </select>
+          </div>
+          <label class="consent-lbl">
+            <input type="checkbox" id="hConsent" required />
+            <span>Ознакомлен с <a href="privacy.html" target="_blank" rel="noopener">Политикой обработки ПДн</a> и даю согласие ИП Григоряну Артёму Самвеловичу на обработку указанных данных для связи по заявке (152-ФЗ).</span>
+          </label>
+          <button type="submit" class="btn btn-lime" id="hSubmit" style="width:100%;">Отправить заявку на разбор</button>
+          <div class="form-status" id="hStatus"></div>
+        </form>
       </div>
     </div>
   </section>
 
   <div class="float-cta" id="floatCta">
-    <span>Личный разбор с Артёмом · <strong style="color:var(--lime);">@papochkaaaaa</strong></span>
-    <a href="https://t.me/papochkaaaaa" target="_blank" rel="noopener" class="btn btn-lime">Написать</a>
+    <span>Разбор с Артёмом · <strong style="color:var(--lime);">@papochkaaaaa</strong></span>
+    <a href="#contact" class="btn btn-lime">Заявка</a>
   </div>
 
   <footer>
     <div class="container foot-flex">
-      <span><strong>Артём Григорян · KONTUR AI</strong> · внедрение ИИ в работу компании и ИИ-сервисы под задачу</span>
-      <span>Личка: <a href="https://t.me/papochkaaaaa" target="_blank" rel="noopener">@papochkaaaaa</a> · Канал: <a href="https://t.me/artem_grigoryan_ai" target="_blank" rel="noopener">@artem_grigoryan_ai</a> · 152-ФЗ и локальные LLM</span>
-    </div>
-    <div class="container" style="margin-top: 10px; font-size: 12px; color: var(--muted); opacity: 0.85;">
-      Сайт не собирает и не хранит персональные данные (на странице нет веб-форм и трекеров). Прямая связь в Telegram @papochkaaaaa, работа с данными бизнеса только по договору и NDA в контуре 152-ФЗ.
+      <span><strong>ИП Григорян Артём Самвелович</strong> · ПСН 62 (разработка ПО и веб-сервисов) · Москва · <a href="privacy.html">Политика обработки ПДн</a></span>
+      <span><a href="clinics.html">Клиникам</a> · <a href="benchmark.html">Индекс 4 356 клиник</a> · <a href="products.html">Каталог</a> · <a href="https://t.me/papochkaaaaa" target="_blank" rel="noopener">@papochkaaaaa</a></span>
     </div>
   </footer>
 
   <script>
-    const pipeInfos = [
-      ['01 / ТВОИ БАЗЫ, CRM, МИС И РЕГЛАМЕНТЫ · 0.3s', 'Подключаемся к реальным документам, МИС, Битрикс24, amoCRM, почте или мессенджерам, не ломая привычный ритм команды.'],
-      ['02 / ИНДИВИДУАЛЬНОЕ ИИ-ЯДРО ПОД ЗАДАЧУ · 0.8s', 'Проектируем логику строго под твой процесс или новый продукт: протоколы приёма, проверка документов, сквозная аналитика или автономный агентный контур.'],
-      ['03 / ЛОКАЛЬНАЯ LLM И КОНТУР 152-ФЗ · 1.1s', 'Если работаешь с медтайной, персональными данными или NDA, разворачиваем модель прямо на твоём сервере, чтобы данные не уходили в чужие облака.'],
-      ['04 / РЕЖИМ ВТОРОГО ПИЛОТА (HITL) · 1.4s', 'Нейросеть берёт на себя 80% рутины и собирает готовый черновик, а специалист проверяет и утверждает критичный шаг в один клик.'],
-      ['05 / УПРАВЛЕНЧЕСКИЙ СЛОЙ И РУБЛИ · 1.7s ✓', 'Видишь реальный эффект в часах и рублях, плюс получаешь систему решений недели с ответственным и понятным критерием проверки.']
-    ];
-    const nodes = document.querySelectorAll('.pipe-node');
-    function selectPipe(idx) {
-      nodes.forEach(n => n.classList.remove('active'));
-      if (nodes[idx]) nodes[idx].classList.add('active');
-      const [t, d] = pipeInfos[idx];
-      document.getElementById('pipeDetail').innerHTML = `<strong>${t}</strong>${d}`;
-    }
-    nodes.forEach(node => node.addEventListener('click', () => selectPipe(Number(node.dataset.step))));
-
-    let simTimer = null;
-    document.getElementById('runPipeBtn').addEventListener('click', () => {
-      if (simTimer) clearInterval(simTimer);
-      let step = 0; selectPipe(0);
-      simTimer = setInterval(() => {
-        step++;
-        if (step >= pipeInfos.length) { clearInterval(simTimer); simTimer = null; return; }
-        selectPipe(step);
-      }, 650);
-    });
-
-    const SCENS = {
-      med: [
-        'Ключевые специалисты тратят по до 2 часов в день на карточки, протоколы и ручной ввод',
-        'Врачи, юристы и сильные эксперты выгорают от переписывания итогов приёма или встречи в МИС и CRM. Приём задерживается, часть деталей теряется, а самый дорогой ресурс компании уходит на механическую печать.',
-        'Готовый структурированный черновик по стандарту и утверждение человеком в один клик',
-        'Ассистент расшифровывает встречу или приём, раскладывает факты по нужным полям и собирает чистый черновик протокола или документа. Специалист быстро проверяет смысл, при необходимости правит деталь и утверждает в работу.'
-      ],
-      local: [
-        'Команда боится трогать нейросети из-за 152-ФЗ, либо сливает рабочие данные в публичные чаты',
-        'В медицине, праве и финансах нельзя отправлять базы клиентов, медкарты и договоры в открытые сервисы. В итоге бизнес либо вообще тормозит с автоматизацией, либо получает скрытый риск утечек.',
-        'Выделенная локальная LLM на твоём сервере с подключением к рабочим базам',
-        'Разворачиваем закрытый контур прямо внутри периметра компании. Данные не выходят наружу, система работает независимо от зарубежных блокировок и подключается к твоей базе знаний, CRM или МИС.'
-      ],
-      director: [
-        'Цифры разбросаны по разным сервисам, а решения теряются в рабочих чатах',
-        'Реклама, CRM, МИС и таблицы живут своей жизнью. Собственник тратит часы на сбор общей картины, а договорённости команды зависают без понятного ответственного и срока проверки.',
-        'Живая сквозная аналитика и управленческий слой ИИ-директора',
-        'Все ключевые показатели собираются в одном кабинете, а ИИ-директор на базе контекста компании предлагает конкретный шаг недели, фиксирует версии редакций и держит в фокусе ответственного и срок.'
-      ],
-      custom: [
-        'На рынке нет готового сервиса под твою специфику, а шаблонные конструкторы не тянут логику',
-        'Бизнесу или частному мастеру нужен конкретный инструмент (подготовка сложных документов Word, внутренний агент, расчётник или новый клиентский сервис), но готовые SaaS либо не подходят, либо требуют ручных костылей.',
-        'Собственный рабочий ИИ-сервис или автоматизация под твои правила и экономику',
-        'Проектируем архитектуру с нуля без привязки к чужим шаблонам, проверяем на 20 реальных кейсах и передаём готовый рабочий инструмент со всеми доступами и правами.'
-      ]
-    };
-    document.querySelectorAll('#scenTabs button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#scenTabs button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const [bt, bx, at, ax] = SCENS[btn.dataset.scen];
-        const body = document.getElementById('scenBody');
-        body.classList.remove('scen-card-anim'); void body.offsetWidth; body.classList.add('scen-card-anim');
-        document.getElementById('scBeforeTitle').textContent = bt;
-        document.getElementById('scBeforeText').textContent = bx;
-        document.getElementById('scAfterTitle').textContent = at;
-        document.getElementById('scAfterText').textContent = ax;
-      });
-    });
-
     let rate = 0.55;
     function syncPair(numId, rngId) {
       const n = document.getElementById(numId), r = document.getElementById(rngId);
@@ -790,7 +679,7 @@
 
       const totalRoutineCost = Math.round(s * sal * 1.4 * rout);
       const gross = Math.round(totalRoutineCost * rate);
-      const net = gross - 8000 - 55000;
+      const net = gross - 8000 - 45000;
       document.getElementById('oGross').textContent = gross.toLocaleString('ru-RU') + ' руб.';
       document.getElementById('oNet').textContent = net.toLocaleString('ru-RU') + ' руб.';
       document.getElementById('oPayback').textContent = net > 5000 ? (190000 / net).toFixed(1) + ' мес.' : '> 12 мес.';
@@ -811,12 +700,43 @@
 
     document.querySelectorAll('.faq-q').forEach(btn => btn.addEventListener('click', () => btn.parentElement.classList.toggle('open')));
 
-    document.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
+    document.getElementById('hubLeadForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('hSubmit');
+      const st = document.getElementById('hStatus');
+      const payload = {
+        source: 'kontur-hub-index',
+        name: document.getElementById('hName').value.trim(),
+        contact: document.getElementById('hContact').value.trim(),
+        company: document.getElementById('hCompany').value.trim(),
+        task: document.getElementById('hTask').value,
+        consent_152fz: document.getElementById('hConsent').checked
+      };
+      const summary = 'Привет! Заявка с главной KONTUR AI. Имя: ' + payload.name + ', контакт: ' + payload.contact + ', компания/сайт: ' + payload.company + ', задача: ' + payload.task + '.';
+      const tgUrl = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(summary);
+
+      btn.disabled = true;
+      btn.textContent = 'Отправляем заявку...';
+      try {
+        const resp = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (resp.ok) {
+          st.style.display = 'block';
+          st.innerHTML = 'Заявка принята и сохранена на сервере в РФ. Свяжусь с тобой в ближайшее рабочее время. Можно также сразу написать в <a href="' + tgUrl + '" target="_blank" rel="noopener">Telegram @papochkaaaaa</a>.';
+          this.reset();
+        } else {
+          throw new Error('non-200');
+        }
+      } catch (err) {
+        st.style.display = 'block';
+        st.innerHTML = 'Сайт работает в статическом режиме: скопируй заявку ниже или сразу отправь готовое сообщение в <a href="' + tgUrl + '" target="_blank" rel="noopener">Telegram @papochkaaaaa</a>.<div style="margin-top:8px;padding:8px 10px;background:#060911;border-radius:8px;font-size:12px;color:#cbd5e1;user-select:all;">' + summary.replace(/</g,'&lt;') + '</div>';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Отправить заявку на разбор';
+      }
     });
 
     const prog = document.getElementById('scrollProg'), hdr = document.getElementById('topHeader'), fcta = document.getElementById('floatCta');
@@ -826,8 +746,7 @@
       hdr.classList.toggle('scrolled', window.scrollY > 24);
       fcta.classList.toggle('show', window.scrollY > 520);
     }, { passive: true });
-    const io = new IntersectionObserver(entries => { entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
+  <!-- Yandex.Metrika counter placeholder: подключить при активации ID счётчика РФ -->
 </body>
 </html>

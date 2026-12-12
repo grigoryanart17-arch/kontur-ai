@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Индекс клиники РФ 2026 · Проверь свою маржу и сайт среди 4 356 клиник</title>
+<meta name="description" content="Бесплатный 2-минутный бенчмарк частных клиник РФ на реальных данных 4 356 юрлиц (388.6 млрд руб. выручки) и живом разборе 1 899 сайтов по Приказу № 118н, ПП № 736 и 152-ФЗ.">
+<link rel="stylesheet" href="assets/fonts/local-fonts.css" />
+<style>
+:root { --bg:#070b12; --card:#101827; --card2:#142034; --bd:rgba(148,163,184,.18); --txt:#f1f5f9; --mut:#94a3b8; --acc:#a3e635; --cyn:#22d3ee; --amb:#fbbf24; --rose:#fb7185; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:radial-gradient(circle at 12% 0%,rgba(163,230,53,.11),transparent 36%),radial-gradient(circle at 88% 8%,rgba(34,211,238,.11),transparent 34%),var(--bg); color:var(--txt); line-height:1.55; }
+.wrap { max-width:1060px; margin:0 auto; padding:26px 18px 64px; }
+.top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+.brand { font-weight:800; color:#fff; text-decoration:none; display:flex; align-items:center; gap:9px; font-size:15px; }
+.mk { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#a3e635,#22d3ee); color:#061018; display:inline-flex; align-items:center; justify-content:center; font-weight:900; font-size:12px; font-family:"JetBrains Mono",monospace; }
+.nav { display:flex; flex-wrap:wrap; gap:14px; }
+.nav a { color:var(--mut); text-decoration:none; font-size:13px; font-weight:600; }
+.nav a:hover { color:#a3e635; }
+.hero { background:linear-gradient(135deg,rgba(16,24,39,.95),rgba(13,20,35,.9)); border:1px solid var(--bd); border-radius:22px; padding:28px 26px; margin-bottom:20px; }
+.pill { display:inline-block; font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; background:rgba(163,230,53,.12); color:var(--acc); border:1px solid rgba(163,230,53,.32); margin-bottom:12px; }
+h1 { margin:0 0 10px; font-family:"Manrope","Inter",sans-serif; font-size:clamp(24px,3.2vw,34px); line-height:1.16; letter-spacing:-.02em; }
+.lead { color:var(--mut); margin:0 0 18px; max-width:790px; font-size:15px; }
+.macro { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; }
+.m { background:rgba(7,11,18,.6); border:1px solid var(--bd); border-radius:13px; padding:12px 14px; }
+.m .k { font-size:11px; color:var(--mut); }
+.m .v { font-size:21px; font-weight:800; color:#fff; margin-top:3px; font-family:"JetBrains Mono",monospace; }
+.layout { display:grid; grid-template-columns:1fr 1.08fr; gap:18px; }
+@media(max-width:860px) { .layout { grid-template-columns:1fr; } }
+.panel { background:var(--card); border:1px solid var(--bd); border-radius:18px; padding:22px; }
+.panel h2 { margin:0 0 14px; font-size:18px; font-family:"Manrope","Inter",sans-serif; }
+label { display:block; font-size:12px; color:var(--mut); margin:12px 0 5px; font-weight:600; }
+select, input[type=number], input[type=text] { width:100%; background:#09101c; color:#fff; border:1px solid var(--bd); border-radius:10px; padding:10px 12px; font-size:14px; font-family:inherit; }
+select:focus, input:focus { outline:none; border-color:var(--cyn); }
+.checks { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+@media(max-width:520px) { .checks { grid-template-columns:1fr; } }
+.chk { display:flex; align-items:center; gap:8px; background:#09101c; border:1px solid var(--bd); border-radius:10px; padding:9px 10px; font-size:12.5px; cursor:pointer; margin:0; color:#e2e8f0; }
+.chk input { accent-color:#a3e635; width:16px; height:16px; flex-shrink:0; }
+.res-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+.rc { background:#09101c; border:1px solid var(--bd); border-radius:13px; padding:13px; }
+.rc .k { font-size:11px; color:var(--mut); }
+.rc .v { font-size:22px; font-weight:800; margin-top:4px; font-family:"JetBrains Mono",monospace; }
+.ok { color:var(--acc); } .warn { color:var(--amb); } .bad { color:var(--rose); }
+.meter { height:10px; background:#1e293b; border-radius:999px; overflow:hidden; margin:8px 0 14px; }
+.meter > div { height:100%; background:linear-gradient(90deg,#fb7185,#fbbf24,#a3e635); transition:.25s; }
+.recs { display:flex; flex-direction:column; gap:8px; margin:12px 0 18px; }
+.rec { background:rgba(34,211,238,.07); border:1px solid rgba(34,211,238,.22); border-radius:11px; padding:10px 12px; font-size:13px; color:#e2e8f0; }
+.cta { display:inline-flex; align-items:center; justify-content:center; width:100%; padding:13px 18px; border-radius:12px; font-weight:800; font-size:14px; text-decoration:none; background:linear-gradient(135deg,#a3e635,#22d3ee); color:#051018; border:none; cursor:pointer; font-family:inherit; }
+.cta:hover { filter:brightness(1.06); }
+.note { font-size:11.5px; color:var(--mut); margin-top:10px; text-align:center; }
+.pdf-box { margin-top:22px; background:linear-gradient(135deg,rgba(163,230,53,.07),rgba(16,24,39,.96)); border:1px solid rgba(163,230,53,.32); border-radius:20px; padding:26px; display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
+@media(max-width:860px) { .pdf-box { grid-template-columns:1fr; } }
+.consent-lbl { display:flex; align-items:flex-start; gap:9px; font-size:12px; color:var(--mut); margin:12px 0 14px; cursor:pointer; line-height:1.45; }
+.consent-lbl input { accent-color:#a3e635; margin-top:2px; flex-shrink:0; }
+.consent-lbl a { color:var(--cyn); }
+.form-status { display:none; margin-top:12px; padding:12px 14px; border-radius:12px; background:rgba(163,230,53,.10); border:1px solid rgba(163,230,53,.35); font-size:13px; color:#e2f8c6; }
+.form-status a { color:var(--acc); font-weight:700; }
+footer { max-width:1060px; margin:0 auto; padding:22px 18px 36px; border-top:1px solid var(--bd); font-size:12.5px; color:var(--mut); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+footer a { color:var(--cyn); text-decoration:none; }
+footer a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="index.html"><span class="mk">KA</span><span>Артём Григорян · KONTUR AI</span></a>
+    <div class="nav">
+      <a href="index.html">Главная</a>
+      <a href="clinics.html">Клиникам</a>
+      <a href="products.html">Каталог</a>
+      <a href="artem.html">Об авторе</a>
+      <a href="https://t.me/papochkaaaaa" target="_blank" rel="noopener">Написать @papochkaaaaa</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <span class="pill">Бесплатный 2-минутный микроразбор 2026 · 4 356 частных клиник РФ</span>
+    <h1>Проверь свою клинику против реального рынка РФ за 2 минуты</h1>
+    <p class="lead">
+      Мы разобрали открытую финансовую отчётность 4 356 частных клиник (совокупный оборот 388.6 млрд руб.) и проверили вживую 1 899 сайтов на соответствие Приказу Минздрава № 118н от 13.03.2025, Постановлению Правительства № 736 и 152-ФЗ (штрафы 420-ФЗ от 30.05.2025). Введи параметры своей клиники и сразу увидишь, где ты относительно конкурентов своего города и сколько чистой прибыли утекает каждый год.
+    </p>
+    <div class="macro">
+      <div class="m"><div class="k">Медианная маржа РФ</div><div class="v">8.8%</div></div>
+      <div class="m"><div class="k">Медианный рост за год</div><div class="v">+19.1%</div></div>
+      <div class="m"><div class="k">Клиник в убытке или сжатии</div><div class="v">33.3%</div></div>
+      <div class="m"><div class="k">Средний индекс сайта</div><div class="v">56.4 / 100</div></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>1. Введи цифры своей клиники</h2>
+      <label for="city">Твой город (реальные бенчмарки по городам РФ)</label>
+      <select id="city"><option value="Вся Россия (4 356 клиник)">Вся Россия (4 356 клиник)</option><option value="Москва">Москва</option><option value="Санкт-Петербург">Санкт-Петербург</option><option value="Новосибирск">Новосибирск</option><option value="Екатеринбург">Екатеринбург</option><option value="Челябинск">Челябинск</option><option value="Казань">Казань</option><option value="Краснодар">Краснодар</option><option value="Красноярск">Красноярск</option><option value="Тюмень">Тюмень</option><option value="Пермь">Пермь</option><option value="Нижний Новгород">Нижний Новгород</option><option value="Уфа">Уфа</option><option value="Самара">Самара</option><option value="Хабаровск">Хабаровск</option><option value="Томск">Томск</option></select>
+
+      <label for="rev">Годовая выручка клиники (млн руб.)</label>
+      <input id="rev" type="number" min="5" max="5000" step="5" value="80">
+
+      <label for="prof">Чистая прибыль за год (млн руб., можно отрицательную)</label>
+      <input id="prof" type="number" min="-500" max="1500" step="1" value="5">
+
+      <label for="gr">Рост выручки за последний год (%)</label>
+      <input id="gr" type="number" min="-80" max="300" step="1" value="18">
+
+      <label>Отметь, что УЖЕ работает на сайте и в клинике:</label>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="c_ct"> Коллтрекинг (Calltouch/UIS)</label>
+        <label class="chk"><input type="checkbox" id="c_bk"> Онлайн-запись в слоты МИС</label>
+        <label class="chk"><input type="checkbox" id="c_tg"> Кнопка или бот Telegram</label>
+        <label class="chk"><input type="checkbox" id="c_118"> Приказ № 118н, ПП № 736 и 152-ФЗ</label>
+        <label class="chk"><input type="checkbox" id="c_llms"> Файл llms.txt и Schema</label>
+        <label class="chk"><input type="checkbox" id="c_dms"> Работаем с ДМС / ОМС</label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Твоя позиция против рынка</h2>
+      <div class="res-grid">
+        <div class="rc"><div class="k">Твоя чистая маржа</div><div class="v" id="outM">6.3%</div></div>
+        <div class="rc"><div class="k">Медиана в городе</div><div class="v" id="outCityM">8.8%</div></div>
+        <div class="rc"><div class="k">Позиция по марже в РФ</div><div class="v" id="outPct">Выше 45%</div></div>
+        <div class="rc"><div class="k">Потенциал возврата прибыли</div><div class="v ok" id="outLeak">+3.2 млн/год</div></div>
+      </div>
+
+      <div style="font-size:12px;color:var(--mut);">Индекс цифровой готовности твоей клиники: <b id="outDig" style="color:#fff;">20 / 100</b> (у лидеров рынка 77 / 100 и маржа на 34% выше)</div>
+      <div class="meter"><div id="bar" style="width:20%"></div></div>
+
+      <div class="recs" id="recs"></div>
+
+      <a class="cta" id="ctaBtn" href="https://t.me/papochkaaaaa" target="_blank" rel="noopener">Открыть быстрый разбор в Telegram @papochkaaaaa</a>
+      <div class="note">Расчёт выполняется локально в твоём браузере. Агрегированная статистика 2026 года без раскрытия чужих названий.</div>
+    </section>
+  </div>
+
+  <section class="pdf-box" id="pdf-audit">
+    <div>
+      <span class="pill">Бесплатный 2-страничный PDF-аудит сайта и маржи</span>
+      <h2 style="margin:0 0 10px;font-family:'Manrope','Inter',sans-serif;font-size:24px;line-height:1.2;">Запроси подробный 2-страничный PDF-аудит своей клиники</h2>
+      <p style="color:var(--mut);font-size:14.5px;margin:0 0 12px;">
+        Пришли домен клиники, и мы прогоним сайт по актуальным требованиям Приказа Минздрава № 118н от 13.03.2025, Постановления Правительства № 736, 152-ФЗ (штрафы 420-ФЗ от 30.05.2025) и видимости в ответах Алисы.
+      </p>
+      <p style="color:#cbd5e1;font-size:13.5px;margin:0;">
+        Ты получишь короткий 2-страничный PDF со списком конкретных дыр на сайте, сравнением с медианой твоего города и честным планом: что можно закрыть за 5 рабочих дней в рамках Щита за 55 000 руб., а где хватит мелкой правки админа.
+      </p>
+    </div>
+    <form id="pdfLeadForm">
+      <label for="bName" style="margin-top:0;">Твоё имя</label>
+      <input id="bName" type="text" required placeholder="Например: Алексей, главврач или директор">
+
+      <label for="bSite">Сайт или название клиники</label>
+      <input id="bSite" type="text" required placeholder="Например: clinic-demo.ru, Екатеринбург">
+
+      <label for="bContact">Куда прислать PDF (Telegram или телефон)</label>
+      <input id="bContact" type="text" required placeholder="@username или +7 999 000 00 00">
+
+      <label class="consent-lbl">
+        <input type="checkbox" id="bConsent" required>
+        <span>Соглашаюсь с <a href="privacy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a> и даю согласие на обработку контакта для отправки 2-страничного PDF-разбора (152-ФЗ, сервер в РФ).</span>
+      </label>
+
+      <button type="submit" class="cta" id="pdfSubmitBtn">Запросить бесплатный 2-страничный PDF-аудит</button>
+      <div class="form-status" id="pdfStatus"></div>
+    </form>
+  </section>
+</div>
+
+<footer>
+  <span>ИП Григорян Артём Самвелович · ПСН 62 (разработка ПО и веб-сервисов) · Москва · <a href="privacy.html">Политика обработки ПДн</a></span>
+  <span><a href="clinics.html">Решения для клиник</a> · <a href="index.html">Главная KONTUR AI</a></span>
+</footer>
+
+<script>
+const B = {"cities": {"Вся Россия (4 356 клиник)": {"n": 4356, "med_rev": 49.3, "med_m": 8.8, "med_gr": 19.1, "loss_pct": 11.6, "sq_pct": 21.7, "avg_sc": 56.4, "ct_pct": 23.1, "no118_pct": 30.3}, "Москва": {"n": 752, "tg": 430, "med_rev": 58.5, "med_m": 7.0, "med_gr": 16.2, "loss_pct": 17.4, "sq_pct": 21.8, "avg_sc": 56.5, "ct_pct": 34.2, "no118_pct": 35.3}, "Санкт-Петербург": {"n": 338, "tg": 191, "med_rev": 48.5, "med_m": 9.2, "med_gr": 18.3, "loss_pct": 10.4, "sq_pct": 22.2, "avg_sc": 57.3, "ct_pct": 22.9, "no118_pct": 18.6}, "Новосибирск": {"n": 125, "tg": 61, "med_rev": 45.8, "med_m": 5.6, "med_gr": 20.3, "loss_pct": 16.0, "sq_pct": 28.8, "avg_sc": 55.3, "ct_pct": 40.8, "no118_pct": 24.5}, "Екатеринбург": {"n": 112, "tg": 59, "med_rev": 58.4, "med_m": 12.6, "med_gr": 20.7, "loss_pct": 5.4, "sq_pct": 23.2, "avg_sc": 59.4, "ct_pct": 35.4, "no118_pct": 37.5}, "Челябинск": {"n": 86, "tg": 47, "med_rev": 53.6, "med_m": 8.6, "med_gr": 16.6, "loss_pct": 9.3, "sq_pct": 19.8, "avg_sc": 54.8, "ct_pct": 23.1, "no118_pct": 33.3}, "Казань": {"n": 79, "tg": 48, "med_rev": 41.1, "med_m": 6.7, "med_gr": 20.0, "loss_pct": 17.7, "sq_pct": 19.0, "avg_sc": 50.9, "ct_pct": 25.0, "no118_pct": 35.0}, "Краснодар": {"n": 71, "tg": 40, "med_rev": 38.0, "med_m": 6.4, "med_gr": 18.2, "loss_pct": 15.5, "sq_pct": 32.4, "avg_sc": 60.1, "ct_pct": 40.9, "no118_pct": 22.7}, "Красноярск": {"n": 63, "tg": 29, "med_rev": 47.4, "med_m": 5.6, "med_gr": 17.1, "loss_pct": 9.5, "sq_pct": 22.2, "avg_sc": 53.6, "ct_pct": 16.7, "no118_pct": 12.5}, "Тюмень": {"n": 62, "tg": 36, "med_rev": 56.0, "med_m": 14.9, "med_gr": 24.1, "loss_pct": 8.1, "sq_pct": 22.6, "avg_sc": 58.9, "ct_pct": 40.0, "no118_pct": 28.0}, "Пермь": {"n": 60, "tg": 30, "med_rev": 42.1, "med_m": 9.9, "med_gr": 18.8, "loss_pct": 6.7, "sq_pct": 30.0, "avg_sc": 54.1, "ct_pct": 27.6, "no118_pct": 41.4}, "Нижний Новгород": {"n": 59, "tg": 34, "med_rev": 51.5, "med_m": 8.2, "med_gr": 21.2, "loss_pct": 15.3, "sq_pct": 22.0, "avg_sc": 53.2, "ct_pct": 17.2, "no118_pct": 37.9}, "Уфа": {"n": 59, "tg": 31, "med_rev": 43.3, "med_m": 6.5, "med_gr": 17.1, "loss_pct": 10.2, "sq_pct": 13.6, "avg_sc": 60.4, "ct_pct": 26.1, "no118_pct": 21.7}, "Самара": {"n": 52, "tg": 33, "med_rev": 40.2, "med_m": 6.1, "med_gr": 18.1, "loss_pct": 13.5, "sq_pct": 23.1, "avg_sc": 63.7, "ct_pct": 15.4, "no118_pct": 15.4}, "Хабаровск": {"n": 47, "tg": 20, "med_rev": 47.6, "med_m": 6.7, "med_gr": 14.6, "loss_pct": 8.5, "sq_pct": 25.5, "avg_sc": 54.1, "ct_pct": 22.2, "no118_pct": 22.2}, "Томск": {"n": 46, "tg": 24, "med_rev": 57.5, "med_m": 7.5, "med_gr": 16.9, "loss_pct": 8.7, "sq_pct": 23.9, "avg_sc": 57.5, "ct_pct": 33.3, "no118_pct": 50.0}}, "margin_p5_steps": [-212.1, -6.2, -0.9, 0.3, 1.1, 2.1, 3.1, 4.4, 5.7, 7.1, 8.8, 10.5, 12.6, 14.6, 17.0, 20.1, 23.7, 28.2, 34.3, 43.5, 100.4]};
+
+let lastSummary = '';
+
+function calc() {
+  const cityKey = document.getElementById('city').value;
+  const cb = B.cities[cityKey] || Object.values(B.cities)[0];
+  const rev = Math.max(1, Number(document.getElementById('rev').value || 50));
+  const prof = Number(document.getElementById('prof').value || 0);
+  const margin = (prof / rev) * 100;
+
+  let below = 0;
+  for (let i = 0; i < B.margin_p5_steps.length; i++) {
+    if (margin >= B.margin_p5_steps[i]) below = i * 5;
+  }
+
+  const cCt = document.getElementById('c_ct').checked;
+  const cBk = document.getElementById('c_bk').checked;
+  const cTg = document.getElementById('c_tg').checked;
+  const c118 = document.getElementById('c_118').checked;
+  const cLlms = document.getElementById('c_llms').checked;
+  const cDms = document.getElementById('c_dms').checked;
+
+  let dig = 20;
+  if (cCt) dig += 18;
+  if (cBk) dig += 18;
+  if (cTg) dig += 12;
+  if (c118) dig += 14;
+  if (cLlms) dig += 18;
+
+  const targetM = Math.max(cb.med_m + 3, 12);
+  const gapM = Math.max(2, targetM - margin);
+  const leakMln = Math.max(0.8, (rev * (gapM / 100))).toFixed(1);
+
+  const outM = document.getElementById('outM');
+  outM.textContent = margin.toFixed(1) + '%';
+  outM.className = 'v ' + (margin >= cb.med_m ? 'ok' : (margin > 3 ? 'warn' : 'bad'));
+
+  document.getElementById('outCityM').textContent = cb.med_m + '% (n=' + cb.n + ')';
+  document.getElementById('outPct').textContent = 'Выше ' + below + '% клиник';
+  document.getElementById('outLeak').textContent = '+' + leakMln + ' млн руб./год';
+  document.getElementById('outDig').textContent = dig + ' / 100';
+  document.getElementById('bar').style.width = dig + '%';
+
+  const recs = [];
+  if (margin < cb.med_m) {
+    recs.push('<b>Зона №1 · Возврат чистой прибыли:</b> твоя маржа (' + margin.toFixed(1) + '%) ниже медианы города (' + cb.med_m + '%). Подключи сквозную аналитику клиники по креслам, врачам и рекламным каналам (от 190 000 руб.).');
+  }
+  if (cDms) {
+    recs.push('<b>ДМС-ловушка:</b> по рынку РФ клиники с ДМС имеют на 39% больше выручки, но на 20% ниже маржу (7.0%). Автоматическая проверка карт ДМС до отправки реестра снимает до 80% штрафов страховых.');
+  }
+  if (!cCt) {
+    recs.push('<b>Слепая реклама:</b> без коллтрекинга и сквозной аналитики до МИС клиника в среднем сжигает до 25% рекламного бюджета впустую.');
+  }
+  if (!cBk || !cTg) {
+    recs.push('<b>Потеря вечерних записей:</b> на 60% сайтов клиник РФ нет быстрой записи, и треть вечерних заявок уходит соседям. Запись 24/7 и возврат спящей базы МИС дают быстрые визиты без лишнего бюджета.');
+  }
+  if (!c118) {
+    recs.push('<b>Штрафной риск 118н, ПП № 736 и 152-ФЗ (420-ФЗ):</b> треть клиник РФ открыта к проверкам РКН и Росздравнадзора и оборотным штрафам после 30.05.2025. Закрывается за 5 рабочих дней пакетом Щит за 55 000 руб.');
+  }
+  if (!cLlms) {
+    recs.push('<b>Нейропоиск и Алиса:</b> только 7% клиник внедрили llms.txt и чистую разметку, и именно у них маржа на 34% выше рынка. Закрывается вместе с пакетом Щит 118н + GEO за 55 000 руб.');
+  }
+  document.getElementById('recs').innerHTML = recs.slice(0, 4).map(r => '<div class="rec">' + r + '</div>').join('');
+
+  lastSummary = 'Бенчмарк клиник РФ 2026: город ' + cityKey + ', выручка ' + rev + ' млн руб., прибыль ' + prof + ' млн руб. (маржа ' + margin.toFixed(1) + '%), цифровой индекс ' + dig + '/100.';
+  const msg = 'Привет! Прошёл ' + lastSummary + ' Пришли бесплатный 2-страничный PDF-аудит по нашей клинике.';
+  document.getElementById('ctaBtn').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
+}
+
+['city','rev','prof','gr','c_ct','c_bk','c_tg','c_118','c_llms','c_dms'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+calc();
+
+document.getElementById('pdfLeadForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('pdfSubmitBtn');
+  const st = document.getElementById('pdfStatus');
+  const payload = {
+    source: 'benchmark-pdf-audit',
+    name: document.getElementById('bName').value.trim(),
+    company: document.getElementById('bSite').value.trim(),
+    contact: document.getElementById('bContact').value.trim(),
+    task: 'Бесплатный 2-страничный PDF-аудит клиники (118н + 736 + 152-ФЗ + GEO)',
+    notes: lastSummary,
+    consent_152fz: document.getElementById('bConsent').checked
+  };
+  const tgText = 'Привет! Запрос 2-страничного PDF-аудита. Имя: ' + payload.name + ', клиника/сайт: ' + payload.company + ', контакт: ' + payload.contact + '. ' + lastSummary;
+  const tgUrl = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(tgText);
+
+  btn.disabled = true;
+  btn.textContent = 'Отправляем заявку...';
+  try {
+    const resp = await fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (resp.ok) {
+      st.style.display = 'block';
+      st.innerHTML = 'Заявка принята и сохранена на сервере в РФ. Пришлём 2-страничный PDF-аудит на указанный контакт. Если хочешь ускорить разбор, продублируй запрос в <a href="' + tgUrl + '" target="_blank" rel="noopener">Telegram @papochkaaaaa</a>.';
+      this.reset();
+    } else {
+      throw new Error('non-200');
+    }
+  } catch (err) {
+    st.style.display = 'block';
+    st.innerHTML = 'Статический режим сайта: скопируй текст ниже или сразу отправь готовое сообщение в <a href="' + tgUrl + '" target="_blank" rel="noopener">Telegram @papochkaaaaa</a>.<div style="margin-top:8px;padding:8px 10px;background:#070b12;border-radius:8px;font-size:12px;color:#cbd5e1;user-select:all;">' + tgText.replace(/</g,'&lt;') + '</div>';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Запросить бесплатный 2-страничный PDF-аудит';
+  }
+});
+</script>
+<!-- Yandex.Metrika counter placeholder: подключить при активации ID счётчика РФ -->
+</body>
+</html>
