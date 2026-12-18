@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Бесплатные ИИ-инструменты и микромагниты · Артём Григорян</title>
+  <style>
+    :root {
+      --bg: #060911; --surface: #0f1726; --surface-2: #162238;
+      --border: rgba(255,255,255,0.1); --text: #f3f7ff; --muted: #98a7c4;
+      --lime: #a3e635; --cyan: #22d3ee; --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55; padding: 26px 14px 70px;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lime); background: rgba(163,230,53,0.12); border: 1px solid rgba(163,230,53,0.35); padding: 6px 12px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { font-size: clamp(26px, 5vw, 38px); line-height: 1.15; margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: 16px; max-width: 680px; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); }
+    .tag.lime { color: var(--lime); }
+    .tag.warn { color: var(--warn); }
+    .card h2 { font-size: 18px; line-height: 1.28; margin-top: 6px; }
+    .card p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .btn {
+      display: inline-block; text-align: center; width: 100%; padding: 12px 14px;
+      border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; cursor: pointer;
+      border: 0;
+    }
+    .btn.primary { background: var(--lime); color: #061018; }
+    .btn.secondary { background: rgba(34,211,238,0.12); color: var(--cyan); border: 1px solid rgba(34,211,238,0.35); }
+    .footer-cta {
+      margin-top: 28px; background: var(--surface); border: 1px solid rgba(163,230,53,0.35);
+      border-radius: 18px; padding: 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .footer-cta h3 { font-size: 19px; margin-bottom: 4px; }
+    .footer-cta p { color: var(--muted); font-size: 14px; }
+    .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .links a { padding: 11px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; }
+    .links a.tg { background: var(--lime); color: #061018; }
+    .links a.dm { border: 1px solid var(--border); color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">KONTUR AI · Практические микромагниты</span>
+    <h1>5 рабочих инструментов за 2 минуты без PDF-воды</h1>
+    <p class="sub">Не нужно читать гайды на 30 страниц. Выбирай одну конкретную задачу, кликай и сразу забирай рабочий результат для своего бизнеса.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag lime">Интерактивный фильтр · 60 сек</span>
+          <h2>Нужна ли тебе нейросеть или хватит правила в CRM</h2>
+          <p>5 вопросов про твой процесс и честный вердикт, куда ИИ окупается, а где подрядчик продаёт воздух.</p>
+        </div>
+        <a class="btn primary" href="ai-or-crm-filter.html">Открыть фильтр</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Чек-ап + регламент · 2 мин</span>
+          <h2>Проверка 152-ФЗ и безопасности ИИ в компании</h2>
+          <p>Оценка рисков утечки клиентской базы и готовый регламент 4 запретов для команды в 1 клик.</p>
+        </div>
+        <a class="btn primary" href="ai-152fz-checkup.html">Пройти чек-ап</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag warn">Калькулятор · 60 сек</span>
+          <h2>Сколько денег бизнес тихо теряет за 1 месяц</h2>
+          <p>4 ползунка по заявкам и рутине команды: сразу видишь потери за год и срок окупаемости ИИ.</p>
+        </div>
+        <a class="btn primary" href="loss-calculator.html">Посчитать потери</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">AI-скилл для ChatGPT / Claude</span>
+          <h2>Разбор 10 проблемных звонков и чатов за 2 минуты</h2>
+          <p>Готовый системный промпт: вставляешь диалоги без оплаты и получаешь причины отказов и фразы возврата.</p>
+        </div>
+        <button class="btn secondary" onclick="copySkill('call', this)">Скопировать скилл в 1 клик</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">AI-скилл для ChatGPT / Claude</span>
+          <h2>Проверка КП и сметы любого ИИ-подрядчика</h2>
+          <p>Прогоняет чужое предложение по 7 инженерным и юридическим критериям и даёт 5 неудобных вопросов до оплаты.</p>
+        </div>
+        <button class="btn secondary" onclick="copySkill('vendor', this)">Скопировать скилл в 1 клик</button>
+      </div>
+    </div>
+
+    <div class="footer-cta">
+      <div>
+        <h3>Нужна полная рабочая система под твой бизнес</h3>
+        <p>В канале выкладываю живые экраны внедрений и разборы без сказок, а в личке за 5 рабочих дней делаем диагностику с расчётом в рублях.</p>
+      </div>
+      <div class="links">
+        <a class="tg" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
+        <a class="dm" href="https://t.me/papochkaaaaa" target="_blank">Личка @papochkaaaaa</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SKILLS = {
+      call: `Ты сильный руководитель отдела продаж и практик-аналитик. Перед тобой 5-10 реальных звонков или переписок моей компании с клиентами, которые в итоге не купили и не записались.\n\nСделай разбор строго в 4 коротких блоках (без воды и канцелярита, на ты):\n1. Топ-3 причины, почему клиенты ушли (с точными цитатами).\n2. Главные ошибки менеджеров или администраторов.\n3. Список горячих клиентов на возврат прямо сегодня с точной первой фразой.\n4. Три правки на эту неделю: какие 2 проблемы закрываются правилом CRM без ИИ, а какую 1 задачу выгодно автоматизировать.\n\nДИАЛОГИ:\n[ВСТАВЬ СЮДА 5-10 ПЕРЕПИСОК ИЛИ РАСШИФРОВОК ЗВОНКОВ]`,
+      vendor: `Ты независимый технический архитектор и юрист на стороне собственника бизнеса в РФ. Проверь коммерческое предложение подрядчика по внедрению ИИ до оплаты по 7 критериям: нужен ли там вообще ИИ, скрытые расходы на токены и сервер, 152-ФЗ и хранение данных, человек в контуре и права доступа, кому принадлежат код и доступы, измеримая метрика в рублях, реальность сроков.\n\nВыдай коротко на ты:\n1. Общий вердикт: брать, дорабатывать или бежать.\n2. Главные дыры в КП (3-5 пунктов).\n3. 5 неудобных вопросов подрядчику, которые я сразу отправлю в переписку.\n\nПРЕДЛОЖЕНИЕ ПОДРЯДЧИКА:\n[ВСТАВЬ СЮДА ТЕКСТ КП ИЛИ СМЕТЫ]`
+    };
+    async function copySkill(key, btn) {
+      await navigator.clipboard.writeText(SKILLS[key]);
+      const old = btn.textContent;
+      btn.textContent = 'Скилл скопирован в буфер';
+      setTimeout(() => btn.textContent = old, 2200);
+    }
+  </script>
+</body>
+</html>

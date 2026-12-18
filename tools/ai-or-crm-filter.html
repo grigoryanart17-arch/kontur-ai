@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Фильтр за 60 секунд: нужна ли тебе нейросеть или хватит CRM · Артём Григорян</title>
+  <style>
+    :root {
+      --bg: #060911; --surface: #0f1726; --surface-2: #162238;
+      --border: rgba(255,255,255,0.1); --text: #f3f7ff; --muted: #98a7c4;
+      --lime: #a3e635; --cyan: #22d3ee; --warn: #fbbf24; --danger: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55; padding: 20px 14px 60px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; gap: 10px; flex-wrap: wrap; }
+    .badge { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lime); background: rgba(163,230,53,0.12); border: 1px solid rgba(163,230,53,0.35); padding: 6px 12px; border-radius: 999px; }
+    .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .back:hover { color: var(--text); }
+    h1 { font-size: clamp(24px, 5vw, 34px); line-height: 1.18; margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 14px; }
+    .q-title { font-weight: 600; font-size: 16px; margin-bottom: 12px; }
+    .opts { display: grid; gap: 8px; }
+    .opt {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+      background: var(--surface-2); border: 1px solid transparent; border-radius: 12px;
+      cursor: pointer; transition: 0.15s; font-size: 14px; color: var(--text);
+    }
+    .opt:hover { border-color: rgba(163,230,53,0.4); }
+    .opt input { accent-color: var(--lime); width: 17px; height: 17px; flex-shrink: 0; }
+    .opt.active { border-color: var(--lime); background: rgba(163,230,53,0.09); }
+    .btn {
+      width: 100%; padding: 15px 18px; border: 0; border-radius: 12px;
+      background: linear-gradient(90deg, var(--lime), var(--cyan)); color: #061018;
+      font-weight: 800; font-size: 16px; cursor: pointer; margin-top: 8px;
+    }
+    .res { display: none; margin-top: 22px; background: var(--surface); border: 1px solid rgba(163,230,53,0.45); border-radius: 18px; padding: 22px; }
+    .res.show { display: block; }
+    .verdict { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+    .verdict.crm { color: var(--warn); }
+    .verdict.ai { color: var(--lime); }
+    .verdict.sec { color: var(--cyan); }
+    .verdict.stop { color: var(--danger); }
+    .res p { color: #dbe6fa; margin-bottom: 12px; font-size: 15px; }
+    .steps { list-style: none; display: grid; gap: 8px; margin: 14px 0 18px; }
+    .steps li { background: var(--surface-2); padding: 11px 14px; border-radius: 10px; font-size: 14px; }
+    .cta-box { background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.3); border-radius: 14px; padding: 16px; margin-top: 16px; }
+    .cta-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .cta-a {
+      display: inline-block; padding: 10px 16px; border-radius: 10px; text-decoration: none;
+      font-weight: 700; font-size: 14px;
+    }
+    .cta-a.primary { background: var(--lime); color: #061018; }
+    .cta-a.ghost { border: 1px solid var(--border); color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <span class="badge">Микромагнит · 60 секунд</span>
+      <a class="back" href="index.html">Все инструменты →</a>
+    </div>
+    <h1>Нужна ли тебе нейросеть или хватит простого правила в CRM</h1>
+    <p class="sub">Ответь на 5 коротких вопросов про один проблемный процесс в компании. Получишь честный вердикт без продаж воздуха.</p>
+
+    <div class="card">
+      <div class="q-title">1. Есть ли сейчас в этом процессе понятный регламент и учёт в CRM</div>
+      <div class="opts" data-q="q1">
+        <label class="opt"><input type="radio" name="q1" value="0" /> Нет, всё держится на личных чатах, блокнотах и памяти людей</label>
+        <label class="opt"><input type="radio" name="q1" value="1" /> Частично: CRM есть, но статусы заполняют через раз</label>
+        <label class="opt"><input type="radio" name="q1" value="2" /> Да, этапы понятны, данные собираются в системе</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q-title">2. Что именно съедает больше всего времени или денег</div>
+      <div class="opts" data-q="q2">
+        <label class="opt"><input type="radio" name="q2" value="rule" /> Забывают перезвонить, не ставят задачи, теряют напоминания</label>
+        <label class="opt"><input type="radio" name="q2" value="text" /> Ручной разбор звонков, чатов, документов, карточек, отчётов</label>
+        <label class="opt"><input type="radio" name="q2" value="mixed" /> И бардак с реакцией, и тяжёлая ежедневная писанина у спецов</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q-title">3. Сколько часов в неделю команда тратит на эту рутину</div>
+      <div class="opts" data-q="q3">
+        <label class="opt"><input type="radio" name="q3" value="low" /> До 5 часов в неделю</label>
+        <label class="opt"><input type="radio" name="q3" value="mid" /> От 5 до 20 часов в неделю</label>
+        <label class="opt"><input type="radio" name="q3" value="high" /> Больше 20 часов в неделю (дорогие спецы работают секретарями)</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q-title">4. Внутри задачи есть персональные данные клиентов, ФИО или медтайна</div>
+      <div class="opts" data-q="q4">
+        <label class="opt"><input type="radio" name="q4" value="no" /> Нет, только обезличенные тексты и открытые материалы</label>
+        <label class="opt"><input type="radio" name="q4" value="pd" /> Да, контакты клиентов, договоры, телефоны (152-ФЗ)</label>
+        <label class="opt"><input type="radio" name="q4" value="med" /> Да, медицинские карточки, записи приёмов, диагнозы</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q-title">5. Какова цена ошибки в этом процессе</div>
+      <div class="opts" data-q="q5">
+        <label class="opt"><input type="radio" name="q5" value="low" /> Низкая, легко поправить</label>
+        <label class="opt"><input type="radio" name="q5" value="high" /> Высокая: потеря клиента, штраф или ошибка в документе</label>
+      </div>
+    </div>
+
+    <button class="btn" id="calcBtn">Получить вердикт</button>
+
+    <div class="res" id="resBox">
+      <div class="verdict" id="vTitle"></div>
+      <p id="vSummary"></p>
+      <ul class="steps" id="vSteps"></ul>
+      <div class="cta-box">
+        <strong>Хочешь увидеть, как это работает на живых системах без сказок про пляж</strong>
+        <p style="margin-top:6px;margin-bottom:0;font-size:14px;color:var(--muted);">В Telegram выкладываю экраны рабочих систем и разборы потерь, а в личке за 5 рабочих дней разбираем твой процесс с расчётом в рублях.</p>
+        <div class="cta-links">
+          <a class="cta-a primary" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
+          <a class="cta-a ghost" href="https://t.me/papochkaaaaa" target="_blank">Диагностика в личке @papochkaaaaa</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.opt input').forEach(inp => {
+      inp.addEventListener('change', () => {
+        inp.closest('.opts').querySelectorAll('.opt').forEach(o => o.classList.remove('active'));
+        inp.closest('.opt').classList.add('active');
+      });
+    });
+
+    document.getElementById('calcBtn').addEventListener('click', () => {
+      const get = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+      const q1 = get('q1'), q2 = get('q2'), q3 = get('q3'), q4 = get('q4'), q5 = get('q5');
+      if (!q1 || !q2 || !q3 || !q4 || !q5) {
+        alert('Ответь на все 5 вопросов, это займёт 20 секунд.');
+        return;
+      }
+      const box = document.getElementById('resBox');
+      const vTitle = document.getElementById('vTitle');
+      const vSummary = document.getElementById('vSummary');
+      const vSteps = document.getElementById('vSteps');
+      let cls = 'ai', title = '', summary = '', steps = [];
+
+      if (q1 === '0') {
+        cls = 'stop';
+        title = 'Стоп: сначала порядок в CRM, нейросеть сейчас только ускорит хаос';
+        summary = 'Если нет базового учёта заявок и ответственных, любой ИИ поверх бардака просто сожжёт бюджет и вызовет саботаж команды.';
+        steps = [
+          '1. Зафиксируй 4 простых этапа сделки и одного ответственного за каждый шаг.',
+          '2. Поставь автозадачи в CRM на пропущенные звонки и вечерние заявки (это стоит 0 руб. на токены).',
+          '3. Через 2 недели, когда появятся чистые данные, уже можно подключать рабочий ИИ-инструмент.'
+        ];
+      } else if (q2 === 'rule' || q3 === 'low') {
+        cls = 'crm';
+        title = 'Нейросеть здесь не нужна: хватит жёсткого правила в CRM';
+        summary = 'Твоя задача решается простым триггером или таблицей без ежемесячных расходов на токены. Не покупай дорогого бота туда, где работает обычный регламент.';
+        steps = [
+          '1. Настрой автозадачу в CRM через 10 минут после обращения, если нет звонка.',
+          '2. Выведи руководителю ежедневную сводку по просроченным сделкам.',
+          '3. А нейросеть прибереги для задач, где люди тратят десятки часов на тексты, карточки и звонки.'
+        ];
+      } else if (q4 === 'med' || q4 === 'pd') {
+        cls = 'sec';
+        title = 'Нужен рабочий ИИ-инструмент в закрытом контуре под 152-ФЗ';
+        summary = 'Потенциал окупаемости высокий, но копировать данные в публичный ChatGPT опасно. Тебе нужна связка с обезличиванием или локальной моделью в РФ и проверкой человеком в 1 клик.';
+        steps = [
+          '1. Раздели данные: убери ФИО и телефоны до отправки в модель либо подними локальный контур в РФ.',
+          '2. Оставь финальное подтверждение за живым сотрудником (принцип второго пилота снимает страх ошибок).',
+          '3. Запусти пилот на одном узком участке (от 2 недель) и посчитай возврат денег и часов за первый месяц.'
+        ];
+      } else {
+        cls = 'ai';
+        title = 'Точное попадание: точечный ИИ-инструмент окупится с первого месяца';
+        summary = 'Процесс уже понятен, а рутина реально съедает дорогие часы команды. Здесь нейросеть работает как второй пилот и быстро отбивается в деньгах.';
+        steps = [
+          '1. Возьми один самый тяжёлый поток (разбор диалогов, черновики документов или сводки).',
+          '2. Закрой простые шаги правилами CRM, а анализ и подготовку черновиков отдай ИИ с проверкой человеком.',
+          '3. Зафиксируй базовую цифру потерь сейчас, чтобы через 30 дней сравнить результат в рублях.'
+        ];
+      }
+      if (q5 === 'high') {
+        steps.push('4. Из-за высокой цены ошибки запрети агенту самостоятельно удалять данные и отправлять сообщения клиентам без подтверждения.');
+      }
+
+      vTitle.className = 'verdict ' + cls;
+      vTitle.textContent = title;
+      vSummary.textContent = summary;
+      vSteps.innerHTML = steps.map(s => `<li>${s}</li>`).join('');
+      box.classList.add('show');
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>
