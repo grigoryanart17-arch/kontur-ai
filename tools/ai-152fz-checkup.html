@@ -61,7 +61,7 @@
   <div class="wrap">
     <div class="top">
       <span class="badge">Микромагнит · 152-ФЗ</span>
-      <a class="back" href="index.html">Все инструменты →</a>
+      <a class="back" href="index.html">Все инструменты</a>
     </div>
     <h1>Чек-ап безопасности ИИ и 152-ФЗ в компании за 2 минуты</h1>
     <p class="sub">Отметь пункты, которые сейчас происходят у тебя в команде. Увидишь реальный уровень риска и сразу заберёшь готовый регламент 4 запретов для сотрудников и ИИ-агентов.</p>
@@ -95,41 +95,75 @@
         <p style="margin-top:6px;font-size:14px;color:var(--muted);">В канале разбираю реальную архитектуру локальных моделей и безопасных агентных систем. Если нужно проверить твой контур, пиши в личку.</p>
         <div class="cta-links">
           <a class="cta-a primary" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
-          <a class="cta-a ghost" href="https://t.me/papochkaaaaa" target="_blank">Разбор контура @papochkaaaaa</a>
+          <a class="cta-a ghost" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Разбор контура @papochkaaaaa</a>
         </div>
       </div>
     </div>
   </div>
 
   <script>
+    (function saveUtm() {
+      const p = new URLSearchParams(location.search);
+      if (p.get('utm_source')) sessionStorage.setItem('kai_utm_source', p.get('utm_source'));
+      if (p.get('utm_campaign')) sessionStorage.setItem('kai_utm_campaign', p.get('utm_campaign'));
+    })();
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
     document.getElementById('checkBtn').addEventListener('click', () => {
       const checked = [...document.querySelectorAll('.row input:checked')];
       const score = checked.reduce((a, c) => a + Number(c.value), 0);
       const rLevel = document.getElementById('rLevel');
       const rText = document.getElementById('rText');
+      let zone = 'Зелёная зона';
       if (score === 0) {
         rLevel.className = 'level ok';
         rLevel.textContent = 'Зелёная зона: базовый порядок есть';
         rText.textContent = 'Критичных дыр ты не отметил. Всё равно закрепи в команде регламент 4 запретов ниже, чтобы при масштабировании ИИ никто случайно не вынес клиентскую базу в публичный чат.';
       } else if (score <= 4) {
+        zone = 'Жёлтая зона';
         rLevel.className = 'level mid';
         rLevel.textContent = `Жёлтая зона (${score} баллов риска): есть управляемые дыры`;
         rText.textContent = 'Пока без катастрофы, но данные уже начинают расползаться по личным аккаунтам и сервисам. Начни с внедрения 4 правил ниже и обезличивания полей до отправки в модель.';
       } else {
+        zone = 'Красная зона';
         rLevel.className = 'level bad';
         rLevel.textContent = `Красная зона (${score} баллов риска): высокий риск по 152-ФЗ и утечкам`;
         rText.textContent = 'Прямо сейчас клиентская база или рабочие процессы находятся под ударом. Закрой доступ к публичным чатам для данных с ФИО и переведи чувствительные задачи в закрытый контур с проверкой человеком.';
       }
+      const src = sessionStorage.getItem('kai_utm_source') || '';
+      const tag = src ? ` [${src}]` : '';
+      const msg = `Привет! Прошёл чек-ап 152-ФЗ на pipeline-ai.ru${tag}: ${zone}, ${score} баллов риска. Хочу обсудить безопасный ИИ-контур.`;
+      document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
+
       const box = document.getElementById('resBox');
       box.classList.add('show');
       box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     document.getElementById('copyBtn').addEventListener('click', async () => {
-      await navigator.clipboard.writeText(document.getElementById('policyText').textContent);
+      const ok = await copyTextSafe(document.getElementById('policyText').textContent);
       const b = document.getElementById('copyBtn');
-      b.textContent = 'Скопировано в буфер';
-      setTimeout(() => b.textContent = 'Скопировать регламент в 1 клик', 2000);
+      b.textContent = ok ? 'Скопировано в буфер' : 'Выдели текст регламента выше вручную';
+      setTimeout(() => b.textContent = 'Скопировать регламент в 1 клик', 2400);
     });
   </script>
 </body>

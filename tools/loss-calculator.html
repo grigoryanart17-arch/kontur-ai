@@ -48,7 +48,7 @@
   <div class="wrap">
     <div class="top">
       <span class="badge">Микромагнит · Калькулятор</span>
-      <a class="back" href="index.html">Все инструменты →</a>
+      <a class="back" href="index.html">Все инструменты</a>
     </div>
     <h1>Сколько денег бизнес тихо теряет за один обычный месяц</h1>
     <p class="sub">Подвинь 4 ползунка под свои цифры. Калькулятор сразу покажет потери на упущенных обращениях и дорогих часах команды, которые уходят в рутину.</p>
@@ -94,13 +94,19 @@
         <p style="margin-top:6px;font-size:14px;color:var(--muted);">На диагностике (45 000 руб., 100% в зачёт запуска от 190 000 руб.) разбираем твои реальные звонки, чаты и рутину и показываем, как вернуть часть этих денег уже в первый месяц.</p>
         <div class="cta-links">
           <a class="cta-a primary" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
-          <a class="cta-a ghost" href="https://t.me/papochkaaaaa" target="_blank">Обсудить в личке @papochkaaaaa</a>
+          <a class="cta-a ghost" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Обсудить в личке @papochkaaaaa</a>
         </div>
       </div>
     </div>
   </div>
 
   <script>
+    (function saveUtm() {
+      const p = new URLSearchParams(location.search);
+      if (p.get('utm_source')) sessionStorage.setItem('kai_utm_source', p.get('utm_source'));
+      if (p.get('utm_campaign')) sessionStorage.setItem('kai_utm_campaign', p.get('utm_campaign'));
+    })();
+
     const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' руб.';
     const els = ['leads', 'check', 'leak', 'staff'].map(id => document.getElementById(id));
     function recalc() {
@@ -127,6 +133,10 @@
       const payback = monthTotal > 0 ? Math.max(1, Math.round(190000 / (monthTotal * 0.4))) : 1;
       document.getElementById('rComment').textContent =
         `Даже если вернуть всего 40% этих потерь (${fmt(monthTotal * 0.4)} в месяц), запуск рабочего ИИ-инструмента от 190 000 руб. отбивается примерно за ${payback} мес., а дальше работает в чистый плюс.`;
+      const src = sessionStorage.getItem('kai_utm_source') || '';
+      const tag = src ? ` [${src}]` : '';
+      const msg = `Привет! Посчитал потери в калькуляторе pipeline-ai.ru${tag}: около ${fmt(monthTotal)} в месяц (${fmt(yearTotal)} в год). Хочу обсудить диагностику.`;
+      document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
     }
     els.forEach(e => e.addEventListener('input', recalc));
     recalc();

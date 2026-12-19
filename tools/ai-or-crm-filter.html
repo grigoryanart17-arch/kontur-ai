@@ -63,7 +63,7 @@
   <div class="wrap">
     <div class="top">
       <span class="badge">Микромагнит · 60 секунд</span>
-      <a class="back" href="index.html">Все инструменты →</a>
+      <a class="back" href="index.html">Все инструменты</a>
     </div>
     <h1>Нужна ли тебе нейросеть или хватит простого правила в CRM</h1>
     <p class="sub">Ответь на 5 коротких вопросов про один проблемный процесс в компании. Получишь честный вердикт без продаж воздуха.</p>
@@ -123,13 +123,19 @@
         <p style="margin-top:6px;margin-bottom:0;font-size:14px;color:var(--muted);">В Telegram выкладываю экраны рабочих систем и разборы потерь, а в личке за 5 рабочих дней разбираем твой процесс с расчётом в рублях.</p>
         <div class="cta-links">
           <a class="cta-a primary" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
-          <a class="cta-a ghost" href="https://t.me/papochkaaaaa" target="_blank">Диагностика в личке @papochkaaaaa</a>
+          <a class="cta-a ghost" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Диагностика в личке @papochkaaaaa</a>
         </div>
       </div>
     </div>
   </div>
 
   <script>
+    (function saveUtm() {
+      const p = new URLSearchParams(location.search);
+      if (p.get('utm_source')) sessionStorage.setItem('kai_utm_source', p.get('utm_source'));
+      if (p.get('utm_campaign')) sessionStorage.setItem('kai_utm_campaign', p.get('utm_campaign'));
+    })();
+
     document.querySelectorAll('.opt input').forEach(inp => {
       inp.addEventListener('change', () => {
         inp.closest('.opts').querySelectorAll('.opt').forEach(o => o.classList.remove('active'));
@@ -195,6 +201,10 @@
       vTitle.textContent = title;
       vSummary.textContent = summary;
       vSteps.innerHTML = steps.map(s => `<li>${s}</li>`).join('');
+      const src = sessionStorage.getItem('kai_utm_source') || '';
+      const tag = src ? ` [${src}]` : '';
+      const msg = `Привет! Прошёл фильтр ИИ или CRM на pipeline-ai.ru${tag}. Вердикт: ${title}. Хочу разобрать мой процесс.`;
+      document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
       box.classList.add('show');
       box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
