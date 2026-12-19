@@ -135,7 +135,7 @@
         `Даже если вернуть всего 40% этих потерь (${fmt(monthTotal * 0.4)} в месяц), запуск рабочего ИИ-инструмента от 190 000 руб. отбивается примерно за ${payback} мес., а дальше работает в чистый плюс.`;
       const src = sessionStorage.getItem('kai_utm_source') || '';
       const tag = src ? ` [${src}]` : '';
-      const msg = `Привет! Посчитал потери в калькуляторе pipeline-ai.ru${tag}: около ${fmt(monthTotal)} в месяц (${fmt(yearTotal)} в год). Хочу обсудить диагностику.`;
+      const msg = `Привет! Посчитал потери в калькуляторе${tag}: около ${fmt(monthTotal)} в месяц (${fmt(yearTotal)} в год). Хочу обсудить диагностику.`;
       document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
     }
     els.forEach(e => e.addEventListener('input', recalc));

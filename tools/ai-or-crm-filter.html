@@ -203,7 +203,7 @@
       vSteps.innerHTML = steps.map(s => `<li>${s}</li>`).join('');
       const src = sessionStorage.getItem('kai_utm_source') || '';
       const tag = src ? ` [${src}]` : '';
-      const msg = `Привет! Прошёл фильтр ИИ или CRM на pipeline-ai.ru${tag}. Вердикт: ${title}. Хочу разобрать мой процесс.`;
+      const msg = `Привет! Прошёл фильтр ИИ или CRM${tag}. Вердикт: ${title}. Хочу разобрать мой процесс.`;
       document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
       box.classList.add('show');
       box.scrollIntoView({ behavior: 'smooth', block: 'start' });
