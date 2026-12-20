@@ -42,81 +42,78 @@
       display: flex; align-items: center; justify-content: space-between;
       gap: 14px; padding: 13px 0; flex-wrap: wrap;
     }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 15px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: 15px; }
     .mark {
-      width: 32px; height: 32px; border-radius: 9px;
-      background: linear-gradient(135deg, var(--lime), var(--cyan));
-      color: #070b13; font-family: var(--mono); font-weight: 800; font-size: 12px;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--lime);
+      color: #070b13; font-family: var(--mono); font-weight: 600; font-size: 11.5px;
       display: grid; place-items: center;
     }
     .nav-links { display: flex; gap: 18px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
     .nav-links a:hover, .nav-links a.active { color: var(--lime); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 20px; border-radius: 999px; font-weight: 800; font-size: 13.5px;
-      cursor: pointer; border: 1px solid transparent; transition: .18s; font-family: inherit;
+      padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 13.5px;
+      cursor: pointer; border: 1px solid transparent; transition: background-color 0.16s, border-color 0.16s, color 0.16s; font-family: inherit;
     }
-    .btn-lime { background: linear-gradient(135deg, #bdf74b, var(--lime)); color: #070b13; }
-    .btn-lime:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(163, 230, 53, 0.32); }
-    .btn-ghost { background: rgba(255,255,255,0.04); border-color: var(--border); color: var(--text); }
-    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-lime { background: var(--lime); color: #070b13; }
+    .btn-lime:hover { background: #bef264; }
+    .btn-ghost { background: rgba(255,255,255,0.03); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.28); background: rgba(255,255,255,0.06); }
 
     section { padding: 64px 0; border-bottom: 1px solid var(--border); }
     .hero {
-      background:
-        radial-gradient(circle at 84% 12%, rgba(34, 211, 238, 0.14), transparent 40%),
-        radial-gradient(circle at 12% 76%, rgba(163, 230, 53, 0.10), transparent 36%),
-        var(--bg);
+      background: var(--bg);
       padding: 58px 0 64px;
     }
     .pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
-      background: rgba(163, 230, 53, 0.12); border: 1px solid rgba(163, 230, 53, 0.30);
-      color: var(--lime); font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px; border-radius: 8px;
+      background: rgba(163, 230, 53, 0.10); border: 1px solid rgba(163, 230, 53, 0.24);
+      color: var(--lime); font-family: var(--mono); font-size: 12px; font-weight: 500;
       margin-bottom: 16px;
     }
     .pill-warn {
-      background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.32); color: var(--rose);
+      background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.30); color: var(--rose);
     }
     h1 {
-      font-family: var(--display); font-size: clamp(28px, 4vw, 48px);
-      line-height: 1.09; letter-spacing: -0.025em; margin-bottom: 16px; max-width: 920px;
+      font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.5vw, 42px);
+      line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 16px; max-width: 980px;
     }
     h1 span { color: var(--lime); }
     h2 {
-      font-family: var(--display); font-size: clamp(23px, 3vw, 34px);
+      font-family: var(--display); font-weight: 600; font-size: clamp(23px, 3vw, 34px);
       line-height: 1.16; letter-spacing: -0.02em; margin-bottom: 12px;
     }
     .lead { font-size: 16px; color: var(--muted); max-width: 780px; margin-bottom: 24px; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
     .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .stat { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
-    .stat-v { font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--lime); }
+    .stat { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .stat-v { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 600; color: var(--lime); }
     .stat-l { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .card {
-      background: var(--bg2); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
       display: flex; flex-direction: column; gap: 10px;
     }
-    .card.accent { border-color: rgba(163, 230, 53, 0.42); background: linear-gradient(180deg, rgba(163,230,53,0.07), var(--bg2)); }
-    .card.warn { border-color: rgba(251, 113, 133, 0.36); background: linear-gradient(180deg, rgba(251,113,133,0.06), var(--bg2)); }
-    .card h3 { font-family: var(--display); font-size: 18px; line-height: 1.25; }
+    .card.accent { border-color: rgba(163, 230, 53, 0.34); background: #111b2a; }
+    .card.warn { border-color: rgba(251, 113, 133, 0.30); background: #191522; }
+    .card h3 { font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.25; }
     .card p, .card li { font-size: 14px; color: var(--muted); }
     .card ul { padding-left: 18px; display: grid; gap: 6px; }
-    .price { font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--lime); }
+    .price { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 600; color: var(--lime); }
     .card-links { margin-top: auto; padding-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
     .chip-link {
-      font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 8px;
+      font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 8px;
       background: var(--bg3); border: 1px solid var(--border); color: var(--text);
     }
     .chip-link:hover { border-color: var(--lime); color: var(--lime); }
 
     .lead-box {
-      background: linear-gradient(135deg, rgba(163,230,53,0.08), rgba(34,211,238,0.06), var(--bg2));
-      border: 1px solid rgba(163,230,53,0.34); border-radius: 22px; padding: 30px;
+      background: var(--bg2);
+      border: 1px solid rgba(163,230,53,0.28); border-radius: 18px; padding: 28px;
       display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start;
     }
     .field { margin-bottom: 12px; }
@@ -174,7 +171,6 @@
       <div class="actions">
         <a class="btn btn-lime" href="benchmark.html">Пройти бесплатный 2-минутный индекс клиники</a>
         <a class="btn btn-ghost" href="#solutions">Смотреть решения и цены</a>
-        <a class="btn btn-ghost" href="https://t.me/papochkaaaaa" target="_blank" rel="noopener">Написать @papochkaaaaa</a>
       </div>
       <div class="stats">
         <div class="stat">
