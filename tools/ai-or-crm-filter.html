@@ -32,8 +32,16 @@
       cursor: pointer; transition: 0.15s; font-size: 14px; color: var(--text);
     }
     .opt:hover { border-color: rgba(163,230,53,0.4); }
-    .opt input { accent-color: var(--lime); width: 17px; height: 17px; flex-shrink: 0; }
+    .opt input {
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
+      border: 2px solid #354b73; background: #0a101d; flex-shrink: 0; position: relative;
+    }
+    .opt input:checked { border-color: var(--lime); background: var(--lime); box-shadow: inset 0 0 0 3px #060911; }
     .opt.active { border-color: var(--lime); background: rgba(163,230,53,0.09); }
+    .copy-btn {
+      padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(163,230,53,0.45);
+      background: rgba(163,230,53,0.12); color: var(--lime); font-weight: 700; cursor: pointer; font-size: 14px;
+    }
     .btn {
       width: 100%; padding: 15px 18px; border: 0; border-radius: 12px;
       background: var(--lime); color: #060911;
@@ -118,12 +126,13 @@
       <div class="verdict" id="vTitle"></div>
       <p id="vSummary"></p>
       <ul class="steps" id="vSteps"></ul>
+      <button type="button" class="copy-btn" id="copyVerdictBtn">Скопировать вердикт и план из 3 шагов в 1 клик</button>
       <div class="cta-box">
-        <strong>Хочешь увидеть, как это работает на живых системах без сказок про пляж</strong>
-        <p style="margin-top:6px;margin-bottom:0;font-size:14px;color:var(--muted);">В Telegram выкладываю экраны рабочих систем и разборы потерь, а в личке за 5 рабочих дней разбираем твой процесс с расчётом в рублях.</p>
+        <strong>Случай пограничный или хочешь проверить процесс на цифрах</strong>
+        <p style="margin-top:6px;margin-bottom:0;font-size:14px;color:var(--muted);">Пришли свой вердикт и 2 предложения о процессе в @papochkaaaaa: подскажу, закроется ли задача штатным правилом CRM за 0 руб. или нужна диагностика до 5 рабочих дней с расчётом окупаемости.</p>
         <div class="cta-links">
-          <a class="cta-a primary" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
-          <a class="cta-a ghost" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Диагностика в личке @papochkaaaaa</a>
+          <a class="cta-a primary" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Сверить мой вердикт в @papochkaaaaa</a>
+          <a class="cta-a ghost" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
         </div>
       </div>
     </div>
@@ -211,6 +220,32 @@
       document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
       box.classList.add('show');
       box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('copyVerdictBtn').addEventListener('click', async () => {
+      const text = [
+        'Вердикт по процессу: ' + document.getElementById('vTitle').textContent,
+        document.getElementById('vSummary').textContent,
+        '',
+        'План действий:',
+        ...[...document.querySelectorAll('#vSteps li')].map(li => li.textContent),
+        '',
+        'Источник: @artem_grigoryan_ai'
+      ].join('\n');
+      let ok = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+      }
+      if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      const b = document.getElementById('copyVerdictBtn');
+      b.textContent = ok ? 'План скопирован в буфер' : 'Не вышло скопировать';
+      setTimeout(() => b.textContent = 'Скопировать вердикт и план из 3 шагов в 1 клик', 2400);
     });
   </script>
 </body>

@@ -50,6 +50,13 @@
     .sk-val { font-size: clamp(17px, 4vw, 22px); font-weight: 800; margin-top: 2px; }
     .sk-val.red { color: var(--danger); }
     .sk-val.lime { color: var(--lime); }
+    .scen-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .scen-btn {
+      flex: 1; min-width: 150px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .scen-btn.active { background: rgba(163,230,53,0.14); border-color: var(--lime); color: var(--lime); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
     .metric { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
     .m-lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -75,8 +82,8 @@
     <p class="sub">Подвинь 4 ползунка под свои цифры. Калькулятор сразу покажет потери на упущенных обращениях и дорогих часах команды, которые уходят в рутину.</p>
 
     <div class="sticky-kpi" aria-live="polite">
-      <div><div class="sk-lbl">Потери в месяц</div><div class="sk-val red" id="sMonth">347 400 руб.</div></div>
-      <div><div class="sk-lbl">Тихие потери за год</div><div class="sk-val lime" id="sYear">4 168 800 руб.</div></div>
+      <div><div class="sk-lbl">Потери в месяц</div><div class="sk-val red" id="sMonth">293 400 руб.</div></div>
+      <div><div class="sk-lbl">Тихие потери за год</div><div class="sk-val lime" id="sYear">3 520 800 руб.</div></div>
     </div>
 
     <div class="card">
@@ -99,10 +106,17 @@
     </div>
 
     <div class="card">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Допущение: какая доля потерянных обращений реально дошла бы до оплаты при вовремя сделанном касании</div>
+      <div class="scen-row" id="scenRow">
+        <button type="button" class="scen-btn" data-conv="0.15">Осторожный (15%)</button>
+        <button type="button" class="scen-btn active" data-conv="0.25">Рабочий (25%)</button>
+        <button type="button" class="scen-btn" data-conv="0.35">Сильный ОП (35%)</button>
+      </div>
+
       <div class="grid">
         <div class="metric">
           <div class="m-lbl">Упущенная выручка в месяц</div>
-          <div class="m-num red" id="rLeadLoss">189 000 руб.</div>
+          <div class="m-num red" id="rLeadLoss">135 000 руб.</div>
         </div>
         <div class="metric">
           <div class="m-lbl">Сгорает на рутине (при 1 200 руб./ч)</div>
@@ -110,18 +124,18 @@
         </div>
         <div class="metric">
           <div class="m-lbl">Итого тихих потерь за год</div>
-          <div class="m-num lime" id="rYearLoss">4 168 800 руб.</div>
+          <div class="m-num lime" id="rYearLoss">3 520 800 руб.</div>
         </div>
       </div>
-      <p style="margin-top:12px;font-size:13px;color:var(--muted);">Формула расчёта (без страшилок): из потерянных обращений в оплату закладывается консервативно только 35%, а на рутину считается 1 час в день при 22 рабочих днях и ставке 1 200 руб./ч. Реальную цифру уточняем по твоей CRM.</p>
-      <p class="note" id="rComment">Даже если вернуть всего 40% этих потерь (138 960 руб. в месяц), запуск рабочего ИИ-инструмента от 190 000 руб. отбивается примерно за 1 мес., а дальше работает в чистый плюс.</p>
+      <p style="margin-top:12px;font-size:13px;color:var(--muted);" id="rFormula">Формула расчёта (открытая): потерянные обращения умножаются на выбранный коэффициент доходимости в оплату (сейчас 25%), а рутина считается по 1 часу в день за 22 рабочих дня при ставке 1 200 руб./ч. Это предварительная оценка до аудита твоей CRM.</p>
+      <p class="note" id="rComment">Ориентир окупаемости до диагностики: если вернуть от 30% до 45% этих потерь, часть задач закроется правилом в CRM за 0 руб., а запуск рабочего ИИ-инструмента от 190 000 руб. отбивается в диапазоне от 2 до 3 мес.</p>
 
       <div class="cta-box">
-        <strong>Хочешь проверить свои реальные цифры за 5 рабочих дней</strong>
-        <p style="margin-top:6px;font-size:14px;color:var(--muted);">На диагностике (45 000 руб., 100% в зачёт запуска от 190 000 руб.) разбираем твои реальные звонки, чаты и рутину и показываем, как вернуть часть этих денег уже в первый месяц.</p>
+        <strong>Пришли скрин расчёта: отделим задачи CRM от ИИ за 10 минут</strong>
+        <p style="margin-top:6px;font-size:14px;color:var(--muted);">В личке сверим цифры по твоей нише и честно посмотрим, какую долю потерь заберёт простое правило в CRM за 0 руб., а где имеет смысл диагностика до 5 рабочих дней (45 000 руб., целиком в зачёт запуска от 2 недель).</p>
         <div class="cta-links">
-          <a class="cta-a primary" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
-          <a class="cta-a ghost" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Обсудить в личке @papochkaaaaa</a>
+          <a class="cta-a primary" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Сверить мой расчёт в @papochkaaaaa</a>
+          <a class="cta-a ghost" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
         </div>
       </div>
     </div>
@@ -140,6 +154,7 @@
 
     const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' руб.';
     const els = ['leads', 'check', 'leak', 'staff'].map(id => document.getElementById(id));
+    let convRate = 0.25;
     function recalc() {
       const leads = +els[0].value;
       const check = +els[1].value;
@@ -150,9 +165,7 @@
       document.getElementById('oLeak').textContent = leak + '%';
       document.getElementById('oStaff').textContent = staff + ' чел.';
 
-      // Conservative: only 35% of leaked leads would convert if caught properly
-      const leadLoss = leads * (leak / 100) * 0.35 * check;
-      // 22 workdays * 1 hour * 1200 rub/h * staff
+      const leadLoss = leads * (leak / 100) * convRate * check;
       const routineLoss = staff * 22 * 1200;
       const monthTotal = leadLoss + routineLoss;
       const yearTotal = monthTotal * 12;
@@ -163,14 +176,29 @@
       document.getElementById('sMonth').textContent = fmt(monthTotal);
       document.getElementById('sYear').textContent = fmt(yearTotal);
 
-      const payback = monthTotal > 0 ? Math.max(1, Math.round(190000 / (monthTotal * 0.4))) : 1;
+      const pctLbl = Math.round(convRate * 100) + '%';
+      document.getElementById('rFormula').textContent =
+        `Формула расчёта (открытая): потерянные обращения умножаются на выбранный коэффициент доходимости в оплату (сейчас ${pctLbl}), а рутина считается по 1 часу в день за 22 рабочих дня при ставке 1 200 руб./ч. Это предварительная оценка до аудита твоей CRM.`;
+
+      const lowRec = Math.max(1, monthTotal * 0.30);
+      const highRec = Math.max(1, monthTotal * 0.45);
+      const pbFast = Math.max(1, Math.round(190000 / highRec));
+      const pbSlow = Math.max(pbFast + 1, Math.round(190000 / lowRec));
       document.getElementById('rComment').textContent =
-        `Даже если вернуть всего 40% этих потерь (${fmt(monthTotal * 0.4)} в месяц), запуск рабочего ИИ-инструмента от 190 000 руб. отбивается примерно за ${payback} мес., а дальше работает в чистый плюс.`;
+        `Ориентир окупаемости до диагностики: если вернуть от 30% до 45% этих потерь (${fmt(lowRec)} или ${fmt(highRec)} в месяц), базовые дыры закроются правилом в CRM за 0 руб., а рабочий ИИ-инструмент от 190 000 руб. окупается в диапазоне от ${pbFast} до ${pbSlow} мес.`;
       const src = safeGet('kai_utm_source');
       const tag = src ? ` [${src}]` : '';
-      const msg = `Привет! Посчитал потери в калькуляторе${tag}: около ${fmt(monthTotal)} в месяц (${fmt(yearTotal)} в год). Хочу обсудить диагностику.`;
+      const msg = `Привет! Посчитал потери в калькуляторе${tag} (сценарий ${pctLbl}): около ${fmt(monthTotal)} в месяц. Хочу сверить, что закрыть в CRM, а где нужен ИИ.`;
       document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
     }
+    document.getElementById('scenRow').addEventListener('click', e => {
+      const b = e.target.closest('.scen-btn');
+      if (!b) return;
+      document.querySelectorAll('.scen-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      convRate = Number(b.getAttribute('data-conv')) || 0.25;
+      recalc();
+    });
     els.forEach(e => e.addEventListener('input', recalc));
     recalc();
   </script>

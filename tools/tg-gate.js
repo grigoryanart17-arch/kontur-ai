@@ -12,11 +12,35 @@
   } catch (e) {}
 
   const verifiedNow = access === 'sub1' || utmSrc === 'tg_bot';
+  function propagateInternalLinks() {
+    let src = utmSrc;
+    let cmp = utmCmp;
+    try {
+      if (!src) src = sessionStorage.getItem('kai_utm_source') || 'tg_bot';
+      if (!cmp) cmp = sessionStorage.getItem('kai_utm_campaign') || '';
+    } catch (e) {
+      if (!src) src = 'tg_bot';
+    }
+    document.querySelectorAll('a[href]').forEach(a => {
+      const raw = a.getAttribute('href') || '';
+      if (!raw || raw.startsWith('http') || raw.startsWith('#') || raw.startsWith('mailto:') || a.hasAttribute('download')) return;
+      if (!/\.html(\?|$)/.test(raw)) return;
+      const [base, qs] = raw.split('?');
+      const sp = new URLSearchParams(qs || '');
+      sp.set('access', 'sub1');
+      if (src && !sp.get('utm_source')) sp.set('utm_source', src);
+      if (cmp && !sp.get('utm_campaign')) sp.set('utm_campaign', cmp);
+      a.setAttribute('href', base + '?' + sp.toString());
+    });
+  }
+
   if (verifiedNow) {
     try {
       localStorage.setItem('kai_tg_sub_ok', '1');
       localStorage.setItem('kai_tg_sub_ts', String(Date.now()));
     } catch (e) {}
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', propagateInternalLinks);
+    else propagateInternalLinks();
     return;
   }
 
@@ -28,7 +52,11 @@
     hasPass = ok && ts > 0 && (Date.now() - ts) < 30 * 24 * 60 * 60 * 1000;
   } catch (e) {}
 
-  if (hasPass) return;
+  if (hasPass) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', propagateInternalLinks);
+    else propagateInternalLinks();
+    return;
+  }
 
   function mountGate() {
     const wrap = document.querySelector('.wrap');
