@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Калькулятор невидимых потерь бизнеса на рутине и заявках · Артём Григорян</title>
+  <title>Оценка потерь бизнеса на заявках и ручной работе · Артём Григорян</title>
   <style>
     :root {
       --bg: #060911; --surface: #0f1726; --surface-2: #162238;
@@ -78,12 +78,12 @@
       <span class="badge">Микромагнит · Калькулятор</span>
       <a class="back" href="index.html">Все инструменты</a>
     </div>
-    <h1>Сколько денег бизнес тихо теряет за один обычный месяц</h1>
-    <p class="sub">Подвинь 4 ползунка под свои цифры. Калькулятор сразу покажет потери на упущенных обращениях и дорогих часах команды, которые уходят в рутину.</p>
+    <h1>Оценка потерь на заявках и ручной работе по твоим вводным</h1>
+    <p class="sub">Подвинь 5 ползунков под свои цифры и переключи сценарий возврата. Сразу получишь расчёт с открытой формулой и 3 точки в CRM, которые стоит проверить сегодня за 0 руб.</p>
 
     <div class="sticky-kpi" aria-live="polite">
-      <div><div class="sk-lbl">Потери в месяц</div><div class="sk-val red" id="sMonth">293 400 руб.</div></div>
-      <div><div class="sk-lbl">Тихие потери за год</div><div class="sk-val lime" id="sYear">3 520 800 руб.</div></div>
+      <div><div class="sk-lbl">Оценка в месяц</div><div class="sk-val red" id="sMonth">293 400 руб.</div></div>
+      <div><div class="sk-lbl">Оценка за год</div><div class="sk-val lime" id="sYear">3 520 800 руб.</div></div>
     </div>
 
     <div class="card">
@@ -127,18 +127,25 @@
           <div class="m-num cyan" id="rRoutineLoss">158 400 руб.</div>
         </div>
         <div class="metric">
-          <div class="m-lbl">Итого тихих потерь за год</div>
+          <div class="m-lbl">Оценка потерь за год</div>
           <div class="m-num lime" id="rYearLoss">3 520 800 руб.</div>
         </div>
       </div>
       <p style="margin-top:12px;font-size:13px;color:var(--muted);" id="rFormula">Формула расчёта (открытая): потерянные обращения умножаются на выбранный коэффициент доходимости в оплату (сейчас 25%), а рутина считается по 1 часу в день за 22 рабочих дня при ставке 1 200 руб./ч. Это предварительная оценка до аудита твоей CRM.</p>
       <p class="note" id="rComment">Ориентир окупаемости до диагностики: если вернуть от 30% до 45% этих потерь, часть задач закроется правилом в CRM за 0 руб., а запуск рабочего ИИ-инструмента от 190 000 руб. отбивается в диапазоне от 2 до 3 мес.</p>
 
+      <div style="margin-top:16px;padding:14px;border-radius:12px;background:#0a101d;border:1px solid var(--border);font-size:13.5px;color:#dbe6fa;">
+        <strong style="color:var(--lime);display:block;margin-bottom:6px;">Что проверить в своей CRM прямо сегодня (за 0 руб. бюджета):</strong>
+        1. Сколько вчерашних звонков и вечерних чатов после 19:00 висят без назначенной задачи и даты следующего шага.<br/>
+        2. Есть ли в CRM автоматическое уведомление старшему смены или РОПу, если новой заявке не ответили за 15 минут.<br/>
+        3. Какая одна ежедневная текстовая сводка или карточка съедает у дорогих специалистов больше всего ручного времени.
+      </div>
+
       <div class="cta-box">
-        <strong>Пришли скрин расчёта: отделим задачи CRM от ИИ за 10 минут</strong>
-        <p style="margin-top:6px;font-size:14px;color:var(--muted);">В личке сверим цифры по твоей нише и честно посмотрим, какую долю потерь заберёт простое правило в CRM за 0 руб., а где имеет смысл диагностика до 5 рабочих дней (45 000 руб., целиком в зачёт запуска от 2 недель).</p>
+        <strong>Пришли скрин расчёта: бесплатно разберём 3 потери для твоей CRM</strong>
+        <p style="margin-top:6px;font-size:14px;color:var(--muted);">Отправь скрин или цифры в личку: за 10 минут покажу, какие дыры в твоей воронке закрываются штатным правилом CRM без бюджета на разработку, а где реально нужен отдельный инструмент.</p>
         <div class="cta-links">
-          <a class="cta-a primary" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Сверить мой расчёт в @papochkaaaaa</a>
+          <a class="cta-a primary" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Прислать скрин на бесплатную сверку</a>
           <a class="cta-a ghost" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
         </div>
       </div>

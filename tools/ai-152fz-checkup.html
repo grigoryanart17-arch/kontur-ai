@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Чек-ап 152-ФЗ и безопасности ИИ в компании за 2 минуты · Артём Григорян</title>
+  <title>Проверь за 2 минуты, может ли менеджер унести твою базу сегодня · Артём Григорян</title>
   <style>
     :root {
       --bg: #060911; --surface: #0f1726; --surface-2: #162238;
@@ -14,19 +14,47 @@
     body {
       background: var(--bg); color: var(--text);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.55; padding: 20px 14px 60px;
+      line-height: 1.55; padding: 18px 14px 56px;
     }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; gap: 10px; flex-wrap: wrap; }
+    .wrap { max-width: 700px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
     .badge { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cyan); background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.35); padding: 6px 12px; border-radius: 999px; }
     .back { color: var(--muted); text-decoration: none; font-size: 14px; }
     .back:hover { color: var(--text); }
-    h1 { font-size: clamp(24px, 5vw, 34px); line-height: 1.18; margin-bottom: 10px; }
-    .sub { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
-    .list { display: grid; gap: 10px; }
+    h1 { font-size: clamp(22px, 5vw, 30px); line-height: 1.18; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 14.5px; margin-bottom: 12px; }
+    .sticky-kpi {
+      position: sticky; top: 8px; z-index: 20;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: rgba(15,23,38,0.96); border: 1px solid rgba(34,211,238,0.38);
+      border-radius: 14px; padding: 11px 13px; margin-bottom: 12px;
+    }
+    .sk-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .sk-val { font-size: clamp(14px, 3.6vw, 20px); font-weight: 800; margin-top: 2px; }
+    .sk-val.warn { color: var(--warn); }
+    .sk-val.danger { color: var(--danger); }
+    .sk-val.lime { color: var(--lime); }
+    .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .mini-sliders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    @media (max-width: 640px) { .mini-sliders { grid-template-columns: 1fr; } }
+    .f-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; gap: 6px; }
+    .f-val { font-weight: 800; color: var(--lime); white-space: nowrap; }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
+      border-radius: 999px; background: #1e2d48; outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 20px; height: 20px;
+      border-radius: 50%; background: var(--lime); border: 3px solid #060911; cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px; height: 20px; border-radius: 50%; background: var(--lime);
+      border: 3px solid #060911; cursor: pointer;
+    }
+    .list { display: grid; gap: 8px; }
     .row {
-      display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; cursor: pointer; transition: 0.15s;
+      display: flex; align-items: flex-start; gap: 11px; padding: 11px 13px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; cursor: pointer;
     }
     .row.active { border-color: rgba(251,113,133,0.65); background: rgba(251,113,133,0.08); }
     .row input {
@@ -34,30 +62,36 @@
       border-radius: 6px; border: 2px solid #354b73; background: #0a101d; flex-shrink: 0; cursor: pointer;
     }
     .row input:checked { background: var(--danger); border-color: var(--danger); box-shadow: inset 0 0 0 3px #060911; }
-    .row span { font-size: 15px; }
-    .row small { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
-    .btn {
-      width: 100%; padding: 15px 18px; border: 0; border-radius: 12px;
-      background: var(--lime); color: #060911;
-      font-weight: 800; font-size: 16px; cursor: pointer; margin-top: 16px;
-    }
-    .res { display: none; margin-top: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
-    .res.show { display: block; }
-    .level { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .row span { font-size: 14px; font-weight: 600; }
+    .level { font-size: 16.5px; font-weight: 800; margin: 13px 0 8px; }
     .level.ok { color: var(--lime); }
     .level.mid { color: var(--warn); }
     .level.bad { color: var(--danger); }
-    .policy {
+    .task-list {
       background: #0a101d; border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; font-size: 13.5px; white-space: pre-wrap; color: #dbe6fa; margin: 14px 0;
+      padding: 12px 13px; margin-bottom: 12px; font-size: 13px; color: #dbe6fa;
     }
+    .task-list div { margin-bottom: 7px; }
+    .task-list div:last-child { margin-bottom: 0; }
+    .task-list b { color: var(--lime); }
     .copy-btn {
-      padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(163,230,53,0.45);
-      background: rgba(163,230,53,0.12); color: var(--lime); font-weight: 700; cursor: pointer; font-size: 14px;
+      width: 100%; padding: 14px 16px; border-radius: 11px; border: 0;
+      background: var(--lime); color: #060911; font-weight: 800; cursor: pointer; font-size: 14.5px;
     }
-    .cta-box { background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.3); border-radius: 14px; padding: 16px; margin-top: 18px; }
-    .cta-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    .cta-a { display: inline-block; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; }
+    details.fold {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 15px; margin-bottom: 12px;
+    }
+    details.fold summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--cyan); list-style: none; }
+    details.fold summary::-webkit-details-marker { display: none; }
+    .fold-list { display: grid; gap: 8px; margin-top: 11px; }
+    .policy {
+      background: #0a101d; border: 1px solid var(--border); border-radius: 11px;
+      padding: 11px 12px; font-size: 12.5px; white-space: pre-wrap; color: #dbe6fa; margin-top: 10px;
+    }
+    .cta-box { background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.3); border-radius: 14px; padding: 15px; }
+    .cta-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .cta-a { display: inline-block; padding: 10px 15px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 13.5px; }
     .cta-a.primary { background: var(--lime); color: #061018; }
     .cta-a.ghost { border: 1px solid var(--border); color: var(--text); }
   </style>
@@ -65,50 +99,103 @@
 <body>
   <div class="wrap">
     <div class="top">
-      <span class="badge">Микромагнит · 152-ФЗ</span>
+      <span class="badge">Контроль базы · 2 минуты</span>
       <a class="back" href="index.html">Все инструменты</a>
     </div>
-    <h1>Проверь за 2 минуты, не утекает ли клиентская база в ИИ-чаты</h1>
-    <p class="sub">Отметь ситуации, которые сейчас бывают у тебя в команде. Получишь конкретный план действий на сегодня по своей зоне риска и готовое сообщение сотрудникам (регламент 4 запретов).</p>
+    <h1>Проверь за 2 минуты, может ли менеджер унести твою базу сегодня</h1>
+    <p class="sub">Подставь число клиентов у одного менеджера, чек и маржу, а затем отметь 3 частых канала бытового увода контактов (разовое фото с экрана технически не закрыть, но массовый увод чаще всего идёт через эти 3 точки).</p>
 
-    <div class="list">
-      <label class="row"><input type="checkbox" value="3" /><span>Сотрудники вставляют в публичный ChatGPT или чужие боты ФИО, телефоны, договоры или карточки пациентов<small>Прямой риск утечки персональных данных и медтайны</small></span></label>
-      <label class="row"><input type="checkbox" value="3" /><span>У подключённого ИИ-агента есть права сам отправлять письма, сообщения клиентам или удалять записи в CRM<small>Один сбой и база или репутация пострадают без твоего ведома</small></span></label>
-      <label class="row"><input type="checkbox" value="2" /><span>Команда пользуется личными аккаунтами ИИ, а история запросов и клиентских данных нигде не контролируется<small>Уйдёт сотрудник и унесёт накопленный контекст с собой</small></span></label>
-      <label class="row"><input type="checkbox" value="2" /><span>Записи звонков, переписки и расшифровки хранятся на зарубежных серверах без обезличивания<small>Риск по 152-ФЗ и внезапной блокировки доступа</small></span></label>
-      <label class="row"><input type="checkbox" value="1" /><span>Нет письменного правила, какие данные можно загружать в нейросеть, а какие строго запрещено<small>Люди ошибаются не со зла, а потому что границу никто не обозначил</small></span></label>
-      <label class="row"><input type="checkbox" value="2" /><span>Подрядчик не объяснил, кому принадлежат код, промпты, логи и на чьих серверах всё крутится<small>Зависимость от одного человека и потеря контроля над системой</small></span></label>
+    <div class="sticky-kpi" aria-live="polite">
+      <div><div class="sk-lbl">Выручка под риском</div><div class="sk-val warn" id="sRevRisk">540 000 руб.</div></div>
+      <div><div class="sk-lbl">Убыток по марже</div><div class="sk-val danger" id="sMarginLoss">189 000 руб.</div></div>
+      <div><div class="sk-lbl">Готовых поручений</div><div class="sk-val lime" id="sTaskCnt">2 шт.</div></div>
     </div>
 
-    <button class="btn" id="checkBtn">Проверить уровень риска</button>
-
-    <div class="res" id="resBox">
-      <div class="level" id="rLevel"></div>
-      <p id="rText" style="color:#dbe6fa;font-size:15px;"></p>
-
-      <p style="margin-top:16px;font-weight:700;">Готовый мини-регламент 4 запретов (можно отправить команде прямо сегодня):</p>
-      <div class="policy" id="policyText">Регламент безопасной работы с ИИ в компании (4 правила)
-
-1. Никаких персональных данных в публичные веб-чаты. ФИО, телефоны, паспорта, договоры и медкарты передаются только в обезличенном виде либо внутри закрытого сервера компании в РФ.
-2. Запрет на автономные необратимые действия. Ни один ИИ-инструмент не имеет права сам удалять записи, менять цены, списывать деньги или отправлять сообщения клиентам без подтверждения человека.
-3. Все рабочие инструменты и история запросов принадлежат компании. Доступы выдаются через корпоративный контур и отзываются при увольнении за 1 минуту.
-4. Финальная проверка остаётся за специалистом. Нейросеть готовит черновик, сводку или разбор, а ответственность и финальный клик всегда за живым сотрудником.</div>
-      <button class="copy-btn" id="copyBtn">Скопировать регламент в 1 клик</button>
-      <p style="margin-top:10px;font-size:12.5px;color:var(--muted);">Примечание: этот операционный чек-ап фиксирует практические дыры в работе команды и подрядчиков для сверки с вашим юристом и ИБ-специалистом и не заменяет бумажный пакет документов РКН.</p>
-
-      <div class="cta-box">
-        <strong>Попал в жёлтую или красную зону по клиентским данным</strong>
-        <p style="margin-top:6px;font-size:14px;color:var(--muted);">Пришли в @papochkaaaaa список своих сервисов (CRM, МИС, боты, таблицы): подскажу, как закрыть утечки ФИО и перевести работу в безопасный контур в РФ без остановки команды (диагностика до 5 рабочих дней).</p>
-        <div class="cta-links">
-          <a class="cta-a primary" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Проверить мои сервисы в @papochkaaaaa</a>
-          <a class="cta-a ghost" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
+    <div class="hero-card">
+      <div class="mini-sliders">
+        <div>
+          <div class="f-head"><span>Клиентов у 1 менеджера</span><span class="f-val" id="oCli">12</span></div>
+          <input type="range" id="iCli" min="3" max="60" step="1" value="12" />
         </div>
+        <div>
+          <div class="f-head"><span>Квартальный чек клиента</span><span class="f-val" id="oChk">45 000 руб.</span></div>
+          <input type="range" id="iChk" min="5000" max="200000" step="5000" value="45000" />
+        </div>
+        <div>
+          <div class="f-head"><span>Твоя чистая маржа</span><span class="f-val" id="oMrg">35%</span></div>
+          <input type="range" id="iMrg" min="10" max="80" step="5" value="35" />
+        </div>
+      </div>
+
+      <div class="list">
+        <label class="row active">
+          <input type="checkbox" value="3" checked data-task="Поручение админу CRM (сегодня до 18:00): отключить линейным ролям экспорт сделок в файл и сверить права выгрузки у подключённых таблиц и виджетов." />
+          <span>1. Экспорт в 1 клик: менеджер может скачать сделки из CRM или подключённой таблицы</span>
+        </label>
+
+        <label class="row">
+          <input type="checkbox" value="3" data-task="Поручение РОПу и ИТ (за 2 рабочих дня): перевести рабочие мессенджеры с личных номеров сотрудников на корпоративные SIM-карты и окно CRM." />
+          <span>2. Личный телефон: переписки с клиентами ведутся с личных номеров менеджеров</span>
+        </label>
+
+        <label class="row">
+          <input type="checkbox" value="2" data-task="Поручение РОПу и ИТ (за 2 дня): закрепить запрет на загрузку ФИО и телефонов в личные бесплатные ИИ-чаты (реальный риск зависит от состава данных, настроек обучения в тарифе и договора с сервисом)." />
+          <span>3. Личные ИИ-аккаунты: телефоны и договоры вставляются в бесплатные веб-чаты без корпоративного тарифа</span>
+        </label>
+      </div>
+
+      <div class="level mid" id="rLevel">Открыт 1 из 3 частых каналов: главное поручение на сегодня</div>
+
+      <div class="task-list" id="rTasks">
+        <div><b>Первое поручение:</b> Поручение админу CRM (сегодня до 18:00): отключить линейным ролям экспорт сделок в файл и сверить права выгрузки у подключённых таблиц и виджетов.</div>
+      </div>
+
+      <button class="copy-btn" id="copyPackBtn">Скопировать главное поручение команде в 1 клик</button>
+    </div>
+
+    <details class="fold">
+      <summary>Раскрыть остальные поручения по выбранным пунктам, регламент 4 запретов и ещё 3 проверки подрядчиков</summary>
+      <div class="task-list" id="rExtraTasks" style="margin-top:11px;">
+        <div><b>Дополнительные поручения:</b> отметь второй или третий канал выше, чтобы собрать полный пакет задач для РОПа и ИТ.</div>
+      </div>
+      <div class="fold-list">
+        <label class="row">
+          <input type="checkbox" value="3" data-task="Поручение админу CRM (сегодня): заменить полный ключ внешнего бота на ограниченный доступ только для записи черновика без права удаления сделок и автоотправки клиентам." />
+          <span>4. Подключённый к CRM бот имеет права сам писать клиентам или удалять карточки сделок</span>
+        </label>
+        <label class="row">
+          <input type="checkbox" value="2" data-task="Поручение ИТ и юристу (за 3 рабочих дня): запросить у сервиса расшифровки звонков письменный ответ о локации серверов и сроке автоудаления исходных аудиофайлов." />
+          <span>5. Записи звонков уходят во внешние сервисы без проверки локации хранения и автоудаления</span>
+        </label>
+        <label class="row">
+          <input type="checkbox" value="2" data-task="Поручение юристу и ИТ (до конца недели): переоформить сервер, ключи API и репозиторий с кодом с личного аккаунта подрядчика на юрлицо компании." />
+          <span>6. Сервер, ключи API и код автоматизации оформлены на личный аккаунт внешнего подрядчика</span>
+        </label>
+      </div>
+
+      <div class="policy" id="policyText">Регламент работы с клиентской базой и ИИ-сервисами (4 правила)
+
+1. Без клиентских контактов в открытых чатах. ФИО, телефоны, паспорта, договоры и карточки клиентов не вставляются в публичные веб-чаты без удаления имён и номеров.
+2. Запрет на автодействия без сотрудника. Ботам запрещено самим удалять сделки, менять цены или отправлять сообщения клиентам без подтверждения человека.
+3. Единый корпоративный контур. Рабочие аккаунты оформляются только на почту и корпоративный номер компании по единому реестру сервисов, чтобы при увольнении доступ отзывался централизованно в день ухода.
+4. Финальная проверка за человеком. Нейросеть готовит черновик, а проверяет цифры и отправляет ответ сотрудник.</div>
+
+      <p style="margin-top:10px;font-size:12.5px;color:var(--muted);"><b>Пример моего ответа по 3 сервисам в личке:</b> AmoCRM + внешний бот | высокий риск (полный ключ с правом экспорта и удаления сделок) | поручение админу CRM: выпустить ограниченный ключ только на добавление примечаний.</p>
+    </details>
+
+    <div class="cta-box">
+      <strong>Проверка 3 твоих сервисов за 1 рабочий день</strong>
+      <p style="margin-top:5px;font-size:13.5px;color:var(--muted);">Пришли в @papochkaaaaa названия 3 сервисов, где сейчас идут заявки и звонки: пришлю оценку риска и готовое первое поручение по каждому. А в канале @artem_grigoryan_ai каждую неделю забирай готовые поручения для собственника по CRM, контролю звонков и безопасным ИИ-пилотам.</p>
+      <div class="cta-links">
+        <a class="cta-a primary" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Прислать 3 сервиса в @papochkaaaaa</a>
+        <a class="cta-a ghost" href="https://t.me/artem_grigoryan_ai" target="_blank">Еженедельные поручения в @artem_grigoryan_ai</a>
       </div>
     </div>
   </div>
 
   <script src="tg-gate.js" data-slug="152fz"></script>
   <script>
+    const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' руб.';
     function safeGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
     (function saveUtm() {
       const p = new URLSearchParams(location.search);
@@ -127,58 +214,78 @@
       ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.top = '-9999px';
-      ta.style.left = '-9999px';
       document.body.appendChild(ta);
-      ta.focus();
       ta.select();
-      ta.setSelectionRange(0, text.length);
       let ok = false;
       try { ok = document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
       return ok;
     }
 
-    document.querySelectorAll('.row input').forEach(cb => {
-      cb.addEventListener('change', () => cb.closest('.row').classList.toggle('active', cb.checked));
-    });
+    function renderPlan() {
+      const cli = +document.getElementById('iCli').value;
+      const chk = +document.getElementById('iChk').value;
+      const mrg = +document.getElementById('iMrg').value;
+      document.getElementById('oCli').textContent = cli;
+      document.getElementById('oChk').textContent = fmt(chk);
+      document.getElementById('oMrg').textContent = mrg + '%';
 
-    document.getElementById('checkBtn').addEventListener('click', () => {
+      const revRisk = cli * chk;
+      const marginLoss = revRisk * (mrg / 100);
+      document.getElementById('sRevRisk').textContent = fmt(revRisk);
+      document.getElementById('sMarginLoss').textContent = fmt(marginLoss);
+
       const checked = [...document.querySelectorAll('.row input:checked')];
-      const score = checked.reduce((a, c) => a + Number(c.value), 0);
+      const count = checked.length;
+      document.getElementById('sTaskCnt').textContent = (count || 1) + ' шт.';
       const rLevel = document.getElementById('rLevel');
-      const rText = document.getElementById('rText');
-      let zone = 'Зелёная зона';
-      if (score === 0) {
+      const rTasks = document.getElementById('rTasks');
+
+      if (count === 0) {
         rLevel.className = 'level ok';
-        rLevel.textContent = 'Зелёная зона: явных утечек не отмечено';
-        rText.textContent = 'План на сегодня: 1) Закрепи регламент 4 запретов ниже в рабочем чате команды. 2) Назначь одного ответственного за выдачу корпоративных доступов к ИИ. 3) Раз в квартал сверяй список подключённых ботов с юристом или ИБ-специалистом.';
-      } else if (score <= 4) {
-        zone = 'Жёлтая зона';
-        rLevel.className = 'level mid';
-        rLevel.textContent = `Жёлтая зона (${score} баллов риска): данные начинают расползаться`;
-        rText.textContent = 'План на сегодня: 1) Запрети загрузку файлов с ФИО и телефонами в личные веб-чаты сотрудников (отправь регламент ниже). 2) Переведи работу на единый корпоративный доступ с отзывом при увольнении. 3) Запроси у подрядчика письменную схему, куда уходят запросы API, и сверь её с юристом.';
+        rLevel.textContent = 'Явных галочек нет: поручи ИТ сверить права API-ключей и подключённых таблиц';
+        rTasks.innerHTML =
+          '<div><b>Главное поручение на проверку (админу CRM и ИТ, за 2 дня):</b> проверить список подключённых интеграций и общих таблиц в CRM и убедиться, что линейным ролям закрыт массовый экспорт базы.</div>';
+        document.getElementById('rExtraTasks').innerHTML = '<div>Дополнительных галочек не отмечено.</div>';
       } else {
-        zone = 'Красная зона';
-        rLevel.className = 'level bad';
-        rLevel.textContent = `Красная зона (${score} баллов риска): клиентская база под прямым ударом`;
-        rText.textContent = 'План на сегодня: 1) Сегодня же отключи права ИИ-ботов на самостоятельную отправку сообщений и удаление записей в CRM. 2) Перекрой копирование договоров, телефонов и медкарт в публичные чаты. 3) Запроси у подрядчика договоры, локацию серверов и логи доступа и передай профильному юристу на проверку по 152-ФЗ.';
+        rLevel.className = count === 1 ? 'level mid' : 'level bad';
+        rLevel.textContent = 'Итог: открыто каналов утечки: ' + count + ' (убыток по марже под риском ' + fmt(marginLoss) + ')';
+        rTasks.innerHTML = '<div><b>Главное поручение №1:</b> ' + checked[0].getAttribute('data-task') + '</div>';
+        if (checked.length > 1) {
+          const extra = [];
+          for (let i = 1; i < checked.length; i++) {
+            extra.push('<div><b>Поручение №' + (i + 1) + ':</b> ' + checked[i].getAttribute('data-task') + '</div>');
+          }
+          document.getElementById('rExtraTasks').innerHTML = extra.join('');
+        } else {
+          document.getElementById('rExtraTasks').innerHTML = '<div>Отмечен 1 пункт, второе и третье поручения не требуются.</div>';
+        }
       }
+
       const src = safeGet('kai_utm_source');
-      const tag = src ? ` [${src}]` : '';
-      const msg = `Привет! Прошёл чек-ап 152-ФЗ${tag}: ${zone}, ${score} баллов риска. Хочу обсудить безопасный ИИ-контур.`;
+      const tag = src ? (' [' + src + ']') : '';
+      const msg = 'Привет! Проверил защиту базы' + tag + ' (рисков: ' + count + ', убыток по марже под риском ' + fmt(marginLoss) + '). Вот наши 3 сервиса для оценки и первого поручения: ';
       document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
+    }
 
-      const box = document.getElementById('resBox');
-      box.classList.add('show');
-      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    ['iCli', 'iChk', 'iMrg'].forEach(id => document.getElementById(id).addEventListener('input', renderPlan));
+    document.querySelectorAll('.row input').forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.row').classList.toggle('active', cb.checked);
+        renderPlan();
+      });
     });
 
-    document.getElementById('copyBtn').addEventListener('click', async () => {
-      const ok = await copyTextSafe(document.getElementById('policyText').textContent);
-      const b = document.getElementById('copyBtn');
-      b.textContent = ok ? 'Скопировано в буфер' : 'Выдели текст регламента выше вручную';
-      setTimeout(() => b.textContent = 'Скопировать регламент в 1 клик', 2400);
+    document.getElementById('copyPackBtn').addEventListener('click', async () => {
+      const extraEl = document.getElementById('rExtraTasks');
+      const pack = document.getElementById('rTasks').innerText + '\n' + (extraEl ? extraEl.innerText : '') + '\n\n' + document.getElementById('policyText').textContent;
+      const ok = await copyTextSafe(pack);
+      const b = document.getElementById('copyPackBtn');
+      b.textContent = ok ? 'Поручение и регламент скопированы в буфер' : 'Открой блок ниже и выдели текст вручную';
+      setTimeout(() => b.textContent = 'Скопировать главное поручение команде в 1 клик', 2500);
     });
+
+    renderPlan();
   </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Бесплатные ИИ-инструменты и микромагниты · Артём Григорян</title>
+  <title>Узнай, сколько рублей в месяц теряешь на необработанных заявках · Артём Григорян</title>
   <link rel="stylesheet" href="../assets/fonts/local-fonts.css" />
   <style>
     :root {
@@ -15,246 +15,234 @@
     body {
       background: var(--bg); color: var(--text);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.55; padding: 26px 14px 70px;
+      line-height: 1.55; padding: 18px 14px 56px;
     }
-    .wrap { max-width: 880px; margin: 0 auto; }
-    .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lime); background: rgba(163,230,53,0.12); border: 1px solid rgba(163,230,53,0.35); padding: 6px 12px; border-radius: 999px; margin-bottom: 14px; }
-    h1 { font-size: clamp(26px, 5vw, 38px); line-height: 1.15; margin-bottom: 10px; }
-    .sub { color: var(--muted); font-size: 16px; max-width: 680px; margin-bottom: 28px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .card.featured {
-      margin-bottom: 14px; border-color: rgba(163,230,53,0.38);
-      display: grid; grid-template-columns: 1.55fr 1fr; align-items: center; gap: 18px;
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lime); background: rgba(163,230,53,0.12); border: 1px solid rgba(163,230,53,0.35); padding: 6px 12px; border-radius: 999px; }
+    .tool-jump {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 11px; font-size: 12.5px; font-family: inherit; max-width: 260px;
     }
-    @media (max-width: 720px) {
-      .grid-2, .grid-3, .card.featured { grid-template-columns: 1fr; }
+    h1 { font-size: clamp(23px, 5vw, 33px); line-height: 1.16; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 14.5px; max-width: 690px; margin-bottom: 14px; }
+    .sticky-kpi {
+      position: sticky; top: 8px; z-index: 20;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: rgba(15,23,38,0.96); border: 1px solid rgba(163,230,53,0.42);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
     }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    .sk-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .sk-val { font-size: clamp(15px, 3.8vw, 22px); font-weight: 800; margin-top: 2px; }
+    .sk-val.warn { color: var(--warn); }
+    .sk-val.cyan { color: var(--cyan); }
+    .sk-val.lime { color: var(--lime); }
+    .hero-calc {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; margin-bottom: 14px;
     }
-    .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); }
-    .tag.lime { color: var(--lime); }
-    .tag.warn { color: var(--warn); }
-    .card h2 { font-size: 18px; line-height: 1.28; margin-top: 6px; }
-    .card p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 16px; margin-bottom: 14px; }
+    @media (max-width: 680px) { .sliders { grid-template-columns: 1fr; } }
+    .f-head { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; gap: 8px; }
+    .f-val { font-weight: 800; color: var(--lime); white-space: nowrap; }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
+      border-radius: 999px; background: #1e2d48; outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 22px; height: 22px;
+      border-radius: 50%; background: var(--lime); border: 3px solid #060911; cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--lime);
+      border: 3px solid #060911; cursor: pointer;
+    }
+    .scen-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .scen-btn {
+      flex: 1; min-width: 140px; padding: 9px 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .scen-btn.active { background: rgba(163,230,53,0.14); border-color: var(--lime); color: var(--lime); }
+    .formula-box {
+      font-size: 12.5px; color: var(--muted); background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; margin-bottom: 12px;
+    }
+    .today-box {
+      background: rgba(163,230,53,0.07); border: 1px solid rgba(163,230,53,0.26);
+      border-radius: 13px; padding: 13px 15px; font-size: 13.5px; color: #dbe6fa; margin-bottom: 14px;
+    }
+    .today-box strong { color: var(--lime); display: block; margin-bottom: 5px; }
     .btn {
-      display: inline-block; text-align: center; width: 100%; padding: 12px 14px;
-      border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; cursor: pointer;
-      border: 0;
+      display: block; width: 100%; text-align: center; padding: 14px 16px;
+      border-radius: 11px; text-decoration: none; font-weight: 800; font-size: 14.5px; cursor: pointer; border: 0;
     }
     .btn.primary { background: var(--lime); color: #061018; }
-    .btn.secondary { background: rgba(34,211,238,0.12); color: var(--cyan); border: 1px solid rgba(34,211,238,0.35); }
-    .btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 600; font-size: 13px; padding: 9px 12px; }
-    .btn.ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.28); }
-    .btn-stack { display: grid; gap: 8px; }
-    .section-head { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 26px 0 12px; }
-    .section-head:first-of-type { margin-top: 0; }
-    .pain-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px; }
-    .pain-link {
-      display: flex; flex-direction: column; gap: 3px; padding: 13px 15px; border-radius: 13px;
-      background: var(--surface-2); border: 1px solid rgba(163,230,53,0.28); text-decoration: none; color: var(--text);
+    .next-step {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
-    .pain-link:hover { border-color: var(--lime); }
-    .pain-link strong { font-size: 14.5px; color: var(--lime); }
-    .pain-link span { font-size: 13px; color: var(--muted); }
-    @media (max-width: 720px) { .pain-nav { grid-template-columns: 1fr; } }
-    .footer-cta {
-      margin-top: 28px; background: var(--surface); border: 1px solid rgba(163,230,53,0.35);
-      border-radius: 18px; padding: 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    .next-step p { font-size: 13.5px; color: var(--muted); max-width: 500px; }
+    .next-step p b { color: var(--text); }
+    .next-a {
+      padding: 9px 14px; border-radius: 9px; background: rgba(34,211,238,0.12);
+      border: 1px solid rgba(34,211,238,0.35); color: var(--cyan); text-decoration: none; font-weight: 700; font-size: 13px;
     }
-    .footer-cta h3 { font-size: 19px; margin-bottom: 4px; }
-    .footer-cta p { color: var(--muted); font-size: 14px; }
-    .links { display: flex; gap: 10px; flex-wrap: wrap; }
-    .links a { padding: 11px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; }
-    .links a.tg { background: var(--lime); color: #061018; }
-    .links a.dm { border: 1px solid var(--border); color: var(--text); }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <span class="badge">KONTUR AI · Практический навигатор</span>
-    <h1>Посчитай потери на заявках и рутине и забери готовое ТЗ за 2 минуты</h1>
-    <p class="sub">Нажми на свою главную задачу ниже, чтобы сразу открыть нужный калькулятор с открытой формулой, чек-ап утечек базы или готовый промпт ревизии сметы подрядчика.</p>
-
-    <div class="pain-nav">
-      <a class="pain-link" href="loss-calculator.html">
-        <strong>1. Теряем заявки и часы команды</strong>
-        <span>Расчёт потерь в рублях по 3 сценариям (пример: 239 400 руб./мес. при 300 заявках)</span>
-      </a>
-      <a class="pain-link" href="medcard-assistant-spec.html">
-        <strong>2. Врачи тратят смену на медкарты</strong>
-        <span>Возврат около 19,5 ч/мес. на 1 врача + готовое ТЗ на пилот под вашу МИС и 152-ФЗ</span>
-      </a>
-      <a class="pain-link" href="ai-152fz-checkup.html">
-        <strong>3. Сотрудники кидают базу в ИИ-чаты</strong>
-        <span>Проверка 6 дыр за 2 минуты + готовый регламент 4 запретов в чат команды</span>
-      </a>
-      <a class="pain-link" href="#skillsSection">
-        <strong>4. Подрядчик прислал смету на ИИ</strong>
-        <span>Инженерная ревизия КП с таблицей скрытых платежей и 5 вопросами до аванса</span>
-      </a>
+    <div class="topbar">
+      <span class="badge">KONTUR AI · Расчёт воронки за 60 секунд</span>
     </div>
 
-    <div class="section-head">5 интерактивных расчётов, карт и чек-апов</div>
-    <div class="card featured">
-      <div>
-        <span class="tag lime">Флагман · Медицина и 152-ФЗ</span>
-        <h2>ИИ-ассистент врача по медкартам: расчёт экономии и готовое ТЗ</h2>
-        <p>Подставь параметры клиники и сразу получи две вещи: сколько часов врачей и рублей в месяц сгорает на ручном наборе карт, плюс готовое ТЗ на безопасный пилот под вашу МИС и 152-ФЗ.</p>
-      </div>
-      <div class="btn-stack">
-        <a class="btn primary" href="medcard-assistant-spec.html">Открыть расчёт и ТЗ</a>
-        <a class="btn ghost" href="skill-medcard-pilot.md" download="skill-medcard-pilot.md">Скачать шаблон пилота (.md)</a>
-      </div>
+    <h1>Посчитай за 60 секунд, сколько выручки вернуть из медленных заявок</h1>
+    <p class="sub">Все 6 параметров ниже открыты и настраиваются под твой бизнес. Сценарий возврата (10%, 15% или 25%) показывает не весь ущерб от долгого ответа, а реалистичную долю остывших заявок, которую можно вернуть порядком в CRM и быстрым касанием.</p>
+
+    <div class="sticky-kpi" aria-live="polite">
+      <div><div class="sk-lbl">Упущено на заявках</div><div class="sk-val warn" id="sLeadsLoss">70 875 руб.</div></div>
+      <div><div class="sk-lbl">Ручная рутина</div><div class="sk-val cyan" id="sRoutineLoss">43 200 руб.</div></div>
+      <div><div class="sk-lbl">Резерв в месяц</div><div class="sk-val lime" id="sTotalLoss">114 075 руб.</div></div>
     </div>
 
-    <div class="grid-2">
-      <div class="card">
+    <div class="hero-calc">
+      <div class="sliders">
         <div>
-          <span class="tag lime">Интерактивный фильтр · 60 сек</span>
-          <h2>Нужна ли тебе нейросеть или хватит правила в CRM</h2>
-          <p>5 вопросов про твой процесс и честный вердикт, куда ИИ окупается, а где подрядчик продаёт воздух.</p>
+          <div class="f-head"><span>Заявок и звонков в месяц</span><span class="f-val" id="hLeadsOut">300</span></div>
+          <input type="range" id="hLeads" min="50" max="2000" step="25" value="300" />
         </div>
-        <a class="btn primary" href="ai-or-crm-filter.html">Открыть фильтр</a>
+        <div>
+          <div class="f-head"><span>Доля заявок с ответом дольше 15 мин</span><span class="f-val" id="hSlowOut">35%</span></div>
+          <input type="range" id="hSlow" min="5" max="70" step="5" value="35" />
+        </div>
+        <div>
+          <div class="f-head"><span>Конверсия заявки в сделку</span><span class="f-val" id="hConvOut">18%</span></div>
+          <input type="range" id="hConv" min="5" max="50" step="1" value="18" />
+        </div>
+        <div>
+          <div class="f-head"><span>Средний чек сделки</span><span class="f-val" id="hCheckOut">25 000 руб.</span></div>
+          <input type="range" id="hCheck" min="3000" max="150000" step="1000" value="25000" />
+        </div>
+        <div>
+          <div class="f-head"><span>Часов ручных переносов в CRM / мес.</span><span class="f-val" id="hHoursOut">60 ч</span></div>
+          <input type="range" id="hHours" min="10" max="240" step="10" value="60" />
+        </div>
+        <div>
+          <div class="f-head"><span>Стоимость 1 часа работы сотрудника</span><span class="f-val" id="hWageOut">1 200 руб./ч</span></div>
+          <input type="range" id="hWage" min="500" max="4000" step="100" value="1200" />
+        </div>
       </div>
 
-      <div class="card">
-        <div>
-          <span class="tag">Чек-ап + регламент · 2 мин</span>
-          <h2>Проверка 152-ФЗ и безопасности ИИ в компании</h2>
-          <p>Оценка рисков утечки клиентской базы и готовый регламент 4 запретов для команды в 1 клик.</p>
-        </div>
-        <a class="btn primary" href="ai-152fz-checkup.html">Пройти чек-ап</a>
+      <div class="scen-row" id="scenRow">
+        <button type="button" class="scen-btn" data-rec="0.10">Консервативный возврат (10%)</button>
+        <button type="button" class="scen-btn active" data-rec="0.15">Осторожный возврат (15%)</button>
+        <button type="button" class="scen-btn" data-rec="0.25">Рабочий возврат (25%)</button>
       </div>
 
-      <div class="card">
-        <div>
-          <span class="tag warn">Калькулятор · 60 сек</span>
-          <h2>Сколько денег бизнес тихо теряет за 1 месяц</h2>
-          <p>4 ползунка по заявкам и рутине команды: сразу видишь потери за год и срок окупаемости ИИ.</p>
-        </div>
-        <a class="btn primary" href="loss-calculator.html">Посчитать потери</a>
+      <div class="formula-box" id="hFormulaOut"></div>
+
+      <div class="today-box">
+        <strong>Три действия в твоей CRM прямо сегодня за 0 руб. (до покупки ИИ):</strong>
+        1. Поставь автозадачу дежурному менеджеру на все чаты и пропущенные звонки после 19:00.<br />
+        2. Запрети закрывать сделку со статусом подумает без даты следующего контакта.<br />
+        3. Проверь по отчёту CRM реальную долю обращений с первым ответом дольше 15 минут и подставь её в ползунок выше.
       </div>
 
-      <div class="card">
-        <div>
-          <span class="tag">Карта старта · 5 ниш</span>
-          <h2>3 быстрых ИИ-процесса и 2 ловушки для твоей ниши</h2>
-          <p>Выбираешь свою отрасль и сразу видишь 3 процесса с условиями расчёта в часах и рублях плюс 2 ошибки, на которых сливают бюджет.</p>
-        </div>
-        <a class="btn primary" href="ai-first-5-processes.html">Открыть карту старта</a>
-      </div>
+      <a class="btn primary" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Прислать скрин в @papochkaaaaa: за 1 рабочий день отмечу 3 места потери заявок</a>
     </div>
 
-    <div class="section-head" id="skillsSection">3 готовых AI-скилла для ChatGPT и Claude</div>
-    <div class="grid-3">
-      <div class="card">
-        <div>
-          <span class="tag">AI-скилл · 2 минуты + 5 мин сверка</span>
-          <h2>Черновик жёсткого ТЗ на ИИ по 3 входным строкам</h2>
-          <p>Отделяет бесплатные правила CRM от ИИ и собирает одностраничное ТЗ с метрикой в часах или рублях и 152-ФЗ.</p>
-        </div>
-        <div class="btn-stack">
-          <button class="btn secondary" onclick="copySkill('tz', this)">Скопировать скилл в 1 клик</button>
-          <a class="btn ghost" href="skill-ai-tz.md" download="skill-ai-tz.md">Скачать с примером (.md)</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div>
-          <span class="tag">AI-скилл · старт с 5 диалогов</span>
-          <h2>Таблица возврата клиентов по 5 отказным чатам</h2>
-          <p>Выдаёт готовую таблицу (клиент, реплика ухода, шанс возврата, сообщение на сегодня) и 2 правки в CRM за 0 руб.</p>
-        </div>
-        <div class="btn-stack">
-          <button class="btn secondary" onclick="copySkill('call', this)">Скопировать скилл в 1 клик</button>
-          <a class="btn ghost" href="skill-call-audit.md" download="skill-call-audit.md">Скачать с примером (.md)</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div>
-          <span class="tag">AI-скилл · до оплаты сметы</span>
-          <h2>Инженерная ревизия КП и сметы ИИ-подрядчика</h2>
-          <p>Строит таблицу скрытых рисков в рублях, вопросов для договора и проверки вашим профильным юристом.</p>
-        </div>
-        <div class="btn-stack">
-          <button class="btn secondary" onclick="copySkill('vendor', this)">Скопировать скилл в 1 клик</button>
-          <a class="btn ghost" href="skill-vendor-audit.md" download="skill-vendor-audit.md">Скачать с примером (.md)</a>
-        </div>
-      </div>
+    <div class="next-step">
+      <p><b>Следующий шаг за 60 секунд:</b> проверь одну проблемную задачу по 5 вопросам, чтобы понять, хватит ли штатного правила в CRM или нужен ИИ.</p>
+      <a class="next-a" href="ai-or-crm-filter.html">Пройти фильтр ИИ или CRM</a>
     </div>
 
-    <div class="footer-cta">
-      <div>
-        <h3>Сомневаешься, нужен ли твоему процессу ИИ или хватит правила в CRM</h3>
-        <p>Пришли в личку описание задачи в 3 фразах или скрин любого расчёта выше: честно скажу, что закрыть бесплатно в CRM, а где окупится диагностика до 5 рабочих дней (запуск от 2 недель).</p>
-      </div>
-      <div class="links">
-        <a class="tg" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Разобрать задачу в @papochkaaaaa</a>
-        <a class="dm" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
-      </div>
+    <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+      <select class="tool-jump" id="toolJump" aria-label="Переключить узкий инструмент">
+        <option value="">Перейти к узкому инструменту</option>
+        <option value="ai-or-crm-filter.html">Фильтр: ИИ или правило CRM</option>
+        <option value="medcard-assistant-spec.html">Клиникам: медкарты + ТЗ</option>
+        <option value="ai-152fz-checkup.html">Проверка защиты базы</option>
+        <option value="ai-first-5-processes.html">Карта старта (5 отраслей)</option>
+        <option value="loss-calculator.html">Калькулятор окупаемости пилота</option>
+        <option value="skill-ai-tz.md">Скилл: проверка сметы и ТЗ (.md)</option>
+        <option value="skill-call-audit.md">Скилл: 5 отказов (.md)</option>
+        <option value="skill-vendor-audit.md">Скилл: ревизия КП (.md)</option>
+      </select>
     </div>
   </div>
 
   <script src="tg-gate.js" data-slug="hub"></script>
   <script>
+    const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' руб.';
+    function safeGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
+
     (function trackUtm() {
       const p = new URLSearchParams(location.search);
-      let src = p.get('utm_source') || '';
-      let cmp = p.get('utm_campaign') || '';
       try {
-        if (src) sessionStorage.setItem('kai_utm_source', src);
-        else src = sessionStorage.getItem('kai_utm_source') || '';
-        if (cmp) sessionStorage.setItem('kai_utm_campaign', cmp);
-        else cmp = sessionStorage.getItem('kai_utm_campaign') || '';
+        if (p.get('utm_source')) sessionStorage.setItem('kai_utm_source', p.get('utm_source'));
+        if (p.get('utm_campaign')) sessionStorage.setItem('kai_utm_campaign', p.get('utm_campaign'));
       } catch (e) {}
-      const dm = document.getElementById('dmLink');
-      if (dm) {
-        const tag = src ? ` (пришёл из ${src}${cmp ? '/' + cmp : ''})` : '';
-        const msg = `Привет! Посмотрел бесплатные инструменты${tag}. Хочу обсудить диагностику процессов.`;
-        dm.href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
-      }
     })();
 
-    const SKILLS = {
-      tz: `Ты технический архитектор внедрения ИИ в бизнес в РФ и работаешь строго на стороне собственника.\nПреврати мои 3 входные строки ниже в чёткий одностраничный черновик ТЗ на пилот.\n\nШаг 0. Сначала раздели задачу: какую часть дешевле закрыть штатным правилом в CRM за 0 руб. на токены, а где действительно нужен ИИ-инструмент.\n\nЗатем выдай ТЗ в 7 коротких блоках (на ты, без воды):\n1. Цель пилота и проверяемая метрика приёмки через 14 дней (в часах или рублях).\n2. Точка входа и данные.\n3. Граница прав доступа (запрет самому удалять данные, менять цены и отправлять клиентам без подтверждения сотрудника).\n4. Операционные требования под 152-ФЗ для сверки с юристом (обезличивание ПДн либо контур в РФ, удаление аудио).\n5. Что НЕ включаем в первые 2 недели пилота.\n6. Передача кода, ключей и доступов компании заказчика.\n7. Пять вопросов подрядчику.\n\nВХОДНЫЕ ДАННЫЕ (3 СТРОКИ):\n1. Бизнес и команда: [ЗАПОЛНИ]\n2. Где теряем время или деньги: [ЗАПОЛНИ]\n3. Какие системы уже стоят: [ЗАПОЛНИ]`,
-      call: `Ты руководитель отдела продаж и практик-аналитик. Перед тобой 5 реальных обезличенных переписок или готовых расшифровок звонков моей компании с клиентами, которые не купили и не записались.\n\nВыдай ответ строго в 4 коротких блоках (на ты, только по фактам из текста):\n1. Таблица возврата на сегодня (4 колонки): Диалог | Реплика, после которой остыл | Шанс возврата | Точная первая фраза для сообщения сегодня.\n2. Топ-3 системные ошибки менеджеров или администраторов.\n3. Три правки на неделю: 2 бесплатных правила в CRM за 0 руб. и 1 задача для автоматизации.\n4. Короткое сообщение из 3 пунктов для чата команды.\n\nДИАЛОГИ (5 ШТУК БЕЗ ФИО И ТЕЛЕФОНОВ):\n[ВСТАВЬ СЮДА 5 ПЕРЕПИСОК ИЛИ РАСШИФРОВОК]`,
-      vendor: `Ты независимый технический архитектор и инженерный ревизор смет на стороне собственника бизнеса в РФ.\nПроверь коммерческое предложение подрядчика до оплаты, вскрой переплату и подготовь вопросы для договора и проверки профильным юристом (инженерный разбор, не юрзаключение).\n\nПрогони по 7 критериям: оправданность ИИ против CRM, скрытая абонентка и токены, риски ПДн и 152-ФЗ, границы прав агента, кому принадлежат код и сервер, метрика приёмки за 14 дней, реальность сроков.\n\nВыдай в 4 блоках (на ты, без воды):\n1. Таблица рисков: Пункт КП | Цена риска или переплаты в рублях | Что потребовать в договоре | Решение (оставить, резать, переписать).\n2. Что заменить простым правилом в CRM за 0 руб.\n3. Пять неудобных вопросов подрядчику в чат.\n4. Итоговый вердикт по смете.\n\nПРЕДЛОЖЕНИЕ ПОДРЯДЧИКА:\n[ВСТАВЬ СЮДА ТЕКСТ КП ИЛИ СМЕТЫ]`
-    };
-
-    async function copyTextSafe(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(text);
-          return true;
-        } catch (e) {}
+    document.getElementById('toolJump').addEventListener('change', e => {
+      const val = e.target.value;
+      if (!val) return;
+      if (val.endsWith('.html')) {
+        const u = new URL(val, location.href);
+        if (!u.searchParams.get('access')) u.searchParams.set('access', 'sub1');
+        location.href = u.toString();
+      } else {
+        location.href = val;
       }
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-9999px';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      let ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      return ok;
+    });
+
+    let recRate = 0.15;
+    function recalcHero() {
+      const leads = +document.getElementById('hLeads').value;
+      const slow = +document.getElementById('hSlow').value;
+      const conv = +document.getElementById('hConv').value;
+      const check = +document.getElementById('hCheck').value;
+      const hours = +document.getElementById('hHours').value;
+      const wage = +document.getElementById('hWage').value;
+
+      document.getElementById('hLeadsOut').textContent = leads;
+      document.getElementById('hSlowOut').textContent = slow + '%';
+      document.getElementById('hConvOut').textContent = conv + '%';
+      document.getElementById('hCheckOut').textContent = fmt(check);
+      document.getElementById('hHoursOut').textContent = hours + ' ч';
+      document.getElementById('hWageOut').textContent = fmt(wage).replace(' руб.', ' руб./ч');
+
+      const pct = Math.round(recRate * 100);
+      const dealsExact = leads * (slow / 100) * (conv / 100) * recRate;
+      const dealsDisp = dealsExact >= 1 ? Math.round(dealsExact * 10) / 10 : Math.round(dealsExact * 100) / 100;
+      const leadLoss = dealsExact * check;
+      const routineLoss = hours * wage * 0.6;
+      const total = leadLoss + routineLoss;
+
+      document.getElementById('sLeadsLoss').textContent = fmt(leadLoss);
+      document.getElementById('sRoutineLoss').textContent = fmt(routineLoss);
+      document.getElementById('sTotalLoss').textContent = fmt(total);
+      document.getElementById('hFormulaOut').textContent =
+        `Сценарий ${pct}% показывает не весь ущерб от паузы в ответе, а долю остывших заявок, которую реально вернуть: ${leads} заявок × ${slow}% ответов дольше 15 мин × ${conv}% конверсия × ${pct}% возврата = ${dealsDisp.toString().replace('.', ',')} сделки по ${fmt(check)} (${fmt(leadLoss)}/мес.). Отдельно рутина: ${hours} ч × ${fmt(wage)}/ч × 60% (${fmt(routineLoss)}/мес.).`;
+
+      const src = safeGet('kai_utm_source');
+      const tag = src ? ` [${src}]` : '';
+      const msg = `Привет! Посчитал потери на заявках${tag}: ${leads} заявок, медленных ${slow}%, конверсия ${conv}%, чек ${fmt(check)}, сценарий ${pct}% (${fmt(leadLoss)}/мес. + рутина ${fmt(routineLoss)}/мес.). Отметишь 3 точки возврата в моей CRM?`;
+      document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
     }
 
-    async function copySkill(key, btn) {
-      const ok = await copyTextSafe(SKILLS[key]);
-      const old = btn.textContent;
-      btn.textContent = ok ? 'Скилл скопирован в буфер' : 'Не вышло скопировать, скачай файл ниже';
-      setTimeout(() => btn.textContent = old, 2600);
-    }
+    document.getElementById('scenRow').addEventListener('click', e => {
+      const b = e.target.closest('.scen-btn');
+      if (!b) return;
+      document.querySelectorAll('.scen-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      recRate = Number(b.getAttribute('data-rec')) || 0.15;
+      recalcHero();
+    });
+    ['hLeads', 'hSlow', 'hConv', 'hCheck', 'hHours', 'hWage'].forEach(id =>
+      document.getElementById(id).addEventListener('input', recalcHero)
+    );
+    recalcHero();
   </script>
 </body>
 </html>
