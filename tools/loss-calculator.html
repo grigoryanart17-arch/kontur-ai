@@ -103,6 +103,10 @@
         <div class="f-head"><span>Сколько специалистов (врачей, менеджеров, юристов) тратят по 1 часу в день на ручную писанину</span><span class="f-val" id="oStaff">6 чел.</span></div>
         <input type="range" id="staff" min="1" max="30" step="1" value="6" />
       </div>
+      <div class="field">
+        <div class="f-head"><span>Средняя стоимость 1 часа работы специалиста для компании</span><span class="f-val" id="oRate">1 200 руб./ч</span></div>
+        <input type="range" id="rate" min="500" max="4000" step="100" value="1200" />
+      </div>
     </div>
 
     <div class="card">
@@ -110,7 +114,7 @@
       <div class="scen-row" id="scenRow">
         <button type="button" class="scen-btn" data-conv="0.15">Осторожный (15%)</button>
         <button type="button" class="scen-btn active" data-conv="0.25">Рабочий (25%)</button>
-        <button type="button" class="scen-btn" data-conv="0.35">Сильный ОП (35%)</button>
+        <button type="button" class="scen-btn" data-conv="0.35">Высокий сценарий (35%)</button>
       </div>
 
       <div class="grid">
@@ -119,7 +123,7 @@
           <div class="m-num red" id="rLeadLoss">135 000 руб.</div>
         </div>
         <div class="metric">
-          <div class="m-lbl">Сгорает на рутине (при 1 200 руб./ч)</div>
+          <div class="m-lbl" id="rRoutineLbl">Сгорает на рутине (при 1 200 руб./ч)</div>
           <div class="m-num cyan" id="rRoutineLoss">158 400 руб.</div>
         </div>
         <div class="metric">
@@ -153,20 +157,23 @@
     })();
 
     const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' руб.';
-    const els = ['leads', 'check', 'leak', 'staff'].map(id => document.getElementById(id));
+    const els = ['leads', 'check', 'leak', 'staff', 'rate'].map(id => document.getElementById(id));
     let convRate = 0.25;
     function recalc() {
       const leads = +els[0].value;
       const check = +els[1].value;
       const leak = +els[2].value;
       const staff = +els[3].value;
+      const rate = +els[4].value;
       document.getElementById('oLeads').textContent = leads;
       document.getElementById('oCheck').textContent = fmt(check);
       document.getElementById('oLeak').textContent = leak + '%';
       document.getElementById('oStaff').textContent = staff + ' чел.';
+      document.getElementById('oRate').textContent = fmt(rate) + '/ч';
+      document.getElementById('rRoutineLbl').textContent = 'Сгорает на рутине (при ' + fmt(rate) + '/ч)';
 
       const leadLoss = leads * (leak / 100) * convRate * check;
-      const routineLoss = staff * 22 * 1200;
+      const routineLoss = staff * 22 * rate;
       const monthTotal = leadLoss + routineLoss;
       const yearTotal = monthTotal * 12;
 
@@ -178,17 +185,17 @@
 
       const pctLbl = Math.round(convRate * 100) + '%';
       document.getElementById('rFormula').textContent =
-        `Формула расчёта (открытая): потерянные обращения умножаются на выбранный коэффициент доходимости в оплату (сейчас ${pctLbl}), а рутина считается по 1 часу в день за 22 рабочих дня при ставке 1 200 руб./ч. Это предварительная оценка до аудита твоей CRM.`;
+        `Формула расчёта (открытая): потерянные обращения умножаются на выбранный коэффициент возврата в оплату (сейчас ${pctLbl}), а рутина считается по 1 часу в день за 22 рабочих дня при твоей ставке ${fmt(rate)}/ч. Это предварительная оценка до аудита твоей CRM.`;
 
       const lowRec = Math.max(1, monthTotal * 0.30);
       const highRec = Math.max(1, monthTotal * 0.45);
       const pbFast = Math.max(1, Math.round(190000 / highRec));
       const pbSlow = Math.max(pbFast + 1, Math.round(190000 / lowRec));
       document.getElementById('rComment').textContent =
-        `Ориентир окупаемости до диагностики: если вернуть от 30% до 45% этих потерь (${fmt(lowRec)} или ${fmt(highRec)} в месяц), базовые дыры закроются правилом в CRM за 0 руб., а рабочий ИИ-инструмент от 190 000 руб. окупается в диапазоне от ${pbFast} до ${pbSlow} мес.`;
+        `Ориентир окупаемости до диагностики: если вернуть от 30% до 45% этих потерь (${fmt(lowRec)} или ${fmt(highRec)} в месяц), часть дыр закроется правилом в CRM за 0 руб., а рабочий ИИ-инструмент от 190 000 руб. окупается в диапазоне от ${pbFast} до ${pbSlow} мес.`;
       const src = safeGet('kai_utm_source');
       const tag = src ? ` [${src}]` : '';
-      const msg = `Привет! Посчитал потери в калькуляторе${tag} (сценарий ${pctLbl}): около ${fmt(monthTotal)} в месяц. Хочу сверить, что закрыть в CRM, а где нужен ИИ.`;
+      const msg = `Привет! Посчитал потери в калькуляторе${tag} (сценарий ${pctLbl}, ставка ${rate} руб./ч): около ${fmt(monthTotal)} в месяц. Прислать скрин, чтобы разобрать 3 потери для CRM без бюджета?`;
       document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
     }
     document.getElementById('scenRow').addEventListener('click', e => {

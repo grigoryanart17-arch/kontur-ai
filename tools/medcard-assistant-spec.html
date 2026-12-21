@@ -52,6 +52,13 @@
     .sk-val.lime { color: var(--lime); }
     .sk-val.cyan { color: var(--cyan); }
     .sk-val.warn { color: var(--warn); }
+    .mode-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .mode-btn {
+      flex: 1; min-width: 145px; padding: 10px 11px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .mode-btn.active { background: rgba(163,230,53,0.14); border-color: var(--lime); color: var(--lime); }
     .select-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
     label.sel-lbl { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
     select {
@@ -90,9 +97,9 @@
     <p class="sub">Подставь параметры клиники и сразу получи две вещи: сколько часов врачей и рублей в месяц сгорает на ручном наборе карт, плюс готовое ТЗ под 152-ФЗ и медтайну без облачных утечек.</p>
 
     <div class="sticky-kpi" aria-live="polite">
-      <div><div class="sk-lbl">Часов врачей в мес.</div><div class="sk-val lime" id="sHours">234 ч</div></div>
-      <div><div class="sk-lbl">Доп. слотов</div><div class="sk-val cyan" id="sSlots">164 слотов</div></div>
-      <div><div class="sk-lbl">Потенциал выручки</div><div class="sk-val warn" id="sRev">574 000 руб.</div></div>
+      <div><div class="sk-lbl">На 1 врача / мес.</div><div class="sk-val lime" id="sPerDoc">19,5 ч</div></div>
+      <div><div class="sk-lbl">Вся клиника / мес.</div><div class="sk-val cyan" id="sHours">234 ч</div></div>
+      <div><div class="sk-lbl">Оценка по слотам</div><div class="sk-val warn" id="sRev">329 000 руб.</div></div>
     </div>
 
     <div class="card">
@@ -134,6 +141,12 @@
     </div>
 
     <div class="card">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Сценарий использования сэкономленного времени врачей (выручка не гарантирована и зависит от загрузки расписания):</div>
+      <div class="mode-row" id="slotModeRow">
+        <button type="button" class="mode-btn" data-slot="0">Только снижение выгорания (0%)</button>
+        <button type="button" class="mode-btn active" data-slot="0.20">Осторожно: 20% в допслоты</button>
+        <button type="button" class="mode-btn" data-slot="0.35">Плотная запись: 35% в слоты</button>
+      </div>
       <div class="grid">
         <div class="metric">
           <div class="m-lbl">Высвобождается часов врачей в мес.</div>
@@ -141,14 +154,14 @@
         </div>
         <div class="metric">
           <div class="m-lbl">Дополнительных слотов приёма в мес.</div>
-          <div class="m-num cyan" id="rSlots">164 слотов</div>
+          <div class="m-num cyan" id="rSlots">94 слотов</div>
         </div>
         <div class="metric">
-          <div class="m-lbl">Потенциал выручки клиники в мес.</div>
-          <div class="m-num warn" id="rRev">574 000 руб.</div>
+          <div class="m-lbl">Расчётный потенциал по слотам</div>
+          <div class="m-num warn" id="rRev">329 000 руб.</div>
         </div>
       </div>
-      <p style="margin-top:12px;font-size:13px;color:var(--muted);" id="formulaNote">Формула расчёта (консервативно): 18 смен в месяц на врача, ассистент снимает 65% времени ручного набора карты, а в дополнительные 30-минутные слоты переводится лишь 35% высвободившегося времени (остальное снижает выгорание и задержки приёма).</p>
+      <p style="margin-top:12px;font-size:13px;color:var(--muted);" id="formulaNote">Формула расчёта (открытая): 18 смен в месяц на врача, ассистент снимает 65% времени ручного набора карты (около 19,5 ч на 1 врача). В режиме Осторожно только 20% этого времени переводится в 30-минутные слоты, остальные 80% уходят на живой контакт с пациентом и вовремя закрытые смены.</p>
 
       <p style="margin-top:16px;font-weight:700;">Готовое ТЗ на пилот ИИ-ассистента врача (под твою клинику):</p>
       <div class="spec-box" id="specText"></div>
@@ -173,6 +186,7 @@
   <script>
     const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' руб.';
     const els = ['docs', 'visits', 'mins', 'check', 'mis', 'contour'].map(id => document.getElementById(id));
+    let slotShare = 0.20;
 
     function update() {
       const docs = +els[0].value;
@@ -187,36 +201,52 @@
       document.getElementById('oMins').textContent = mins + ' мин';
       document.getElementById('oCheck').textContent = fmt(check);
 
-      // 18 working shifts/month per doctor; AI saves 65% of manual charting time
-      const savedHours = (docs * 18 * visits * mins * 0.65) / 60;
-      // Conservative: 35% of saved time converts to extra 30-min patient slots
-      const extraSlots = Math.round((savedHours * 0.35) * 2);
+      const perDocHours = (18 * visits * mins * 0.65) / 60;
+      const savedHours = docs * perDocHours;
+      const extraSlots = Math.round((savedHours * slotShare) * 2);
       const extraRev = extraSlots * check;
+      const perDocStr = (Math.round(perDocHours * 10) / 10).toString().replace('.', ',') + ' ч';
 
       document.getElementById('rHours').textContent = Math.round(savedHours) + ' ч';
       document.getElementById('rSlots').textContent = extraSlots + ' слотов';
-      document.getElementById('rRev').textContent = fmt(extraRev);
+      document.getElementById('rRev').textContent = slotShare === 0 ? 'Фокус на времени' : fmt(extraRev);
+      document.getElementById('sPerDoc').textContent = perDocStr;
       document.getElementById('sHours').textContent = Math.round(savedHours) + ' ч';
-      document.getElementById('sSlots').textContent = extraSlots + ' слотов';
-      document.getElementById('sRev').textContent = fmt(extraRev);
+      document.getElementById('sRev').textContent = slotShare === 0 ? 'Без допслотов' : fmt(extraRev);
+
+      const pctSlots = Math.round(slotShare * 100);
+      document.getElementById('formulaNote').textContent =
+        `Формула расчёта (открытая): 18 смен в месяц на врача, ассистент снимает 65% времени ручного набора карты (${perDocStr} на 1 врача). В текущем режиме ${pctSlots}% этого времени переводится в 30-минутные слоты, остальное снижает задержки приёма и выгорание врачей.`;
 
       const spec = [
         'ТЗ на пилот: ИИ-ассистент врача по заполнению медицинских карточек',
         '',
-        '1. Масштаб клиники: ' + docs + ' врачей, около ' + visits + ' приёмов в смену, текущие затраты на карту ' + mins + ' мин.',
+        '1. Масштаб клиники: ' + docs + ' врачей, около ' + visits + ' приёмов в смену, текущие затраты на карту ' + mins + ' мин (' + perDocStr + ' ручного набора на 1 врача в месяц).',
         '2. Интеграция и рабочий экран: ' + mis + ' (вставка структурированного черновика в поля протокола осмотра).',
-        '3. Сценарий работы второго пилота: врач диктует или ведёт приём, система за 20 секунд раскладывает речь по полям (жалобы, анамнез, статус, назначения, план обследования), врач проверяет и подписывает карту одним кликом.',
-        '4. Безопасность и 152-ФЗ: ' + contour + '. Запрещена отправка ФИО, дат рождения, телефонов и медкарт в публичные веб-чаты. Аудио удаляется сразу после формирования черновика.',
-        '5. Граница ответственности: ассистент не ставит диагноз и не сохраняет карту в МИС без ручного подтверждения врача.',
-        '6. Критерий успеха пилота за 14 дней: сокращение времени заполнения карты минимум в 2 раза на группе из 2 или 3 врачей (цель клиники: вернуть около ' + Math.round(savedHours) + ' часов врачебного времени в месяц).'
+        '3. Сценарий второго пилота: врач ведёт приём или диктует резюме, система за 20 секунд раскладывает речь по полям (жалобы, анамнез, статус, назначения, план обследования), врач проверяет и подписывает карту одним кликом.',
+        '4. Проверяемый чек-лист безопасности (для сверки с юристом и ИБ клиники):',
+        '   * Размещение: ' + contour + ', ноль передач ФИО и медкарт в публичные веб-чаты.',
+        '   * Аудиозапись: автоматическое удаление сырого аудиофайла в течение 60 секунд после сборки текста.',
+        '   * Доступы и аудит: вход строго по ролям врачей, журнал всех обращений хранится на стороне клиники.',
+        '5. Граница ответственности: ассистент не ставит диагноз, не заполняет неназванные показатели и не сохраняет карту в МИС без ручного подтверждения врача.',
+        '6. Критерий приёмки за 14 дней: сокращение времени набора карты минимум в 2 раза на группе из 2 или 3 врачей (цель клиники: высвободить около ' + Math.round(savedHours) + ' часов врачебного времени в месяц).'
       ].join('\n');
 
       document.getElementById('specText').textContent = spec;
       const src = (function() { try { return sessionStorage.getItem('kai_utm_source') || ''; } catch (e) { return ''; } })();
       const tag = src ? ' [' + src + ']' : '';
-      const msg = 'Привет! Посчитал ИИ-ассистента врача' + tag + ': ' + docs + ' врачей, МИС ' + mis + ', экономия около ' + Math.round(savedHours) + ' ч/мес. Хочу обсудить пилот.';
+      const msg = 'Привет! Посчитал ИИ-ассистента врача' + tag + ': ' + docs + ' врачей, МИС ' + mis + ', около ' + Math.round(savedHours) + ' ч/мес. Прислать ТЗ на сверку?';
       document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
     }
+
+    document.getElementById('slotModeRow').addEventListener('click', e => {
+      const b = e.target.closest('.mode-btn');
+      if (!b) return;
+      document.querySelectorAll('.mode-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      slotShare = Number(b.getAttribute('data-slot')) || 0;
+      update();
+    });
 
     async function copyTextSafe(text) {
       if (navigator.clipboard && window.isSecureContext) {
