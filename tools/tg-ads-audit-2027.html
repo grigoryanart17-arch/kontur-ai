@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Найди старые рекламные посты без маркировки в Telegram за 2 минуты · Артём Григорян</title>
+  <link rel="stylesheet" href="../assets/fonts/local-fonts.css" />
+  <style>
+    :root {
+      --bg: #060911; --surface: #0f1726; --surface-2: #162238;
+      --border: rgba(255,255,255,0.1); --text: #f3f7ff; --muted: #98a7c4;
+      --lime: #a3e635; --cyan: #22d3ee; --warn: #fbbf24; --danger: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55; padding: 18px 14px 56px;
+    }
+    .wrap { max-width: 700px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+    .badge { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--warn); background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.35); padding: 6px 12px; border-radius: 999px; }
+    .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .back:hover { color: var(--text); }
+    h1 { font-size: clamp(22px, 5vw, 30px); line-height: 1.18; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+    .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .patterns-box {
+      background: #0a101d; border: 1px solid rgba(163,230,53,0.34); border-radius: 12px;
+      padding: 13px 14px; margin-bottom: 10px; font-size: 13.5px; color: #dbe6fa;
+    }
+    .patterns-box strong { color: var(--lime); display: block; margin-bottom: 5px; }
+    .tbl-line {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 12.5px; color: #dbe6fa; margin-bottom: 12px;
+    }
+    .tbl-line b { color: var(--cyan); }
+    .copy-btn {
+      width: 100%; padding: 14px 16px; border-radius: 11px; border: 0;
+      background: var(--lime); color: #060911; font-weight: 800; cursor: pointer; font-size: 14.5px;
+    }
+    .note { font-size: 12px; color: var(--muted); margin-top: 9px; }
+    details.fold {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 15px; margin-bottom: 12px;
+    }
+    details.fold summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--cyan); list-style: none; }
+    details.fold summary::-webkit-details-marker { display: none; }
+    .sticky-kpi {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      background: #0a101d; border: 1px solid rgba(251,191,36,0.35);
+      border-radius: 12px; padding: 10px 12px; margin: 12px 0;
+    }
+    .sk-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .sk-val { font-size: 18px; font-weight: 800; color: var(--warn); margin-top: 2px; }
+    .mini-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 640px) { .mini-sliders { grid-template-columns: 1fr; } }
+    .f-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; gap: 6px; }
+    .f-val { font-weight: 800; color: var(--lime); white-space: nowrap; }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
+      border-radius: 999px; background: #1e2d48; outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 20px; height: 20px;
+      border-radius: 50%; background: var(--lime); border: 3px solid #060911; cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px; height: 20px; border-radius: 50%; background: var(--lime);
+      border: 3px solid #060911; cursor: pointer;
+    }
+    .sample-list { margin-top: 10px; font-size: 13px; color: #dbe6fa; display: grid; gap: 7px; }
+    .sample-list b { color: var(--warn); }
+    .cta-box { background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.3); border-radius: 14px; padding: 15px; }
+    .cta-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .cta-a { display: inline-block; padding: 10px 15px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 13.5px; }
+    .cta-a.primary { background: var(--lime); color: #061018; }
+    .cta-a.ghost { border: 1px solid var(--border); color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <span class="badge">Ревизия архива TG · 2 минуты</span>
+      <a class="back" href="index.html">Все инструменты</a>
+    </div>
+    <h1>Найди старые рекламные посты без маркировки в Telegram за 2 минуты</h1>
+    <p class="sub">Штрафы за рекламу без маркировки для юрлиц достигают сотен тысяч рублей. Ниже 10 слов для мгновенного поиска по своему каналу и строка таблицы, которую сразу можно отдать редактору и юристу.</p>
+
+    <div class="hero-card">
+      <div class="patterns-box" id="patternsBox">
+        <strong>10 слов для поиска спорных постов в архиве Telegram (вбивай по очереди в строку поиска канала):</strong>
+        1) промокод · 2) скидк · 3) по ссылке · 4) рекомендую · 5) партнёр · 6) розыгрыш · 7) erid · 8) переходи · 9) акция · 10) коллеги из
+      </div>
+
+      <div class="tbl-line" id="tableBox">
+        <b>Колонки таблицы для юриста:</b> Дата поста | Ссылка | Признак (партнёрка, нет erid, старый закреп) | Приоритет | Решение юриста (оставить, переписать, удалить)
+      </div>
+
+      <button class="copy-btn" id="copyPackBtn">Скопировать 10 слов и шаблон таблицы редактору в 1 клик</button>
+      <p class="note">Честная граница: эти 10 слов дают только первичный отбор очевидных записей и не выявляют все возможные нарушения (например, рекламную картинку или видео). Финальную правовую оценку даёт профильный юрист.</p>
+    </div>
+
+    <details class="fold">
+      <summary>Оценить часы ручной вычитки архива, 3 категории проверки (реклама, ЕРИР, РКН) и пример 3 находок</summary>
+      <div class="sticky-kpi" aria-live="polite">
+        <div><div class="sk-lbl">Постов в архиве</div><div class="sk-val" id="sPosts">1 200 шт.</div></div>
+        <div><div class="sk-lbl">Ручная вычитка</div><div class="sk-val" id="sHours">40 ч</div></div>
+      </div>
+      <div class="mini-sliders">
+        <div>
+          <div class="f-head"><span>Постов в канале за 2 года</span><span class="f-val" id="oPosts">1 200</span></div>
+          <input type="range" id="iPosts" min="100" max="5000" step="100" value="1200" />
+        </div>
+        <div>
+          <div class="f-head"><span>Минут на 1 пост руками</span><span class="f-val" id="oMin">2 мин</span></div>
+          <input type="range" id="iMin" min="1" max="5" step="1" value="2" />
+        </div>
+      </div>
+      <div class="sample-list">
+        <div><b>Разделение 3 разных проверок:</b> 1) признаки возможной рекламы в тексте; 2) наличие токена erid на интеграциях; 3) для каналов свыше 10 000 подписчиков сверка записи в перечне РКН.</div>
+        <div><b>Пример 1 (высокий приоритет):</b> пост 2025 года с промокодом партнёра и внешней ссылкой без erid. Отметка: передать юристу первым.</div>
+        <div><b>Пример 2 (средний приоритет):</b> старый закреп с обзором 3 сервисов и выделением одного со ссылкой. Отметка: снять закреп или переписать нейтрально.</div>
+        <div><b>Пример 3 (низкий риск):</b> спокойное информирование о своей услуге на собственной площадке без чужих ссылок.</div>
+      </div>
+    </details>
+
+    <div class="cta-box">
+      <strong>Бесплатный тест 50 последних постов: готовая таблица за 1 рабочий день</strong>
+      <p style="margin-top:5px;font-size:13.5px;color:var(--muted);">Пришли ссылку на канал в @papochkaaaaa: верну таблицу по 50 свежим постам со ссылками, категорией риска и приоритетом проверки для твоего редактора и юриста (без навязывания платной услуги).</p>
+      <div class="cta-links">
+        <a class="cta-a primary" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Получить таблицу по 50 постам в @papochkaaaaa</a>
+        <a class="cta-a ghost" href="https://t.me/artem_grigoryan_ai" target="_blank">Практические разборы в @artem_grigoryan_ai</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="tg-gate.js" data-slug="tg2027"></script>
+  <script>
+    function safeGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
+    (function saveUtm() {
+      const p = new URLSearchParams(location.search);
+      try {
+        if (p.get('utm_source')) sessionStorage.setItem('kai_utm_source', p.get('utm_source'));
+        if (p.get('utm_campaign')) sessionStorage.setItem('kai_utm_campaign', p.get('utm_campaign'));
+      } catch (e) {}
+    })();
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function update() {
+      const posts = +document.getElementById('iPosts').value;
+      const mins = +document.getElementById('iMin').value;
+      const hours = Math.round((posts * mins) / 60);
+      const postsFmt = posts.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      document.getElementById('oPosts').textContent = postsFmt;
+      document.getElementById('oMin').textContent = mins + ' мин';
+      document.getElementById('sPosts').textContent = postsFmt + ' шт.';
+      document.getElementById('sHours').textContent = hours + ' ч';
+
+      const src = safeGet('kai_utm_source');
+      const tag = src ? (' [' + src + ']') : '';
+      const msg = 'Привет! Забрал 10 слов для проверки архива' + tag + '. Вот ссылка на наш канал для бесплатной таблицы по 50 последним постам: ';
+      document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
+    }
+
+    ['iPosts', 'iMin'].forEach(id => document.getElementById(id).addEventListener('input', update));
+    document.getElementById('copyPackBtn').addEventListener('click', async () => {
+      const pack = document.getElementById('patternsBox').innerText + '\n\n' + document.getElementById('tableBox').innerText + '\n\nПоручение редактору: прогнать 10 слов по поиску канала, собрать ссылки в таблицу и передать на финальную оценку профильному юристу.';
+      const ok = await copyTextSafe(pack);
+      const b = document.getElementById('copyPackBtn');
+      b.textContent = ok ? '10 слов и таблица скопированы в буфер' : 'Выдели текст выше вручную';
+      setTimeout(() => b.textContent = 'Скопировать 10 слов и шаблон таблицы редактору в 1 клик', 2400);
+    });
+
+    update();
+  </script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сколько клиника теряет на неявках за месяц + 2 текста админу · Артём Григорян</title>
+  <link rel="stylesheet" href="../assets/fonts/local-fonts.css" />
+  <style>
+    :root {
+      --bg: #060911; --surface: #0f1726; --surface-2: #162238;
+      --border: rgba(255,255,255,0.1); --text: #f3f7ff; --muted: #98a7c4;
+      --lime: #a3e635; --cyan: #22d3ee; --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5; padding: 14px 14px 52px;
+    }
+    .wrap { max-width: 710px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+    .badge { font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--cyan); background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.35); padding: 5px 11px; border-radius: 999px; }
+    .back { color: var(--muted); text-decoration: none; font-size: 13.5px; }
+    .back:hover { color: var(--text); }
+    h1 { font-size: clamp(21px, 5vw, 29px); line-height: 1.18; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 11px; }
+    .sticky-kpi {
+      position: sticky; top: 8px; z-index: 20;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+      background: rgba(15,23,38,0.97); border: 1px solid rgba(34,211,238,0.42);
+      border-radius: 14px; padding: 11px 14px; margin-bottom: 11px;
+    }
+    .sk-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .sk-val { font-size: clamp(16px, 4.2vw, 22px); font-weight: 800; margin-top: 2px; }
+    .sk-val.warn { color: var(--warn); }
+    .sk-val.lime { color: var(--lime); }
+    .sk-val.cyan { color: var(--cyan); }
+    .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 11px; }
+    .sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin-bottom: 10px; }
+    .slider-full { grid-column: 1 / -1; }
+    .f-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; gap: 6px; }
+    .f-val { font-weight: 800; color: var(--lime); white-space: nowrap; }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 7px;
+      border-radius: 999px; background: #1e2d48; outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px;
+      border-radius: 50%; background: var(--lime); border: 3px solid #060911; cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px; height: 18px; border-radius: 50%; background: var(--lime);
+      border: 3px solid #060911; cursor: pointer;
+    }
+    .scen-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .scen-btn {
+      padding: 7px 6px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .scen-btn.active { background: rgba(163,230,53,0.14); border-color: var(--lime); color: var(--lime); }
+    .formula-box {
+      font-size: 12.5px; color: #dbe6fa; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 11px; padding: 9px 11px; margin-bottom: 10px;
+    }
+    .copy-btn {
+      width: 100%; padding: 13px 15px; border-radius: 11px; border: 0;
+      background: var(--lime); color: #060911; font-weight: 800; cursor: pointer; font-size: 14px;
+    }
+    details.fold {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 11px;
+    }
+    details.fold summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--cyan); list-style: none; }
+    details.fold summary::-webkit-details-marker { display: none; }
+    .plan-box { margin-top: 10px; font-size: 13px; color: #dbe6fa; display: grid; gap: 6px; }
+    .cta-box { background: rgba(163,230,53,0.08); border: 1px solid rgba(163,230,53,0.32); border-radius: 14px; padding: 14px; }
+    .cta-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .cta-a { display: inline-block; padding: 10px 15px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 13.5px; }
+    .cta-a.ghost { border: 1px solid var(--border); color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <span class="badge">Клиники и салоны · МИС, YCLIENTS, MAX + СМС</span>
+      <a class="back" href="index.html">Все инструменты</a>
+    </div>
+    <h1>Узнай, сколько клиника теряет на неявках за месяц, и забери 2 текста для администратора</h1>
+    <p class="sub">Подставь 5 цифр из МИС или YCLIENTS: посчитаешь потери на пустых окнах, проверишь расчётную модель возврата (ориентир для проверки на твоих данных, а не ожидаемый результат запуска) и скопируешь 2 готовых текста напоминаний.</p>
+
+    <div class="sticky-kpi" aria-live="polite">
+      <div><div class="sk-lbl">Потери на неявках / мес.</div><div class="sk-val warn" id="sLoss">126 000 руб.</div></div>
+      <div><div class="sk-lbl">Модель возврата / мес.</div><div class="sk-val lime" id="sNet">41 790 руб.</div></div>
+    </div>
+
+    <div class="hero-card">
+      <div class="sliders">
+        <div class="slider-full">
+          <div class="f-head"><span>Записей в месяц</span><span class="f-val" id="oVisits">350</span></div>
+          <input type="range" id="iVisits" min="80" max="2000" step="10" value="350" />
+        </div>
+        <div>
+          <div class="f-head"><span>Доля неявок</span><span class="f-val" id="oDrop">8%</span></div>
+          <input type="range" id="iDrop" min="2" max="25" step="1" value="8" />
+        </div>
+        <div>
+          <div class="f-head"><span>Средний чек</span><span class="f-val" id="oChk">4 500 руб.</span></div>
+          <input type="range" id="iChk" min="1500" max="25000" step="500" value="4500" />
+        </div>
+        <div>
+          <div class="f-head"><span>Без MAX (СМС)</span><span class="f-val" id="oNoMax">55%</span></div>
+          <input type="range" id="iNoMax" min="20" max="90" step="5" value="55" />
+        </div>
+        <div>
+          <div class="f-head"><span>Цена 1 СМС</span><span class="f-val" id="oSms">6 руб.</span></div>
+          <input type="range" id="iSms" min="3" max="12" step="1" value="6" />
+        </div>
+      </div>
+
+      <div class="scen-row" id="scenRow">
+        <button type="button" class="scen-btn" data-fix="0.20">-20% неявок</button>
+        <button type="button" class="scen-btn active" data-fix="0.35">-35% неявок</button>
+        <button type="button" class="scen-btn" data-fix="0.50">-50% неявок</button>
+      </div>
+
+      <div class="formula-box" id="rangeBox" style="border-color:rgba(163,230,53,0.34);color:#f3f7ff;">
+        <div id="liveCalcLine"><b>Модель -35% (расчёт для проверки на твоих данных, а не прогноз запуска):</b> 350 × 8% = 28 неявок, возврат 9,8 визитов (44 100 руб.) минус СМС 2 310 руб. = 41 790 руб./мес.</div>
+      </div>
+
+      <button class="copy-btn" id="copyPlanBtn">Скопировать 2 текста напоминаний и чек-лист МИС администратору</button>
+    </div>
+
+    <details class="fold">
+      <summary>2 готовых текста (24 ч и 2 ч), как работает MAX + СМС, 5 шагов и бюджет запуска</summary>
+      <div class="formula-box" id="detailBox" style="margin-top:10px;">Расход на 2 резервные СМС для клиентов без MAX: 2 310 руб./мес. · Расчётный срок окупаемости запуска (от 65 000 до 120 000 руб.): от 1,6 до 2,9 мес. · За год по модели: 501 480 руб.</div>
+      <div class="formula-box"><b>Механика и бюджет (от 65 000 до 120 000 руб.):</b> два касания (за 24 ч и за 2 ч с кнопками Подтвердить или Перенести) закрывают забытые визиты и передают отмены в лист ожидания. MAX бесплатно доходит до пациентов с приложением, остальным уходит резервная СМС. В запуск входят бизнес-доступ MAX на юрлицо, вебхуки МИС/YCLIENTS, каскад и тест на 20 записях. Фактический итог зависит от API на тарифе, доли MAX, письменных согласий и доставляемости.</div>
+      <div class="plan-box" id="planBox">
+        <div><b>Шаблон 1 (за 24 часа):</b> Здравствуйте, [Имя]! Напоминаем о визите завтра в [Время] к специалисту [Врач/Мастер] по адресу [Адрес]. Нажмите Подтвердить визит или Перенести время, чтобы мы сохранили удобное окно.</div>
+        <div><b>Шаблон 2 (за 2 часа):</b> [Имя], ждём вас сегодня в [Время] по адресу [Адрес]. Если планы изменились, нажмите Перенести: администратор сразу предложит ближайший свободный слот.</div>
+        <div><b>5 шагов проверки перед запуском (ограничения API и согласий):</b></div>
+        <div>1. Проверить API и вебхуки событий записи на тарифе МИС (Клиника Онлайн, МедЛок, Инфоклиника, Renovatio) или YCLIENTS.</div>
+        <div>2. Оформить бизнес-доступ MAX на юрлицо строго под сервисные напоминания о визите.</div>
+        <div>3. Настроить 2 касания (24 ч и 2 ч) с кнопками Подтвердить или Перенести; клиентам без MAX оставить резервную СМС.</div>
+        <div>4. Поставить QR-код канала на стойке администратора, а отмены сразу передавать в лист ожидания.</div>
+        <div>5. Для возврата спящей базы отдельно проверить письменное согласие пациента или клиента по 152-ФЗ.</div>
+      </div>
+    </details>
+
+    <div class="cta-box">
+      <strong>Нужна проверка API твоей МИС или YCLIENTS и точная смета?</strong>
+      <p style="margin-top:5px;font-size:13.5px;color:var(--muted);">Пришли название системы записи и число филиалов в @papochkaaaaa: за 1 рабочий день проверю, открыт ли API на твоём тарифе, посчитаю реальный расход на СМС-резерв и пришлю точную стоимость запуска (в диапазоне от 65 000 до 120 000 руб.). Живые схемы и разборы также лежат в @artem_grigoryan_ai.</p>
+      <div class="cta-links">
+        <a class="cta-a" style="background:var(--lime);color:#061018;" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Прислать МИС и число филиалов в @papochkaaaaa</a>
+        <a class="cta-a ghost" href="https://t.me/artem_grigoryan_ai" target="_blank">Разборы в @artem_grigoryan_ai</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="tg-gate.js" data-slug="maxmove"></script>
+  <script>
+    const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' руб.';
+    function safeGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
+    (function saveUtm() {
+      const p = new URLSearchParams(location.search);
+      try {
+        if (p.get('utm_source')) sessionStorage.setItem('kai_utm_source', p.get('utm_source'));
+        if (p.get('utm_campaign')) sessionStorage.setItem('kai_utm_campaign', p.get('utm_campaign'));
+      } catch (e) {}
+    })();
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    let fixRate = 0.35;
+    function update() {
+      const visits = +document.getElementById('iVisits').value;
+      const drop = +document.getElementById('iDrop').value;
+      const chk = +document.getElementById('iChk').value;
+      const noMax = +document.getElementById('iNoMax').value;
+      const sms = +document.getElementById('iSms').value;
+      const fixPct = Math.round(fixRate * 100);
+
+      const missedExact = visits * (drop / 100);
+      const lossRub = Math.round(missedExact * chk);
+      const savedExact = missedExact * fixRate;
+      const grossRub = Math.round(savedExact * chk);
+      const smsCost = Math.round(visits * (noMax / 100) * 2 * sms);
+      const netRub = Math.max(0, grossRub - smsCost);
+      const yearRub = netRub * 12;
+      const missedStr = (Math.round(missedExact * 10) / 10).toString().replace('.', ',');
+      const savedStr = (Math.round(savedExact * 10) / 10).toString().replace('.', ',');
+
+      document.getElementById('oVisits').textContent = visits;
+      document.getElementById('oDrop').textContent = drop + '%';
+      document.getElementById('oChk').textContent = fmt(chk);
+      document.getElementById('oNoMax').textContent = noMax + '%';
+      document.getElementById('oSms').textContent = sms + ' руб.';
+      document.getElementById('sLoss').textContent = fmt(lossRub);
+      document.getElementById('sNet').textContent = fmt(netRub);
+
+      const pbMin = netRub > 0 ? Math.max(0.5, Math.round((65000 / netRub) * 10) / 10).toString().replace('.', ',') : 'н/д';
+      const pbMax = netRub > 0 ? Math.max(0.5, Math.round((120000 / netRub) * 10) / 10).toString().replace('.', ',') : 'н/д';
+      const pbText = netRub > 0 ? ('окупаемость запуска от ' + pbMin + ' до ' + pbMax + ' мес.') : 'при этих цифрах запуск не окупается';
+
+      const netLow = Math.max(0, Math.round(missedExact * 0.20 * chk) - smsCost);
+      const netHigh = Math.max(0, Math.round(missedExact * 0.50 * chk) - smsCost);
+      document.getElementById('liveCalcLine').innerHTML =
+        '<b>Модель -' + fixPct + '% (расчёт для проверки на твоих данных, а не прогноз запуска):</b> ' + visits + ' × ' + drop + '% = ' + missedStr + ' неявок, возврат ' + savedStr + ' визитов (' + fmt(grossRub) + ') минус СМС ' + fmt(smsCost) + ' = ' + fmt(netRub) + '/мес.';
+      document.getElementById('detailBox').textContent =
+        'Расход на 2 резервные СМС для клиентов без MAX: ' + fmt(smsCost) + '/мес. · Расчётная ' + pbText + ' · За год по модели: ' + fmt(yearRub) + ' · Диапазон моделей (-20%, -35%, -50%): от ' + fmt(netLow) + ' до ' + fmt(netHigh) + '/мес.';
+
+      const src = safeGet('kai_utm_source');
+      const tag = src ? (' [' + src + ']') : '';
+      const msg = 'Привет! Посчитал потери на неявках' + tag + ': ' + visits + ' записей, потери ' + fmt(lossRub) + '/мес., сценарий -' + fixPct + '% даёт ' + fmt(netRub) + '/мес. чистыми. Моя МИС/YCLIENTS и число филиалов: ';
+      document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
+    }
+
+    document.getElementById('scenRow').addEventListener('click', e => {
+      const b = e.target.closest('.scen-btn');
+      if (!b) return;
+      document.querySelectorAll('.scen-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      fixRate = Number(b.getAttribute('data-fix')) || 0.35;
+      update();
+    });
+    ['iVisits', 'iDrop', 'iChk', 'iNoMax', 'iSms'].forEach(id => document.getElementById(id).addEventListener('input', update));
+    document.getElementById('copyPlanBtn').addEventListener('click', async () => {
+      const ok = await copyTextSafe(document.getElementById('planBox').innerText);
+      const b = document.getElementById('copyPlanBtn');
+      b.textContent = ok ? '2 текста и чек-лист скопированы в буфер' : 'Открой блок ниже и скопируй вручную';
+      setTimeout(() => b.textContent = 'Скопировать 2 текста напоминаний и чек-лист МИС администратору', 2400);
+    });
+    update();
+  </script>
+</body>
+</html>

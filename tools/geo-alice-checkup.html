@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сколько прибыли ты отдаёшь площадкам каждый месяц · Артём Григорян</title>
+  <link rel="stylesheet" href="../assets/fonts/local-fonts.css" />
+  <style>
+    :root {
+      --bg: #060911; --surface: #0f1726; --surface-2: #162238;
+      --border: rgba(255,255,255,0.1); --text: #f3f7ff; --muted: #98a7c4;
+      --lime: #a3e635; --cyan: #22d3ee; --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55; padding: 18px 14px 56px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+    .badge { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lime); background: rgba(163,230,53,0.12); border: 1px solid rgba(163,230,53,0.35); padding: 6px 12px; border-radius: 999px; }
+    .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .back:hover { color: var(--text); }
+    h1 { font-size: clamp(22px, 5vw, 30px); line-height: 1.18; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 14.5px; margin-bottom: 12px; }
+    .niche-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .niche-btn {
+      flex: 1; min-width: 140px; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .niche-btn.active { background: rgba(34,211,238,0.14); border-color: var(--cyan); color: var(--cyan); }
+    .sticky-kpi {
+      position: sticky; top: 8px; z-index: 20;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: rgba(15,23,38,0.96); border: 1px solid rgba(163,230,53,0.4);
+      border-radius: 14px; padding: 11px 13px; margin-bottom: 12px;
+    }
+    .sk-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .sk-val { font-size: clamp(14px, 3.6vw, 20px); font-weight: 800; margin-top: 2px; }
+    .sk-val.warn { color: var(--warn); }
+    .sk-val.lime { color: var(--lime); }
+    .sk-val.cyan { color: var(--cyan); }
+    .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .mini-sliders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 680px) { .mini-sliders { grid-template-columns: 1fr; } }
+    .f-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; gap: 6px; }
+    .f-val { font-weight: 800; color: var(--lime); white-space: nowrap; }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
+      border-radius: 999px; background: #1e2d48; outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 20px; height: 20px;
+      border-radius: 50%; background: var(--lime); border: 3px solid #060911; cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px; height: 20px; border-radius: 50%; background: var(--lime);
+      border: 3px solid #060911; cursor: pointer;
+    }
+    .scen-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 11px; }
+    .scen-btn {
+      flex: 1; min-width: 135px; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .scen-btn.active { background: rgba(163,230,53,0.14); border-color: var(--lime); color: var(--lime); }
+    .formula-box {
+      font-size: 12.5px; color: #dbe6fa; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .assump-note { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .copy-btn {
+      width: 100%; padding: 14px 16px; border-radius: 11px; border: 0;
+      background: var(--lime); color: #060911; font-weight: 800; cursor: pointer; font-size: 14.5px;
+    }
+    details.fold {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 15px; margin-bottom: 12px;
+    }
+    details.fold summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--cyan); list-style: none; }
+    details.fold summary::-webkit-details-marker { display: none; }
+    .tz-box {
+      background: #0a101d; border: 1px solid rgba(163,230,53,0.3); border-radius: 12px;
+      padding: 12px 13px; margin: 11px 0; font-size: 13px; color: #dbe6fa; white-space: pre-wrap;
+    }
+    .cta-box { background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.3); border-radius: 14px; padding: 15px; }
+    .cta-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .cta-a { display: inline-block; padding: 10px 15px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 13.5px; }
+    .cta-a.primary { background: var(--lime); color: #061018; }
+    .cta-a.ghost { border: 1px solid var(--border); color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <span class="badge">Калькулятор комиссий · 3 отрасли</span>
+      <a class="back" href="index.html">Все инструменты</a>
+    </div>
+    <h1>Сколько прибыли ты отдаёшь площадкам каждый месяц</h1>
+    <p class="sub">Исходные допущения открыты до расчёта (все 3 меняются ползунками): 18% комиссия площадки, 6% расход на свой сайт и Карты, 20% перевод в прямые. Итоговый резерв это расчётный ориентир, а не гарантированная экономия.</p>
+
+    <div class="niche-row" id="nicheRow">
+      <button type="button" class="niche-btn active" data-niche="clinic">Клиника</button>
+      <button type="button" class="niche-btn" data-niche="hotel">Отель</button>
+      <button type="button" class="niche-btn" data-niche="service">Услуги</button>
+    </div>
+
+    <div class="sticky-kpi" aria-live="polite">
+      <div><div class="sk-lbl">Площадкам / мес.</div><div class="sk-val warn" id="sComm">270 000 руб.</div></div>
+      <div><div class="sk-lbl">Чистый резерв / мес.</div><div class="sk-val lime" id="sSave">36 000 руб.</div></div>
+      <div><div class="sk-lbl">За год чистыми</div><div class="sk-val cyan" id="sYear">432 000 руб.</div></div>
+    </div>
+
+    <div class="hero-card">
+      <div class="mini-sliders">
+        <div>
+          <div class="f-head"><span>Оборот с площадок / мес.</span><span class="f-val" id="oRev">1 500 000 руб.</span></div>
+          <input type="range" id="iRev" min="200000" max="5000000" step="100000" value="1500000" />
+        </div>
+        <div>
+          <div class="f-head"><span>Комиссия или ДРР площадки</span><span class="f-val" id="oPct">18%</span></div>
+          <input type="range" id="iPct" min="10" max="40" step="2" value="18" />
+        </div>
+        <div>
+          <div class="f-head"><span>Расход на прямую заявку</span><span class="f-val" id="oDirectCost">6%</span></div>
+          <input type="range" id="iDirectCost" min="2" max="15" step="1" value="6" />
+        </div>
+      </div>
+
+      <div class="scen-row" id="scenRow">
+        <button type="button" class="scen-btn" data-shift="0.10">Консервативный (10% в прямые)</button>
+        <button type="button" class="scen-btn active" data-shift="0.20">Базовый (20% в прямые)</button>
+        <button type="button" class="scen-btn" data-shift="0.30">Сильный (30% в прямые)</button>
+      </div>
+
+      <div class="formula-box" id="formulaBox">Формула (20% в прямые): 300 000 руб. оборота × (18% комиссии минус 6% расход на прямой канал) = 36 000 руб./мес. чистой разницы (432 000 руб./год).</div>
+
+      <button class="copy-btn" id="copyPackBtn">Скопировать готовое ТЗ маркетологу в 1 клик</button>
+    </div>
+
+    <details class="fold">
+      <summary>Допущения по отраслям, текст 15-минутного ТЗ маркетологу и обезличенный образец PDF-разбора</summary>
+      <p class="assump-note" id="assumpNote" style="margin-top:10px;">Допущения для клиники: в 6% расхода на прямой канал заложены ведение сайта, карточек на Картах и работа администратора. Это плановый ориентир при системной работе с сайтом, а не гарантия за неделю.</p>
+      <div class="tz-box" id="tzBox">ТЗ маркетологу на 15 минут (где мы теряем прямые записи и переплачиваем комиссию):
+Город: [ВПИШИ ГОРОД] | Главная услуга: [ВПИШИ УСЛУГУ] | Наш сайт: [ВПИШИ ДОМЕН]
+
+1. Проверь по 3 коммерческим запросам города в Поиске, Картах и ответах Алисы: почему клиент сейчас кликает по агрегатору, а не попадает сразу на нашу страницу услуги.
+2. Заполни таблицу: Запрос | Есть ли наш сайт выше агрегатора и в ответе Алисы (Да или Нет) | Конкуренты на 1 и 2 месте | Что у них есть для прямой записи (открытый прайс, фото, ответы на отзывы).</div>
+      <div class="tz-box" style="margin-top:8px;border-color:rgba(34,211,238,0.35);">Обезличенный образец 1-страничного PDF-разбора (стоматология, город-миллионник):
+1. Видимость: по 3 главным запросам в ответе Алисы и топ-3 Поиска стоят 2 локальных конкурента и ПроДокторов, сайт клиники на 14-й позиции.
+2. Причины проигрыша: у конкурентов отдельные страницы под каждую процедуру с ценами, живыми фото врачей и 140+ ответами на отзывы в Яндекс Картах.
+3. Первые 3 правки на 5 рабочих дней: вынести 6 маржинальных услуг на отдельные URL с прайсом, закрыть ошибки скорости мобильной версии (5,2 сек) и обновить карточки на Картах.</div>
+    </details>
+
+    <div class="cta-box">
+      <strong>Независимый 1-страничный разбор твоего домена против 2 конкурентов города</strong>
+      <p style="margin-top:5px;font-size:13.5px;color:var(--muted);">Состав разбора показан в обезличенном образце выше (видимость по 3 запросам в Поиске и Алисе, 2 главных отличия конкурентов и 3 первоочередные правки). Пришли домен и город в @papochkaaaaa, если хочешь такой же срез по своему сайту.</p>
+      <div class="cta-links">
+        <a class="cta-a primary" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Прислать домен и город в @papochkaaaaa</a>
+        <a class="cta-a ghost" href="https://t.me/artem_grigoryan_ai" target="_blank">Обезличенные разборы в @artem_grigoryan_ai</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="tg-gate.js" data-slug="geo"></script>
+  <script>
+    const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' руб.';
+    function safeGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
+    (function saveUtm() {
+      const p = new URLSearchParams(location.search);
+      try {
+        if (p.get('utm_source')) sessionStorage.setItem('kai_utm_source', p.get('utm_source'));
+        if (p.get('utm_campaign')) sessionStorage.setItem('kai_utm_campaign', p.get('utm_campaign'));
+      } catch (e) {}
+    })();
+
+    const NICHES = {
+      clinic: {
+        name: 'Клиника (ПроДокторов, НаПоправку, реклама)',
+        rev: 1500000, pct: 18, direct: 6,
+        note: 'Допущения для клиники: в 6% расхода на прямой канал заложены ведение сайта, карточек на Картах и работа администратора (ориентир конверсии прямого обращения 20 или 30%). Это плановый резерв при системной работе с сайтом, не гарантированная экономия за неделю.'
+      },
+      hotel: {
+        name: 'Отель или посуточная аренда (Суточно, Авито, Я.Путешествия)',
+        rev: 1200000, pct: 22, direct: 5,
+        note: 'Допущения для отеля: комиссии агрегаторов часто 20 или 25%, в 5% расхода на прямой канал заложены модуль бронирования, сайт и карты (прямые брони обычно конвертируются выше за счёт лучшей цены на своём сайте). Не является гарантией мгновенного перетока.'
+      },
+      service: {
+        name: 'Бизнес услуг (Авито, Яндекс Директ, агрегаторы)',
+        rev: 900000, pct: 24, direct: 8,
+        note: 'Допущения для услуг: в 8% расхода на прямой канал заложены поддержка посадочных страниц, карточек в 2ГИС/Яндексе и обработка лидов. Реальная доля перевода (10, 20 или 30%) зависит от конкуренции в твоём городе.'
+      }
+    };
+
+    let currentNiche = 'clinic';
+    let shiftRate = 0.20;
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function update() {
+      const rev = +document.getElementById('iRev').value;
+      const pct = +document.getElementById('iPct').value;
+      const directCost = +document.getElementById('iDirectCost').value;
+      const comm = rev * (pct / 100);
+      const shiftedRev = rev * shiftRate;
+      const grossSave = shiftedRev * (pct / 100);
+      const directSpend = shiftedRev * (directCost / 100);
+      const netSave = Math.max(0, grossSave - directSpend);
+      const year = netSave * 12;
+      const shiftPct = Math.round(shiftRate * 100);
+
+      document.getElementById('oRev').textContent = fmt(rev);
+      document.getElementById('oPct').textContent = pct + '%';
+      document.getElementById('oDirectCost').textContent = directCost + '%';
+      document.getElementById('sComm').textContent = fmt(comm);
+      document.getElementById('sSave').textContent = fmt(netSave);
+      document.getElementById('sYear').textContent = fmt(year);
+
+      document.getElementById('formulaBox').textContent =
+        NICHES[currentNiche].name + ': переводим ' + shiftPct + '% оборота (' + fmt(shiftedRev) + ') в прямые заявки = минус ' + fmt(grossSave) + ' комиссий, вычитаем ' + directCost + '% на поддержку прямого канала (' + fmt(directSpend) + ') = ' + fmt(netSave) + '/мес. чистой разницы.';
+      document.getElementById('assumpNote').textContent = NICHES[currentNiche].note;
+
+      const src = safeGet('kai_utm_source');
+      const tag = src ? (' [' + src + ']') : '';
+      const msg = 'Привет! Посчитал переплату площадкам (' + currentNiche + ')' + tag + ': сценарий ' + shiftPct + '% даёт ' + fmt(netSave) + '/мес. чистой разницы. Вот наш домен и город для 1-страничного PDF-разбора: ';
+      document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
+    }
+
+    document.getElementById('nicheRow').addEventListener('click', e => {
+      const b = e.target.closest('.niche-btn');
+      if (!b) return;
+      document.querySelectorAll('.niche-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      currentNiche = b.getAttribute('data-niche') || 'clinic';
+      const n = NICHES[currentNiche];
+      document.getElementById('iRev').value = n.rev;
+      document.getElementById('iPct').value = n.pct;
+      document.getElementById('iDirectCost').value = n.direct;
+      update();
+    });
+
+    document.getElementById('scenRow').addEventListener('click', e => {
+      const b = e.target.closest('.scen-btn');
+      if (!b) return;
+      document.querySelectorAll('.scen-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      shiftRate = Number(b.getAttribute('data-shift')) || 0.20;
+      update();
+    });
+    ['iRev', 'iPct', 'iDirectCost'].forEach(id => document.getElementById(id).addEventListener('input', update));
+
+    document.getElementById('copyPackBtn').addEventListener('click', async () => {
+      const ok = await copyTextSafe(document.getElementById('tzBox').textContent);
+      const b = document.getElementById('copyPackBtn');
+      b.textContent = ok ? 'ТЗ маркетологу скопировано в буфер' : 'Открой блок ТЗ ниже и скопируй вручную';
+      setTimeout(() => b.textContent = 'Скопировать готовое ТЗ маркетологу на проверку Поиска и Алисы', 2400);
+    });
+
+    update();
+  </script>
+</body>
+</html>
