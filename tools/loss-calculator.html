@@ -28,7 +28,28 @@
     .field:last-child { margin-bottom: 0; }
     .f-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; gap: 8px; }
     .f-val { font-weight: 800; color: var(--lime); white-space: nowrap; }
-    input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
+      border-radius: 999px; background: #1e2d48; outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 22px; height: 22px;
+      border-radius: 50%; background: var(--lime); border: 3px solid #060911; cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--lime);
+      border: 3px solid #060911; cursor: pointer;
+    }
+    .sticky-kpi {
+      position: sticky; top: 8px; z-index: 20;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      background: rgba(15,23,38,0.96); border: 1px solid rgba(251,191,36,0.38);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+    }
+    .sk-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .sk-val { font-size: clamp(17px, 4vw, 22px); font-weight: 800; margin-top: 2px; }
+    .sk-val.red { color: var(--danger); }
+    .sk-val.lime { color: var(--lime); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
     .metric { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
     .m-lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -52,6 +73,11 @@
     </div>
     <h1>Сколько денег бизнес тихо теряет за один обычный месяц</h1>
     <p class="sub">Подвинь 4 ползунка под свои цифры. Калькулятор сразу покажет потери на упущенных обращениях и дорогих часах команды, которые уходят в рутину.</p>
+
+    <div class="sticky-kpi" aria-live="polite">
+      <div><div class="sk-lbl">Потери в месяц</div><div class="sk-val red" id="sMonth">0 руб.</div></div>
+      <div><div class="sk-lbl">Тихие потери за год</div><div class="sk-val lime" id="sYear">0 руб.</div></div>
+    </div>
 
     <div class="card">
       <div class="field">
@@ -130,6 +156,8 @@
       document.getElementById('rLeadLoss').textContent = fmt(leadLoss);
       document.getElementById('rRoutineLoss').textContent = fmt(routineLoss);
       document.getElementById('rYearLoss').textContent = fmt(yearTotal);
+      document.getElementById('sMonth').textContent = fmt(monthTotal);
+      document.getElementById('sYear').textContent = fmt(yearTotal);
 
       const payback = monthTotal > 0 ? Math.max(1, Math.round(190000 / (monthTotal * 0.4))) : 1;
       document.getElementById('rComment').textContent =

@@ -29,7 +29,29 @@
     .field:last-child { margin-bottom: 0; }
     .f-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; gap: 8px; }
     .f-val { font-weight: 800; color: var(--lime); white-space: nowrap; }
-    input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
+      border-radius: 999px; background: #1e2d48; outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 22px; height: 22px;
+      border-radius: 50%; background: var(--lime); border: 3px solid #060911; cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--lime);
+      border: 3px solid #060911; cursor: pointer;
+    }
+    .sticky-kpi {
+      position: sticky; top: 8px; z-index: 20;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: rgba(15,23,38,0.96); border: 1px solid rgba(163,230,53,0.38);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+    }
+    .sk-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .sk-val { font-size: clamp(16px, 3.8vw, 22px); font-weight: 800; margin-top: 2px; }
+    .sk-val.lime { color: var(--lime); }
+    .sk-val.cyan { color: var(--cyan); }
+    .sk-val.warn { color: var(--warn); }
     .select-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
     label.sel-lbl { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
     select {
@@ -66,6 +88,12 @@
     </div>
     <h1>ИИ-ассистент врача по медкартам: расчёт экономии и готовое ТЗ на пилот</h1>
     <p class="sub">Подставь параметры клиники и сразу получи две вещи: сколько часов врачей и рублей в месяц сгорает на ручном наборе карт, плюс готовое ТЗ под 152-ФЗ и медтайну без облачных утечек.</p>
+
+    <div class="sticky-kpi" aria-live="polite">
+      <div><div class="sk-lbl">Часов врачей в мес.</div><div class="sk-val lime" id="sHours">0 ч</div></div>
+      <div><div class="sk-lbl">Доп. слотов</div><div class="sk-val cyan" id="sSlots">0</div></div>
+      <div><div class="sk-lbl">Потенциал выручки</div><div class="sk-val warn" id="sRev">0 руб.</div></div>
+    </div>
 
     <div class="card">
       <div class="field">
@@ -167,16 +195,19 @@
       document.getElementById('rHours').textContent = Math.round(savedHours) + ' ч';
       document.getElementById('rSlots').textContent = extraSlots + ' слотов';
       document.getElementById('rRev').textContent = fmt(extraRev);
+      document.getElementById('sHours').textContent = Math.round(savedHours) + ' ч';
+      document.getElementById('sSlots').textContent = extraSlots + ' слотов';
+      document.getElementById('sRev').textContent = fmt(extraRev);
 
       const spec = [
         'ТЗ на пилот: ИИ-ассистент врача по заполнению медицинских карточек',
         '',
         '1. Масштаб клиники: ' + docs + ' врачей, около ' + visits + ' приёмов в смену, текущие затраты на карту ' + mins + ' мин.',
         '2. Интеграция и рабочий экран: ' + mis + ' (вставка структурированного черновика в поля протокола осмотра).',
-        '3. Сценарий работы второго пилота: врач диктует или ведёт приём, система за 15..25 сек раскладывает речь по полям (жалобы, анамнез, статус, назначения, план обследования), врач проверяет и подписывает карту одним кликом.',
+        '3. Сценарий работы второго пилота: врач диктует или ведёт приём, система за 20 секунд раскладывает речь по полям (жалобы, анамнез, статус, назначения, план обследования), врач проверяет и подписывает карту одним кликом.',
         '4. Безопасность и 152-ФЗ: ' + contour + '. Запрещена отправка ФИО, дат рождения, телефонов и медкарт в публичные веб-чаты. Аудио удаляется сразу после формирования черновика.',
         '5. Граница ответственности: ассистент не ставит диагноз и не сохраняет карту в МИС без ручного подтверждения врача.',
-        '6. Критерий успеха пилота за 14 дней: сокращение времени заполнения карты минимум в 2 раза на группе из 2..3 врачей (цель клиники: вернуть около ' + Math.round(savedHours) + ' часов врачебного времени в месяц).'
+        '6. Критерий успеха пилота за 14 дней: сокращение времени заполнения карты минимум в 2 раза на группе из 2 или 3 врачей (цель клиники: вернуть около ' + Math.round(savedHours) + ' часов врачебного времени в месяц).'
       ].join('\n');
 
       document.getElementById('specText').textContent = spec;
