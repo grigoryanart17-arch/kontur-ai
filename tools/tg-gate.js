@@ -6,8 +6,10 @@
   const utmCmp = params.get('utm_campaign') || '';
   const access = params.get('access') || '';
 
-  if (utmSrc) sessionStorage.setItem('kai_utm_source', utmSrc);
-  if (utmCmp) sessionStorage.setItem('kai_utm_campaign', utmCmp);
+  try {
+    if (utmSrc) sessionStorage.setItem('kai_utm_source', utmSrc);
+    if (utmCmp) sessionStorage.setItem('kai_utm_campaign', utmCmp);
+  } catch (e) {}
 
   const verifiedNow = access === 'sub1' || utmSrc === 'tg_bot';
   if (verifiedNow) {

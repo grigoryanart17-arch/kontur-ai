@@ -103,10 +103,13 @@
 
   <script src="tg-gate.js" data-slug="152fz"></script>
   <script>
+    function safeGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
     (function saveUtm() {
       const p = new URLSearchParams(location.search);
-      if (p.get('utm_source')) sessionStorage.setItem('kai_utm_source', p.get('utm_source'));
-      if (p.get('utm_campaign')) sessionStorage.setItem('kai_utm_campaign', p.get('utm_campaign'));
+      try {
+        if (p.get('utm_source')) sessionStorage.setItem('kai_utm_source', p.get('utm_source'));
+        if (p.get('utm_campaign')) sessionStorage.setItem('kai_utm_campaign', p.get('utm_campaign'));
+      } catch (e) {}
     })();
 
     async function copyTextSafe(text) {
@@ -150,7 +153,7 @@
         rLevel.textContent = `Красная зона (${score} баллов риска): высокий риск по 152-ФЗ и утечкам`;
         rText.textContent = 'Прямо сейчас клиентская база или рабочие процессы находятся под ударом. Закрой доступ к публичным чатам для данных с ФИО и переведи чувствительные задачи в закрытый контур с проверкой человеком.';
       }
-      const src = sessionStorage.getItem('kai_utm_source') || '';
+      const src = safeGet('kai_utm_source');
       const tag = src ? ` [${src}]` : '';
       const msg = `Привет! Прошёл чек-ап 152-ФЗ${tag}: ${zone}, ${score} баллов риска. Хочу обсудить безопасный ИИ-контур.`;
       document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);

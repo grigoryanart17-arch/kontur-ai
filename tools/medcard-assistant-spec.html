@@ -90,9 +90,9 @@
     <p class="sub">Подставь параметры клиники и сразу получи две вещи: сколько часов врачей и рублей в месяц сгорает на ручном наборе карт, плюс готовое ТЗ под 152-ФЗ и медтайну без облачных утечек.</p>
 
     <div class="sticky-kpi" aria-live="polite">
-      <div><div class="sk-lbl">Часов врачей в мес.</div><div class="sk-val lime" id="sHours">0 ч</div></div>
-      <div><div class="sk-lbl">Доп. слотов</div><div class="sk-val cyan" id="sSlots">0</div></div>
-      <div><div class="sk-lbl">Потенциал выручки</div><div class="sk-val warn" id="sRev">0 руб.</div></div>
+      <div><div class="sk-lbl">Часов врачей в мес.</div><div class="sk-val lime" id="sHours">234 ч</div></div>
+      <div><div class="sk-lbl">Доп. слотов</div><div class="sk-val cyan" id="sSlots">164 слотов</div></div>
+      <div><div class="sk-lbl">Потенциал выручки</div><div class="sk-val warn" id="sRev">574 000 руб.</div></div>
     </div>
 
     <div class="card">
@@ -137,17 +137,18 @@
       <div class="grid">
         <div class="metric">
           <div class="m-lbl">Высвобождается часов врачей в мес.</div>
-          <div class="m-num lime" id="rHours">0 ч</div>
+          <div class="m-num lime" id="rHours">234 ч</div>
         </div>
         <div class="metric">
           <div class="m-lbl">Дополнительных слотов приёма в мес.</div>
-          <div class="m-num cyan" id="rSlots">0 слотов</div>
+          <div class="m-num cyan" id="rSlots">164 слотов</div>
         </div>
         <div class="metric">
           <div class="m-lbl">Потенциал выручки клиники в мес.</div>
-          <div class="m-num warn" id="rRev">0 руб.</div>
+          <div class="m-num warn" id="rRev">574 000 руб.</div>
         </div>
       </div>
+      <p style="margin-top:12px;font-size:13px;color:var(--muted);" id="formulaNote">Формула расчёта (консервативно): 18 смен в месяц на врача, ассистент снимает 65% времени ручного набора карты, а в дополнительные 30-минутные слоты переводится лишь 35% высвободившегося времени (остальное снижает выгорание и задержки приёма).</p>
 
       <p style="margin-top:16px;font-weight:700;">Готовое ТЗ на пилот ИИ-ассистента врача (под твою клинику):</p>
       <div class="spec-box" id="specText"></div>
@@ -211,7 +212,7 @@
       ].join('\n');
 
       document.getElementById('specText').textContent = spec;
-      const src = sessionStorage.getItem('kai_utm_source') || '';
+      const src = (function() { try { return sessionStorage.getItem('kai_utm_source') || ''; } catch (e) { return ''; } })();
       const tag = src ? ' [' + src + ']' : '';
       const msg = 'Привет! Посчитал ИИ-ассистента врача' + tag + ': ' + docs + ' врачей, МИС ' + mis + ', экономия около ' + Math.round(savedHours) + ' ч/мес. Хочу обсудить пилот.';
       document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);

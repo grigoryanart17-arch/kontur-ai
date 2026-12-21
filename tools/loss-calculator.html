@@ -75,8 +75,8 @@
     <p class="sub">Подвинь 4 ползунка под свои цифры. Калькулятор сразу покажет потери на упущенных обращениях и дорогих часах команды, которые уходят в рутину.</p>
 
     <div class="sticky-kpi" aria-live="polite">
-      <div><div class="sk-lbl">Потери в месяц</div><div class="sk-val red" id="sMonth">0 руб.</div></div>
-      <div><div class="sk-lbl">Тихие потери за год</div><div class="sk-val lime" id="sYear">0 руб.</div></div>
+      <div><div class="sk-lbl">Потери в месяц</div><div class="sk-val red" id="sMonth">347 400 руб.</div></div>
+      <div><div class="sk-lbl">Тихие потери за год</div><div class="sk-val lime" id="sYear">4 168 800 руб.</div></div>
     </div>
 
     <div class="card">
@@ -102,18 +102,19 @@
       <div class="grid">
         <div class="metric">
           <div class="m-lbl">Упущенная выручка в месяц</div>
-          <div class="m-num red" id="rLeadLoss">0 руб.</div>
+          <div class="m-num red" id="rLeadLoss">189 000 руб.</div>
         </div>
         <div class="metric">
           <div class="m-lbl">Сгорает на рутине (при 1 200 руб./ч)</div>
-          <div class="m-num cyan" id="rRoutineLoss">0 руб.</div>
+          <div class="m-num cyan" id="rRoutineLoss">158 400 руб.</div>
         </div>
         <div class="metric">
           <div class="m-lbl">Итого тихих потерь за год</div>
-          <div class="m-num lime" id="rYearLoss">0 руб.</div>
+          <div class="m-num lime" id="rYearLoss">4 168 800 руб.</div>
         </div>
       </div>
-      <p class="note" id="rComment"></p>
+      <p style="margin-top:12px;font-size:13px;color:var(--muted);">Формула расчёта (без страшилок): из потерянных обращений в оплату закладывается консервативно только 35%, а на рутину считается 1 час в день при 22 рабочих днях и ставке 1 200 руб./ч. Реальную цифру уточняем по твоей CRM.</p>
+      <p class="note" id="rComment">Даже если вернуть всего 40% этих потерь (138 960 руб. в месяц), запуск рабочего ИИ-инструмента от 190 000 руб. отбивается примерно за 1 мес., а дальше работает в чистый плюс.</p>
 
       <div class="cta-box">
         <strong>Хочешь проверить свои реальные цифры за 5 рабочих дней</strong>
@@ -128,10 +129,13 @@
 
   <script src="tg-gate.js" data-slug="calc"></script>
   <script>
+    function safeGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
     (function saveUtm() {
       const p = new URLSearchParams(location.search);
-      if (p.get('utm_source')) sessionStorage.setItem('kai_utm_source', p.get('utm_source'));
-      if (p.get('utm_campaign')) sessionStorage.setItem('kai_utm_campaign', p.get('utm_campaign'));
+      try {
+        if (p.get('utm_source')) sessionStorage.setItem('kai_utm_source', p.get('utm_source'));
+        if (p.get('utm_campaign')) sessionStorage.setItem('kai_utm_campaign', p.get('utm_campaign'));
+      } catch (e) {}
     })();
 
     const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' руб.';
@@ -162,7 +166,7 @@
       const payback = monthTotal > 0 ? Math.max(1, Math.round(190000 / (monthTotal * 0.4))) : 1;
       document.getElementById('rComment').textContent =
         `Даже если вернуть всего 40% этих потерь (${fmt(monthTotal * 0.4)} в месяц), запуск рабочего ИИ-инструмента от 190 000 руб. отбивается примерно за ${payback} мес., а дальше работает в чистый плюс.`;
-      const src = sessionStorage.getItem('kai_utm_source') || '';
+      const src = safeGet('kai_utm_source');
       const tag = src ? ` [${src}]` : '';
       const msg = `Привет! Посчитал потери в калькуляторе${tag}: около ${fmt(monthTotal)} в месяц (${fmt(yearTotal)} в год). Хочу обсудить диагностику.`;
       document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);

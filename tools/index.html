@@ -115,7 +115,7 @@
         <div>
           <span class="tag">Карта старта · 5 ниш</span>
           <h2>3 быстрых ИИ-процесса и 2 ловушки для твоей ниши</h2>
-          <p>Выбираешь свою отрасль и сразу видишь 3 процесса с быстрой окупаемостью до 60 дней и 2 ошибки первого месяца.</p>
+          <p>Выбираешь свою отрасль и сразу видишь 3 процесса с условиями расчёта в часах и рублях плюс 2 ошибки, на которых сливают бюджет.</p>
         </div>
         <a class="btn primary" href="ai-first-5-processes.html">Открыть карту старта</a>
       </div>
@@ -176,10 +176,14 @@
   <script>
     (function trackUtm() {
       const p = new URLSearchParams(location.search);
-      const src = p.get('utm_source') || sessionStorage.getItem('kai_utm_source') || '';
-      const cmp = p.get('utm_campaign') || sessionStorage.getItem('kai_utm_campaign') || '';
-      if (src) sessionStorage.setItem('kai_utm_source', src);
-      if (cmp) sessionStorage.setItem('kai_utm_campaign', cmp);
+      let src = p.get('utm_source') || '';
+      let cmp = p.get('utm_campaign') || '';
+      try {
+        if (src) sessionStorage.setItem('kai_utm_source', src);
+        else src = sessionStorage.getItem('kai_utm_source') || '';
+        if (cmp) sessionStorage.setItem('kai_utm_campaign', cmp);
+        else cmp = sessionStorage.getItem('kai_utm_campaign') || '';
+      } catch (e) {}
       const dm = document.getElementById('dmLink');
       if (dm) {
         const tag = src ? ` (пришёл из ${src}${cmp ? '/' + cmp : ''})` : '';

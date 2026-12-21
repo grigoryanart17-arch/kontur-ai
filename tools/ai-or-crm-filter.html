@@ -131,10 +131,13 @@
 
   <script src="tg-gate.js" data-slug="filter"></script>
   <script>
+    function safeGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
     (function saveUtm() {
       const p = new URLSearchParams(location.search);
-      if (p.get('utm_source')) sessionStorage.setItem('kai_utm_source', p.get('utm_source'));
-      if (p.get('utm_campaign')) sessionStorage.setItem('kai_utm_campaign', p.get('utm_campaign'));
+      try {
+        if (p.get('utm_source')) sessionStorage.setItem('kai_utm_source', p.get('utm_source'));
+        if (p.get('utm_campaign')) sessionStorage.setItem('kai_utm_campaign', p.get('utm_campaign'));
+      } catch (e) {}
     })();
 
     document.querySelectorAll('.opt input').forEach(inp => {
@@ -202,7 +205,7 @@
       vTitle.textContent = title;
       vSummary.textContent = summary;
       vSteps.innerHTML = steps.map(s => `<li>${s}</li>`).join('');
-      const src = sessionStorage.getItem('kai_utm_source') || '';
+      const src = safeGet('kai_utm_source');
       const tag = src ? ` [${src}]` : '';
       const msg = `Привет! Прошёл фильтр ИИ или CRM${tag}. Вердикт: ${title}. Хочу разобрать мой процесс.`;
       document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
