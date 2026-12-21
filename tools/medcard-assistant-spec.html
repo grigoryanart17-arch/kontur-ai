@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИИ-ассистент врача по медкартам: расчёт и ТЗ под 152-ФЗ · Артём Григорян</title>
+  <link rel="stylesheet" href="../assets/fonts/local-fonts.css" />
+  <style>
+    :root {
+      --bg: #060911; --surface: #0f1726; --surface-2: #162238;
+      --border: rgba(255,255,255,0.1); --text: #f3f7ff; --muted: #98a7c4;
+      --lime: #a3e635; --cyan: #22d3ee; --warn: #fbbf24; --danger: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55; padding: 20px 14px 64px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; gap: 10px; flex-wrap: wrap; }
+    .badge { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lime); background: rgba(163,230,53,0.12); border: 1px solid rgba(163,230,53,0.35); padding: 6px 12px; border-radius: 999px; }
+    .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .back:hover { color: var(--text); }
+    h1 { font-size: clamp(24px, 5vw, 34px); line-height: 1.18; margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 14px; }
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .f-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; gap: 8px; }
+    .f-val { font-weight: 800; color: var(--lime); white-space: nowrap; }
+    input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
+    .select-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+    label.sel-lbl { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    select {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 14px; font-family: inherit;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .metric { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .m-lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .m-num { font-size: 25px; font-weight: 800; margin-top: 6px; }
+    .m-num.lime { color: var(--lime); }
+    .m-num.cyan { color: var(--cyan); }
+    .m-num.warn { color: var(--warn); }
+    .spec-box {
+      background: #0a101d; border: 1px solid var(--border); border-radius: 12px;
+      padding: 15px; font-size: 13.5px; white-space: pre-wrap; color: #dbe6fa; margin: 14px 0;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 11px 16px; border-radius: 10px; border: 0;
+      font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none;
+    }
+    .btn.primary { background: var(--lime); color: #060911; }
+    .btn.secondary { background: rgba(34,211,238,0.12); color: var(--cyan); border: 1px solid rgba(34,211,238,0.35); }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .cta-box { background: rgba(163,230,53,0.08); border: 1px solid rgba(163,230,53,0.32); border-radius: 14px; padding: 16px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <span class="badge">Медицина · Флагман 152-ФЗ</span>
+      <a class="back" href="index.html">Все инструменты</a>
+    </div>
+    <h1>ИИ-ассистент врача по медкартам: расчёт экономии и готовое ТЗ на пилот</h1>
+    <p class="sub">Подставь параметры клиники и сразу получи две вещи: сколько часов врачей и рублей в месяц сгорает на ручном наборе карт, плюс готовое ТЗ под 152-ФЗ и медтайну без облачных утечек.</p>
+
+    <div class="card">
+      <div class="field">
+        <div class="f-head"><span>Врачей на приёме в клинике</span><span class="f-val" id="oDocs">12 врачей</span></div>
+        <input type="range" id="docs" min="2" max="60" step="1" value="12" />
+      </div>
+      <div class="field">
+        <div class="f-head"><span>Приёмов в смену у одного врача</span><span class="f-val" id="oVisits">10 приёмов</span></div>
+        <input type="range" id="visits" min="4" max="20" step="1" value="10" />
+      </div>
+      <div class="field">
+        <div class="f-head"><span>Минут ручного заполнения карты на один приём</span><span class="f-val" id="oMins">10 мин</span></div>
+        <input type="range" id="mins" min="4" max="20" step="1" value="10" />
+      </div>
+      <div class="field">
+        <div class="f-head"><span>Средний чек первичного или повторного приёма</span><span class="f-val" id="oCheck">3 500 руб.</span></div>
+        <input type="range" id="check" min="1500" max="25000" step="500" value="3500" />
+      </div>
+
+      <div class="select-row">
+        <div>
+          <label class="sel-lbl" for="mis">Медицинская система (МИС)</label>
+          <select id="mis">
+            <option value="МИС Медиалог">МИС Медиалог</option>
+            <option value="Инфоклиника">Инфоклиника</option>
+            <option value="МИС МЕДМИС или АрхиМед">МИС МЕДМИС или АрхиМед</option>
+            <option value="Bitrix24 или собственная МИС">Bitrix24 или собственная МИС</option>
+          </select>
+        </div>
+        <div>
+          <label class="sel-lbl" for="contour">Контур обработки данных</label>
+          <select id="contour">
+            <option value="Локальный сервер в РФ (152-ФЗ и медтайна)">Локальный сервер в РФ (152-ФЗ и медтайна)</option>
+            <option value="Сервер в РФ с обезличиванием ФИО до модели">Сервер в РФ с обезличиванием ФИО до модели</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="grid">
+        <div class="metric">
+          <div class="m-lbl">Высвобождается часов врачей в мес.</div>
+          <div class="m-num lime" id="rHours">0 ч</div>
+        </div>
+        <div class="metric">
+          <div class="m-lbl">Дополнительных слотов приёма в мес.</div>
+          <div class="m-num cyan" id="rSlots">0 слотов</div>
+        </div>
+        <div class="metric">
+          <div class="m-lbl">Потенциал выручки клиники в мес.</div>
+          <div class="m-num warn" id="rRev">0 руб.</div>
+        </div>
+      </div>
+
+      <p style="margin-top:16px;font-weight:700;">Готовое ТЗ на пилот ИИ-ассистента врача (под твою клинику):</p>
+      <div class="spec-box" id="specText"></div>
+
+      <div class="actions">
+        <button class="btn primary" id="copySpec">Скопировать ТЗ в 1 клик</button>
+        <a class="btn secondary" href="skill-medcard-pilot.md" download="skill-medcard-pilot.md">Скачать полный шаблон (.md)</a>
+      </div>
+
+      <div class="cta-box">
+        <strong>Нужен разбор под твою МИС и требования 152-ФЗ</strong>
+        <p style="margin-top:6px;margin-bottom:12px;font-size:14px;color:var(--muted);">Делаем диагностику процесса клиники до 5 рабочих дней с расчётом окупаемости в рублях, запуск рабочего пилота от 2 недель. Никаких передач медкарт в публичные зарубежные чаты.</p>
+        <div class="actions">
+          <a class="btn primary" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Обсудить пилот в @papochkaaaaa</a>
+          <a class="btn ghost" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="tg-gate.js" data-slug="medcard"></script>
+  <script>
+    const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' руб.';
+    const els = ['docs', 'visits', 'mins', 'check', 'mis', 'contour'].map(id => document.getElementById(id));
+
+    function update() {
+      const docs = +els[0].value;
+      const visits = +els[1].value;
+      const mins = +els[2].value;
+      const check = +els[3].value;
+      const mis = els[4].value;
+      const contour = els[5].value;
+
+      document.getElementById('oDocs').textContent = docs + ' врачей';
+      document.getElementById('oVisits').textContent = visits + ' приёмов';
+      document.getElementById('oMins').textContent = mins + ' мин';
+      document.getElementById('oCheck').textContent = fmt(check);
+
+      // 18 working shifts/month per doctor; AI saves 65% of manual charting time
+      const savedHours = (docs * 18 * visits * mins * 0.65) / 60;
+      // Conservative: 35% of saved time converts to extra 30-min patient slots
+      const extraSlots = Math.round((savedHours * 0.35) * 2);
+      const extraRev = extraSlots * check;
+
+      document.getElementById('rHours').textContent = Math.round(savedHours) + ' ч';
+      document.getElementById('rSlots').textContent = extraSlots + ' слотов';
+      document.getElementById('rRev').textContent = fmt(extraRev);
+
+      const spec = [
+        'ТЗ на пилот: ИИ-ассистент врача по заполнению медицинских карточек',
+        '',
+        '1. Масштаб клиники: ' + docs + ' врачей, около ' + visits + ' приёмов в смену, текущие затраты на карту ' + mins + ' мин.',
+        '2. Интеграция и рабочий экран: ' + mis + ' (вставка структурированного черновика в поля протокола осмотра).',
+        '3. Сценарий работы второго пилота: врач диктует или ведёт приём, система за 15..25 сек раскладывает речь по полям (жалобы, анамнез, статус, назначения, план обследования), врач проверяет и подписывает карту одним кликом.',
+        '4. Безопасность и 152-ФЗ: ' + contour + '. Запрещена отправка ФИО, дат рождения, телефонов и медкарт в публичные веб-чаты. Аудио удаляется сразу после формирования черновика.',
+        '5. Граница ответственности: ассистент не ставит диагноз и не сохраняет карту в МИС без ручного подтверждения врача.',
+        '6. Критерий успеха пилота за 14 дней: сокращение времени заполнения карты минимум в 2 раза на группе из 2..3 врачей (цель клиники: вернуть около ' + Math.round(savedHours) + ' часов врачебного времени в месяц).'
+      ].join('\n');
+
+      document.getElementById('specText').textContent = spec;
+      const src = sessionStorage.getItem('kai_utm_source') || '';
+      const tag = src ? ' [' + src + ']' : '';
+      const msg = 'Привет! Посчитал ИИ-ассистента врача' + tag + ': ' + docs + ' врачей, МИС ' + mis + ', экономия около ' + Math.round(savedHours) + ' ч/мес. Хочу обсудить пилот.';
+      document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
+    }
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    document.getElementById('copySpec').addEventListener('click', async () => {
+      const ok = await copyTextSafe(document.getElementById('specText').textContent);
+      const b = document.getElementById('copySpec');
+      b.textContent = ok ? 'ТЗ скопировано в буфер' : 'Выдели текст ТЗ выше вручную';
+      setTimeout(() => b.textContent = 'Скопировать ТЗ в 1 клик', 2400);
+    });
+
+    els.forEach(el => el.addEventListener('input', update));
+    els.forEach(el => el.addEventListener('change', update));
+    update();
+  </script>
+</body>
+</html>

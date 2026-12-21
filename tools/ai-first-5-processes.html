@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карта старта: 5 первых ИИ-процессов под твою нишу · Артём Григорян</title>
+  <link rel="stylesheet" href="../assets/fonts/local-fonts.css" />
+  <style>
+    :root {
+      --bg: #060911; --surface: #0f1726; --surface-2: #162238;
+      --border: rgba(255,255,255,0.1); --text: #f3f7ff; --muted: #98a7c4;
+      --lime: #a3e635; --cyan: #22d3ee; --warn: #fbbf24; --danger: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55; padding: 20px 14px 64px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; gap: 10px; flex-wrap: wrap; }
+    .badge { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cyan); background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.35); padding: 6px 12px; border-radius: 999px; }
+    .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .back:hover { color: var(--text); }
+    h1 { font-size: clamp(24px, 5vw, 34px); line-height: 1.18; margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill {
+      padding: 10px 15px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer;
+    }
+    .pill.active { background: var(--lime); color: #060911; border-color: var(--lime); font-weight: 800; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 14px; }
+    .sec-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+    .sec-title.ok { color: var(--lime); }
+    .sec-title.bad { color: var(--danger); }
+    .items { display: grid; gap: 10px; }
+    .item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .item h3 { font-size: 16px; margin-bottom: 4px; }
+    .item p { font-size: 14px; color: var(--muted); }
+    .roi { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--cyan); background: rgba(34,211,238,0.1); padding: 3px 9px; border-radius: 999px; }
+    .cta-box { background: rgba(163,230,53,0.08); border: 1px solid rgba(163,230,53,0.32); border-radius: 14px; padding: 16px; margin-top: 16px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .btn { display: inline-block; padding: 11px 16px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; }
+    .btn.primary { background: var(--lime); color: #060911; }
+    .btn.ghost { border: 1px solid var(--border); color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <span class="badge">Карта старта · 60 дней</span>
+      <a class="back" href="index.html">Все инструменты</a>
+    </div>
+    <h1>С каких 3 ИИ-процессов выгодно начать в твоей нише (и куда не лезть)</h1>
+    <p class="sub">Выбери свою отрасль. Увидишь рабочие процессы с быстрой окупаемостью в рублях и 2 частые ловушки, на которых компании сливают бюджет в первый месяц.</p>
+
+    <div class="pills" id="nichePills">
+      <button class="pill active" data-niche="med">Медицина и клиники</button>
+      <button class="pill" data-niche="legal">Юристы и B2B-услуги</button>
+      <button class="pill" data-niche="build">Стройка и ремонт</button>
+      <button class="pill" data-niche="auto">Автосервис и локальные услуги</button>
+      <button class="pill" data-niche="ecom">E-commerce и онлайн-школы</button>
+    </div>
+
+    <div class="card">
+      <div class="sec-title ok">3 процесса с быстрой окупаемостью (брать первыми)</div>
+      <div class="items" id="goodList"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title bad">2 ловушки старта (не трать бюджет в первый месяц)</div>
+      <div class="items" id="trapList"></div>
+
+      <div class="cta-box">
+        <strong>Хочешь точную дорожную карту под твою команду и цифры</strong>
+        <p style="margin-top:6px;font-size:14px;color:var(--muted);">За 5 рабочих дней проводим диагностику процессов с расчётом окупаемости в рублях. Запуск первого рабочего инструмента от 2 недель.</p>
+        <div class="actions">
+          <a class="btn primary" id="dmLink" href="https://t.me/papochkaaaaa" target="_blank">Обсудить мою нишу в @papochkaaaaa</a>
+          <a class="btn ghost" href="https://t.me/artem_grigoryan_ai" target="_blank">Канал @artem_grigoryan_ai</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="tg-gate.js" data-slug="roadmap"></script>
+  <script>
+    const DATA = {
+      med: {
+        name: 'Медицина и клиники',
+        good: [
+          { t: '1. ИИ-ассистент врача по заполнению медкарт (152-ФЗ)', d: 'Раскладывает голос врача по полям протокола МИС за 20 секунд в закрытом контуре в РФ. Снимает ручную писанину и открывает дополнительные слоты приёма.', r: 'Окупаемость: 1..2 мес.' },
+          { t: '2. Возврат незаписанных обращений и вечерних заявок', d: 'Каждый день собирает пропущенные обращения, где администратор не довёл пациента до записи, и готовит точный черновик возврата на проверку.', r: 'Возврат 15..30% ушедших обращений' },
+          { t: '3. Сквозной контроль качества первичной записи и документов', d: 'Сводит в единый экран загрузку, повторные визиты, отказы и риски по требованиям клиники без ручных таблиц в Excel.', r: 'Экономия 15+ часов управляющего в мес.' }
+        ],
+        traps: [
+          { t: 'Полностью автономный ИИ-бот на запись без контроля человека', d: 'Первая галлюцинация по противопоказаниям или цене анализа бьёт по репутации клиники сильнее, чем экономия на ставке.' },
+          { t: 'Передача медкарт и ФИО пациентов в публичный ChatGPT', d: 'Прямое нарушение 152-ФЗ и врачебной тайны с жёсткими штрафами РКН.' }
+        ]
+      },
+      legal: {
+        name: 'Юристы и B2B-услуги',
+        good: [
+          { t: '1. Первичный аудит договоров, КП и входящих пакетов документов', d: 'За 3 минуты вытаскивает опасные пункты, незакрытые сроки, риски неустоек и готовит протокол разногласий на проверку юристу.', r: 'Ускорение проверки в 3..4 раза' },
+          { t: '2. Сборка черновиков претензий, исков и ответов по вашей базе практики', d: 'Использует утверждённые шаблоны фирмы и ссылки на реальные нормы без выдумывания несуществующих статей.', r: 'Экономия 10..20 часов юриста в неделю' },
+          { t: '3. Квалификация лидов и структурирование вводных до созвона', d: 'Собирает факты по спору или проекту из переписки и голосовых в единую карточку сделки для партнёра.', r: 'Рост конверсии в платный аудит' }
+        ],
+        traps: [
+          { t: 'Доверять ИИ поиск судебной практики без проверки ссылок', d: 'Модели часто придумывают номера дел. Нужен жёсткий фильтр проверки источников и финальный просмотр юриста.' },
+          { t: 'Строить огромного комбайна на все практики сразу', d: 'Лучше за 2 недели закрыть один типовой документ или договорной поток и сразу посчитать экономию.' }
+        ]
+      },
+      build: {
+        name: 'Стройка и ремонт',
+        good: [
+          { t: '1. Быстрый просчёт смет и сборка КП из замеров и голосовых прораба', d: 'Превращает голосовое с объекта и прайс компании в аккуратное КП за 5 минут вместо 3 дней ожидания сметчика.', r: 'Рост скорости ответа в 10 раз' },
+          { t: '2. Сверка счетов поставщиков и контроль расхождений по объектам', d: 'Автоматически сравнивает накладные PDF с согласованной сметой и подсвечивает перерасход до оплаты.', r: 'Окупается с первого пойманного перерасхода' },
+          { t: '3. Дожим старых расчётов и просчитанных клиентов', d: 'Поднимает зависшие сметы 14..60 дневной давности и готовит персональное касание по конкретному объекту.', r: 'Живые сделки из уже оплаченного трафика' }
+        ],
+        traps: [
+          { t: 'Автоматизировать стройку без актуального прайса в таблице', d: 'Если цены на материалы живут в голове сметчика, сначала сводим прайс в один файл за 2 дня.' },
+          { t: 'Отправлять клиенту смету от ИИ без проверки инженера', d: 'Ошибка в площади или коэффициенте уходит в прямой убыток компании.' }
+        ]
+      },
+      auto: {
+        name: 'Автосервис и локальные услуги',
+        good: [
+          { t: '1. Обработка сложных запросов по ремонту и подбор слотов с проверкой мастера', d: 'Собирает марку, модель, VIN и симптомы из мессенджеров и готовит мастеру-приёмщику готовый ответ с ориентиром цены.', r: 'Ноль потерянных ночных заявок' },
+          { t: '2. Реактивация базы по плановому ТО и сезонным работам', d: 'По истории заказ-нарядов готовит точные персональные напоминания без спама и передаёт в согласованный канал.', r: 'Повторные визиты за 0 руб. на рекламу' },
+          { t: '3. Работа с отзывами на картах и контроль качества выдачи авто', d: 'Отслеживает негатив в день появления, готовит спокойный разбор причины и ответ от лица руководителя.', r: 'Рост рейтинга и звонков с карт' }
+        ],
+        traps: [
+          { t: 'Называть клиенту точную цену сложного ремонта через бота', d: 'ИИ даёт только вилку и записывает на диагностику, финальную смету всегда подтверждает мастер.' },
+          { t: 'Массовые спам-рассылки со своего личного номера', d: 'Быстрая блокировка аккаунта и жалобы вместо повторных записей.' }
+        ]
+      },
+      ecom: {
+        name: 'E-commerce и онлайн-школы',
+        good: [
+          { t: '1. Первая линия поддержки по заказам, доставке СДЭК и возвратам', d: 'Закрывает 60..75% типовых тикетов (где посылка, поменять ПВЗ, ссылка на оплату), а сложные кейсы передаёт живому оператору.', r: 'Срезает ФОТ поддержки на 40..60%' },
+          { t: '2. Контент-конвейер карточек, описаний и разборов из живых эфиров', d: 'Собирает структурированные описания, FAQ и карточки по брендбуку без однотипных нейроштампов.', r: 'В 5 раз быстрее ручной редакции' },
+          { t: '3. Аналитика причин возвратов и отказов по всей базе тикетов', d: 'Раз в неделю выдаёт собственнику топ-5 реальных поломок в продукте или логистике с точными цитатами покупателей.', r: 'Снижение возвратов в первый месяц' }
+        ],
+        traps: [
+          { t: 'Подключать ИИ к возврату денег без лимита и одобрения', d: 'Любые финансовые операции и возвраты требуют жёсткого лимита или подтверждения менеджера.' },
+          { t: 'Гнать безликий поток нейротекстов без голоса бренда', d: 'Аудитория мгновенно считывает шаблон и падает доверие к продукту.' }
+        ]
+      }
+    };
+
+    function render(key) {
+      const d = DATA[key] || DATA.med;
+      document.getElementById('goodList').innerHTML = d.good.map(x =>
+        '<div class="item"><h3>' + x.t + '</h3><p>' + x.d + '</p><span class="roi">' + x.r + '</span></div>'
+      ).join('');
+      document.getElementById('trapList').innerHTML = d.traps.map(x =>
+        '<div class="item"><h3>' + x.t + '</h3><p>' + x.d + '</p></div>'
+      ).join('');
+      const src = sessionStorage.getItem('kai_utm_source') || '';
+      const tag = src ? ' [' + src + ']' : '';
+      const msg = 'Привет! Посмотрел карту старта ИИ' + tag + ' по нише ' + d.name + '. Хочу обсудить диагностику процессов.';
+      document.getElementById('dmLink').href = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(msg);
+    }
+
+    document.getElementById('nichePills').addEventListener('click', e => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.getAttribute('data-niche'));
+    });
+
+    render('med');
+  </script>
+</body>
+</html>
