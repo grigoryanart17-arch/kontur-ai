@@ -11,6 +11,48 @@
     if (utmCmp) sessionStorage.setItem('kai_utm_campaign', utmCmp);
   } catch (e) {}
 
+  function initTelegramMiniApp() {
+    function bind(tg) {
+      if (!tg) return;
+      try {
+        tg.ready();
+        tg.expand();
+        if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#060911');
+        if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#060911');
+      } catch (e) {}
+      if (!window.__kaiTgLinksBound) {
+        window.__kaiTgLinksBound = true;
+        document.addEventListener('click', function (ev) {
+          const a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+          if (!a) return;
+          const href = a.getAttribute('href') || '';
+          if (href.startsWith('https://t.me/') && typeof tg.openTelegramLink === 'function') {
+            ev.preventDefault();
+            tg.openTelegramLink(href);
+          }
+        });
+      }
+    }
+    if (window.Telegram && window.Telegram.WebApp) {
+      bind(window.Telegram.WebApp);
+      return;
+    }
+    // Load official Telegram WebApp SDK only over HTTPS (skip local file:// renders)
+    if (window.location && window.location.protocol === 'https:') {
+      const s = document.createElement('script');
+      s.src = 'https://telegram.org/js/telegram-web-app.js';
+      s.async = true;
+      s.onload = function () {
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) {
+          bind(window.Telegram.WebApp);
+        }
+      };
+      (document.head || document.documentElement).appendChild(s);
+    }
+  }
+
+  initTelegramMiniApp();
+
   const verifiedNow = access === 'sub1' || utmSrc === 'tg_bot';
   function propagateInternalLinks() {
     let src = utmSrc;
@@ -83,7 +125,7 @@
       '<div style="max-width:460px;width:100%;background:#0f1726;border:1px solid rgba(163,230,53,0.42);border-radius:18px;padding:26px 22px;color:#f3f7ff;font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;line-height:1.55;">',
       '  <div style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#a3e635;background:rgba(163,230,53,0.12);border:1px solid rgba(163,230,53,0.35);padding:5px 11px;border-radius:999px;margin-bottom:14px;">Доступ для подписчиков</div>',
       '  <h2 style="font-size:22px;line-height:1.22;margin:0 0 10px;font-weight:800;">Инструмент бесплатный после подписки на канал @artem_grigoryan_ai</h2>',
-      '  <p style="font-size:14.5px;color:#98a7c4;margin:0 0 18px;">Нажми кнопку ниже: бот за 5 секунд проверит подписку на канал и сразу откроет тебе доступ ко всем 8 рабочим инструментам без PDF-воды.</p>',
+      '  <p style="font-size:14.5px;color:#98a7c4;margin:0 0 18px;">Нажми кнопку ниже: бот за 5 секунд проверит подписку на канал и сразу откроет тебе доступ ко всем 12 рабочим инструментам без PDF-воды.</p>',
       '  <div style="display:grid;gap:10px;">',
       '    <a href="' + botUrl + '" style="display:block;text-align:center;padding:14px 16px;border-radius:11px;background:#a3e635;color:#060911;text-decoration:none;font-weight:800;font-size:15px;">Подтвердить подписку в @kontur_ai_tools_bot</a>',
       '    <a href="https://t.me/artem_grigoryan_ai" target="_blank" style="display:block;text-align:center;padding:11px 14px;border-radius:11px;border:1px solid rgba(255,255,255,0.14);color:#dbe6fa;text-decoration:none;font-weight:600;font-size:14px;">Сначала посмотреть канал @artem_grigoryan_ai</a>',
