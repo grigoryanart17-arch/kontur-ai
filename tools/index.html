@@ -167,10 +167,10 @@
         <option value="tg-ads-audit-2027.html">Архив Telegram и риски ЕРИР</option>
         <option value="geo-alice-checkup.html">Поиск, Алиса (GEO) и комиссии</option>
         <option value="whatsapp-to-max-calc.html">Переезд с WhatsApp в MAX</option>
-        <option value="skill-wb-act-checklist.md">Чек-лист акта сверки WB/Ozon (.md)</option>
-        <option value="skill-ai-tz.md">Скилл: ТЗ на ИИ-пилот (.md)</option>
-        <option value="skill-call-audit.md">Скилл: 5 отказов (.md)</option>
-        <option value="skill-vendor-audit.md">Скилл: ревизия КП (.md)</option>
+        <option value="skill-wb-act-checklist.md">Чек-лист акта сверки WB/Ozon (PDF)</option>
+        <option value="skill-ai-tz.md">Шаблон ТЗ на ИИ-пилот (PDF)</option>
+        <option value="skill-call-audit.md">5 сообщений возврата отказов (PDF)</option>
+        <option value="skill-vendor-audit.md">Ревизия КП подрядчика (PDF)</option>
       </select>
     </div>
   </div>
@@ -188,6 +188,12 @@
       } catch (e) {}
     })();
 
+    const mdRoutes = {
+      'skill-wb-act-checklist.md': { slug: 'wbact', pdf: 'pdf/wb-ozon-act-checklist.pdf' },
+      'skill-ai-tz.md': { slug: 'tz', pdf: 'pdf/ai-pilot-tz-7min.pdf' },
+      'skill-call-audit.md': { slug: 'calls', pdf: 'pdf/5-messages-lost-leads.pdf' },
+      'skill-vendor-audit.md': { slug: 'vendor', pdf: 'pdf/vendor-kp-audit.pdf' }
+    };
     document.getElementById('toolJump').addEventListener('change', e => {
       const val = e.target.value;
       if (!val) return;
@@ -195,6 +201,14 @@
         const u = new URL(val, location.href);
         if (!u.searchParams.get('access')) u.searchParams.set('access', 'sub1');
         location.href = u.toString();
+      } else if (mdRoutes[val]) {
+        const r = mdRoutes[val];
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg && tg.initData && typeof tg.openTelegramLink === 'function') {
+          tg.openTelegramLink('https://t.me/kontur_ai_tools_bot?start=m_' + r.slug + '__hub');
+        } else {
+          location.href = r.pdf;
+        }
       } else {
         location.href = val;
       }
