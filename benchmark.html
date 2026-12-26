@@ -262,7 +262,7 @@ document.getElementById('pdfLeadForm').addEventListener('submit', async function
   btn.disabled = true;
   btn.textContent = 'Отправляем заявку...';
   try {
-    const resp = await fetch('/api/lead', {
+    const resp = await fetch('https://mail.pipeline-ai.ru/api/lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)

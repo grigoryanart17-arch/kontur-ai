@@ -718,13 +718,13 @@
         ym_client_id: getYmClientId()
       };
       ymTrack('lead_form_sent');
-      const summary = 'Привет! Заявка с главной KONTUR AI. Имя: ' + payload.name + ', контакт: ' + payload.contact + ', компания/сайт: ' + payload.company + ', задача: ' + payload.task + '.';
+      const summary = 'Привет! Заявка с сайта pipeline-ai.ru. Имя: ' + payload.name + ', контакт: ' + payload.contact + ', компания/сайт: ' + payload.company + ', задача: ' + payload.task + '.';
       const tgUrl = 'https://t.me/papochkaaaaa?text=' + encodeURIComponent(summary);
 
       btn.disabled = true;
-      btn.textContent = 'Отправляем заявку...';
+      btn.textContent = 'Отправляю заявку...';
       try {
-        const resp = await fetch('/api/lead', {
+        const resp = await fetch('https://mail.pipeline-ai.ru/api/lead', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
